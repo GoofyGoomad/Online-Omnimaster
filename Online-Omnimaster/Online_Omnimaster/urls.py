@@ -16,14 +16,15 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import path
+from . import views
 
 # Uncomment next two lines to enable admin:
 #from django.contrib import admin
 #from django.urls import path
 
 urlpatterns = [
-    path("polls/", include("polls.urls")),
     # Uncomment the next line to enable the admin:
-    path('admin/', admin.site.urls)
+    path('admin/', admin.site.urls),
+    path('', views.homepage),
 ]
