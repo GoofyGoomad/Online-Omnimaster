@@ -11,16 +11,16 @@
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Online-Omnimaster\\homepage\\views.py||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\views.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Online-Omnimaster\\Online_Omnimaster\\views.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{4673EE81-7BB0-4C39-B5B0-E1FFAF35318D}|Online-Omnimaster\\Online-Omnimaster.pyproj|C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\settings.py||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{4673EE81-7BB0-4C39-B5B0-E1FFAF35318D}|Online-Omnimaster\\Online-Omnimaster.pyproj|solutionrelative:Online-Omnimaster\\Online_Omnimaster\\settings.py||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\templates\\homepage.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Online-Omnimaster\\homepage\\templates\\homepage.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\__init__.py||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Online-Omnimaster\\homepage\\__init__.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\templates\\homepage.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Online-Omnimaster\\templates\\homepage.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\tests.py||{8B382828-6202-11D1-8870-0000F87579D2}",
@@ -37,6 +37,14 @@
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\admin.py||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Online-Omnimaster\\homepage\\admin.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\templates\\homepage.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Online-Omnimaster\\homepage\\templates\\homepage.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\__init__.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Online-Omnimaster\\homepage\\__init__.py||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4673EE81-7BB0-4C39-B5B0-E1FFAF35318D}|Online-Omnimaster\\Online-Omnimaster.pyproj|C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\wsgi.py||{8B382828-6202-11D1-8870-0000F87579D2}",
@@ -69,7 +77,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -78,14 +86,40 @@
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "__init__.py",
-              "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\__init__.py",
-              "RelativeDocumentMoniker": "Online-Omnimaster\\homepage\\__init__.py",
-              "ToolTip": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\__init__.py",
-              "RelativeToolTip": "Online-Omnimaster\\homepage\\__init__.py",
+              "Title": "homepage.html",
+              "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\templates\\homepage.html",
+              "RelativeDocumentMoniker": "Online-Omnimaster\\templates\\homepage.html",
+              "ToolTip": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\templates\\homepage.html",
+              "RelativeToolTip": "Online-Omnimaster\\templates\\homepage.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-06T00:00:58.675Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "views.py",
+              "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\views.py",
+              "RelativeDocumentMoniker": "Online-Omnimaster\\Online_Omnimaster\\views.py",
+              "ToolTip": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\views.py",
+              "RelativeToolTip": "Online-Omnimaster\\Online_Omnimaster\\views.py",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-06-05T22:44:22.033Z",
+              "WhenOpened": "2026-06-05T23:56:11.795Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "urls.py",
+              "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\urls.py",
+              "RelativeDocumentMoniker": "Online-Omnimaster\\Online_Omnimaster\\urls.py",
+              "ToolTip": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\urls.py",
+              "RelativeToolTip": "Online-Omnimaster\\Online_Omnimaster\\urls.py",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABUAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-05-27T09:52:02.607Z",
               "EditorCaption": ""
             },
             {
@@ -96,20 +130,20 @@
               "RelativeDocumentMoniker": "Online-Omnimaster\\homepage\\views.py",
               "ToolTip": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\views.py",
               "RelativeToolTip": "Online-Omnimaster\\homepage\\views.py",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAmAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
               "WhenOpened": "2026-06-05T22:35:16.443Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 9,
               "Title": "homepage.html",
               "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\templates\\homepage.html",
               "RelativeDocumentMoniker": "Online-Omnimaster\\homepage\\templates\\homepage.html",
               "ToolTip": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\templates\\homepage.html",
               "RelativeToolTip": "Online-Omnimaster\\homepage\\templates\\homepage.html",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAHAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2026-06-05T22:32:15.698Z",
               "EditorCaption": ""
@@ -168,7 +202,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 3,
+              "Title": "settings.py",
+              "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\settings.py",
+              "RelativeDocumentMoniker": "Online-Omnimaster\\Online_Omnimaster\\settings.py",
+              "ToolTip": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\settings.py",
+              "RelativeToolTip": "Online-Omnimaster\\Online_Omnimaster\\settings.py",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAD0AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-05-27T09:36:30.533Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "manage.py",
               "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\manage.py",
               "RelativeDocumentMoniker": "Online-Omnimaster\\manage.py",
@@ -176,38 +223,23 @@
               "RelativeToolTip": "Online-Omnimaster\\manage.py",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-05-27T10:39:56.843Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-27T10:39:56.843Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "urls.py",
-              "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\urls.py",
-              "RelativeDocumentMoniker": "Online-Omnimaster\\Online_Omnimaster\\urls.py",
-              "ToolTip": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\urls.py",
-              "RelativeToolTip": "Online-Omnimaster\\Online_Omnimaster\\urls.py",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAAA4AAABKAAAAAAAAAA==",
+              "DocumentIndex": 10,
+              "Title": "__init__.py",
+              "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\__init__.py",
+              "RelativeDocumentMoniker": "Online-Omnimaster\\homepage\\__init__.py",
+              "ToolTip": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\homepage\\__init__.py",
+              "RelativeToolTip": "Online-Omnimaster\\homepage\\__init__.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-05-27T09:52:02.607Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-05T22:44:22.033Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "settings.py",
-              "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\settings.py",
-              "RelativeDocumentMoniker": "Online-Omnimaster\\Online_Omnimaster\\settings.py",
-              "ToolTip": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\settings.py",
-              "RelativeToolTip": "Online-Omnimaster\\Online_Omnimaster\\settings.py",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAACcAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-05-27T09:36:30.533Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 13,
               "Title": "CREDITS.md",
               "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\CREDITS.md",
               "RelativeDocumentMoniker": "CREDITS.md",
@@ -215,12 +247,11 @@
               "RelativeToolTip": "CREDITS.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABSAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-05-31T09:43:09.91Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-31T09:43:09.91Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 14,
               "Title": "Notes.md",
               "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Notes.md",
               "RelativeDocumentMoniker": "Online-Omnimaster\\Notes.md",
@@ -228,12 +259,11 @@
               "RelativeToolTip": "Online-Omnimaster\\Notes.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-05-31T09:55:03.204Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-31T09:55:03.204Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "wsgi.py",
               "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\wsgi.py",
               "RelativeDocumentMoniker": "Online-Omnimaster\\Online_Omnimaster\\wsgi.py",
@@ -241,12 +271,11 @@
               "RelativeToolTip": "Online-Omnimaster\\Online_Omnimaster\\wsgi.py",
               "ViewState": "AgIAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-05-27T09:52:07.241Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-27T09:52:07.241Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 15,
               "Title": "__init__.py (Online_Omnimaster)",
               "DocumentMoniker": "C:\\Users\\patja\\source\\repos\\Online-Omnimaster\\Online-Omnimaster\\Online_Omnimaster\\__init__.py",
               "RelativeDocumentMoniker": "Online-Omnimaster\\Online_Omnimaster\\__init__.py",
@@ -254,12 +283,11 @@
               "RelativeToolTip": "Online-Omnimaster\\Online_Omnimaster\\__init__.py",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-05-27T09:52:01.149Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-27T09:52:01.149Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 16,
               "Title": "settings.json",
               "DocumentMoniker": "C:\\Users\\patja\\AppData\\Local\\Microsoft\\VisualStudio\\18.0_8429bb3c\\settings.json",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Microsoft\\VisualStudio\\18.0_8429bb3c\\settings.json",
