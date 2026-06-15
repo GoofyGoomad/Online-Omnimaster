@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'homepage',
+    'PIOInfomiz', #Add PIOInfomiz app
 ]
 
 # Middleware framework
