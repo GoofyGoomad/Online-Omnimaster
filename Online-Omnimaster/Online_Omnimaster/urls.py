@@ -23,5 +23,6 @@ urlpatterns = [
     # Uncomment the next line to enable the admin:
     path('admin/', admin.site.urls),
     path('', views.homepage),
-    path('pioinfomiz', include('PIOInfomiz.urls'))
+    path('ppioinfomiz', include('PPIOInfomiz.urls')),
+    path('', include('users.urls')),
 ]

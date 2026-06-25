@@ -25,7 +25,7 @@ SECRET_KEY = '75644e25-1d6c-4d91-8bba-58f6aec4959c'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['192.168.4.156', '0.0.0.0', 'localhost', '127.0.0.1']
 
 # Application references
 # https://docs.djangoproject.com/en/2.1/ref/settings/#std:setting-INSTALLED_APPS
@@ -37,7 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'PIOInfomiz', #Add PIOInfomiz app
+    'PPIOInfomiz', #PPIOInfomiz app added
+    'users', ##users app
 ]
 
 # Middleware framework
@@ -106,7 +107,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Internationalization
 # https://docs.djangoproject.com/en/2.1/topics/i18n/
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en-au'
 TIME_ZONE = 'Australia/Brisbane'
 USE_I18N = True
 USE_L10N = True
