@@ -6,10 +6,16 @@
 		<title>Homepage</title>
 	</head>
 	<body>
-		<h1>Welcome To The Homepage!</h1>
-		<p>Complete activities to earn some Bytecoins.</p>
-		<p>You currently have {{ bytecoins }}</p>
+	
+		{% if request.user.is_authenticated %}
+			<h1>Welcome To The Homepage!</h1>
+			<p>Complete activities to earn some Bytecoins.</p>
+			<p>You currently have {{ bytecoins }}</p>
 
-		<a href="/ppioinfomiz"><button>Protecting Your Identity Online Quiz</button></a>
+			<a href="/ppioinfomiz"><button>Protecting Your Identity Online Quiz</button></a>
+		{%else%}
+			<a href="{% url 'login' %}">Login</a>
+  			<a href="{% url 'register' %}">Register</a>
+		{%endif%}
 	</body>
 </html>
