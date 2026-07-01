@@ -8,9 +8,11 @@
 	<body>
 	
 		{% if request.user.is_authenticated %}
+			{%block permaheader%}
+			{%endblock%}
 			<h1>Welcome To The Homepage!</h1>
 			<p>Complete activities to earn some Bytecoins.</p>
-			<p>You currently have {{ bytecoins }}</p>
+			<p>You currently have {{ bytecoins }} bytecoins.</p>
 
 			<a href="/ppioinfomiz"><button>Protecting Your Identity Online Quiz</button></a>
 		{%else%}
