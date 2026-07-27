@@ -1,12 +1,12 @@
 from django import forms
-from django.contrib.auth.models import User
+#from .views import username, password
 from django.contrib.auth.forms import UserCreationForm
 
-class LoginForm(forms.Form):
+class LoginForm(forms.Form): #Only used to display in html
     username = forms.CharField(max_length=30)
     password = forms.CharField(max_length=30, widget=forms.PasswordInput)
 
-class RegisterForm(UserCreationForm):
-    class Meta:
-        model=User
-        fields=['username', 'email', 'password1', 'password2']
+class RegisterForm(forms.Form): #Only used to display in html
+    username = forms.CharField(max_length=30)                   
+    password = forms.CharField(max_length=30, widget=forms.PasswordInput)
+    confirm_password = password = forms.CharField(max_length=30, widget=forms.PasswordInput)
