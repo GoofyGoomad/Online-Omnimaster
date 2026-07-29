@@ -1,3 +1,4 @@
+"""
 from django.shortcuts import render
 from django.http import HttpResponse
 from django.template import loader
@@ -14,3 +15,4 @@ def homepage(request): #Add homepage.html as a view for the web app
     user = BytecoinsUserList.objects.get(username=username_verification)
     bytecoins = user.bytecoins
     return render(request, 'header.html', {'bytecoins': bytecoins})
+"""

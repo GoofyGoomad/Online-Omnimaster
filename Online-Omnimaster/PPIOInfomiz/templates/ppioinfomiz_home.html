@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    {% load static %}
+    <script var bitecoins = {{bytecoins}}></script>
+    <script src="{% static 'js/ppioinfomiz_home.js'%}"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Protecting Your Personal Information Online Infomiz</title>
@@ -67,6 +70,11 @@
         <li>On unsafe networks, you can use a vpn like Proton VPN to make your connection secure</li>
     </ul>
 
+    <form method='POST' novalidate>
+        {% csrf_token %}
+        {{form.as_p}}
+        <input type="submit" value="Claim Bytecoins" />
+    </form>
 </head>
 <body>
     

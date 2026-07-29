@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'PPIOInfomiz', #PPIOInfomiz app added
     'users', ##users app
+    'home',
 ]
 
 # Middleware framework

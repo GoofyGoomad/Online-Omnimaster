@@ -22,8 +22,7 @@ from . import views
 urlpatterns = [
     # Uncomment the next line to enable the admin:
     path('admin/', admin.site.urls),
-    
-    path('', views.homepage, name='homepage'),
+    path('', include('home.urls')),
     path('ppioinfomiz', include('PPIOInfomiz.urls')),
     path('', include('users.urls')),
 ]
