@@ -9,13 +9,16 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 
 def homepage(request): #Add homepage.html as a view for the web app
-    username_verification = request.user.username 
-    #request.POST.get('username')
-    """
-    #Use this to reset bytecoins or if bytecoins breaks for whatever reason
-    UsersBytecoins = BytecoinsUserList(username=username_verification, bytecoins=0)
-    UsersBytecoins.save()
-    """
-    user = BytecoinsUserList.objects.get(username=username_verification)
-    bytecoins = user.bytecoins
-    return render(request, 'header.html', {'bytecoins': bytecoins})
+    if request.user.is_authenticated:        
+        username_verification = request.user.username 
+        #request.POST.get('username')
+        """
+        #Use this to reset bytecoins or if bytecoins breaks for whatever reason
+        UsersBytecoins = BytecoinsUserList(username=username_verification, bytecoins=0)
+        UsersBytecoins.save()
+        """
+        user = BytecoinsUserList.objects.get(username=username_verification)
+        bytecoins = user.bytecoins
+        return render(request, 'header.html', {'bytecoins': bytecoins})
+    else:
+        return redirect('/login')
