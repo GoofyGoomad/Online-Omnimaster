@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <script var bitecoins = {{bytecoins}}></script>
+    <script src="{% static 'js/ppioinfomiz_home.js'%}"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protecting Your Personal Information Online Infomiz</title>
+</head>
+    <h6 id="question"></h6>
+    <button id="answer1"></button>
+    <button id="answer2"></button>
+    <button id="answer3"></button>
+    <button id="answer4"></button>
+</html>
+Learnt this from https://www.geeksforgeeks.org/machine-learning/how-to-pass-data-to-javascript-in-django-framework/
+<script>
+    function CheckAnswer() {
+        var bytecoins = JSON.parse("{{bytecoins}}");
+        var question = document.getElementById("question").value;
+        var answer1 = document.getElementById("answer1").value;
+        var answer2 = document.getElementById("answer2").value;
+        var answer3 = document.getElementById("answer3").value;
+        var answer4 = document.getElementById("answer4").value;
+
+        question.innerHTML = "What is NOT an example of personal information."
+    }
