@@ -64,8 +64,11 @@ def register(request):
         user.set_password(password)
         user.save()
         
-        UsersBytecoins = BytecoinsUserList(username=username, bytecoins=0)
-        UsersBytecoins.save()
+        fake_UsersBytecoins = BytecoinsUserList(username=username, bytecoins=0)
+        fake_UsersBytecoins.save()
+        
+        fake_QuestsCompleted = QuestsCompleted(username=username)#, ppioinfomiz_read=False, ppioinfomiz=False, fake_or_real=False, password_cracker=False, cyber_stats_read=False, recommended_tools_read=False, click_or_trick=False, go_or_no=False)
+        fake_QuestsCompleted.save()
         
         # Display an information message indicating successful account creation
         messages.info(request, "Account created Successfully!")

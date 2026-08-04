@@ -9,7 +9,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 
 #View for /ppioinfomiz
-def PPIOInfomiz(request):
+def PPIOInfomiz_home(request):
     username_verification = request.user.username 
     #request.POST.get('username')
     user = BytecoinsUserList.objects.get(username=username_verification)
