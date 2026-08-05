@@ -36,3 +36,4 @@ def earn_bytecoins(bytecoins_added, username_verification):
         fake_bytecoins = str(fake_bytecoins)
         bytecoinslist.bytecoins = fake_bytecoins
         bytecoinslist.save()
+        return

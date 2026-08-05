@@ -13,8 +13,9 @@ def PPIOInfomiz_home(request):
     username_verification = request.user.username 
     #request.POST.get('username')
     user = BytecoinsUserList.objects.get(username=username_verification)
+    username = user.username
     bytecoins = user.bytecoins
-    return render(request, 'ppioinfomiz_home.html', {'bytecoins': bytecoins})
+    return render(request, 'ppioinfomiz_home.html', {'bytecoins': bytecoins, 'username': username})#, {'username': username},)
 def PPIOInfomiz_quiz(request):
     username_verification = request.user.username 
     #request.POST.get('username')

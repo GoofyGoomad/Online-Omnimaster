@@ -15,8 +15,8 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
     {% block content %}
     <script>
         class TempQ { // Template class for questions
-            constructor(question, o1, o2, o3, o4, a) {
-                // Parameters in order are question, option1, option2, option3, option4, and correct answer
+            constructor(question, o1, o2, o3, o4, a, exp) {
+                // Parameters in order are question, option1, option2, option3, option4, correct answer, and explanation
                 this.question = question;
 
                 //Scramble options with Knuth Shuffle method (https://www.geeksforgeeks.org/javascript/how-to-shuffle-the-elements-of-an-array-in-javascript/)
@@ -31,6 +31,8 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
                 this.o2 = ScrambledOptions[1];
                 this.o3 = ScrambledOptions[2];
                 this.o4 = ScrambledOptions[3];
+
+                this.exp = exp;
             }
         }
     </script>
@@ -45,7 +47,7 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
     <script>
         function QuestionMaker() {            
             // Creation of questions
-            const PersonalInfoQ = new TempQ("What is NOT an example of personal information?", "Full name", "Phone number", "Public username", "Password", "Public username");
+            const PersonalInfoQ = new TempQ("What is NOT an example of personal information?", "Full name", "Phone number", "Public username", "Password", "Public username", "A public username is avaiblable for everyone to see, and is not specific to you so it is not personal information.");
 
             //Grab html elements and 'hijack' them (This is what I think happens)
             var bytecoins = JSON.parse("{{bytecoins}}");
@@ -63,14 +65,15 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
             option4.innerHTML = PersonalInfoQ.o4;
 
             real_answer = PersonalInfoQ.a;
+            question_explanation = PersonalInfoQ.exp;
             return real_answer
         }
 
         function CheckAnswer(option_chosen) {
-            if (((document.getElementById(option_chosen).innerHTML)) == "Public username") {
-                document.getElementById("question_result").innerHTML = "Correct";
+            if (((document.getElementById(option_chosen).innerHTML)) == "real_answer") {
+                document.getElementById("question_result").innerHTML = "Correct" + question_explanation;
             } else {
-                document.getElementById("question_result").innerHTML = "Wrong";
+                document.getElementById("question_result").innerHTML = "Wrong" + question_explanation;
             }
         }
     </script>
