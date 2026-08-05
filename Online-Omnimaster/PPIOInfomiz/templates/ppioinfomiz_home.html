@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    {% load static %}
-    <script var bitecoins = {{bytecoins}}></script>
-    <script src="{% static 'js/ppioinfomiz_home.js'%}"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Protecting Your Personal Information Online Infomiz</title>
@@ -15,7 +12,7 @@
     <p>These could be your:</p>
     <ul>
         <li>Full name</li>
-        <li>Birth data</li>
+        <li>Birth date</li>
         <li> Phone number or parent's phone number</li>
         <li>Home address</li>
         <li>Password</li>
@@ -69,11 +66,14 @@
         <li>Especially do not connect to random people's hotspots, as they can intercept personal data sent from your device</li>
         <li>On unsafe networks, you can use a vpn like Proton VPN to make your connection secure</li>
     </ul>
-    <button onclick=''></button>
+    <button onclick='{{earn_bytecoins 20 "test"}}'></button>
+    <button><a href="{% url 'ppioinfomiz_quiz' %}">Start Quiz</a></button>
 </head>
 <body>
     
 </body>
 </html>
-https://au.pcmag.com/password-managers/62543/bitwarden
-https://www.esafety.gov.au/young-people/protecting-your-identity
+<!--
+    https://au.pcmag.com/password-managers/62543/bitwarden
+    https://www.esafety.gov.au/young-people/protecting-your-identity
+-->

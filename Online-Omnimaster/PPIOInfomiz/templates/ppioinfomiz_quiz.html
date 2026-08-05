@@ -1,3 +1,6 @@
+<!--
+Yes, I know the answers can be seen with the browser debugger or source viewer but I may or may not find a workaround.
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,23 +9,75 @@
     <script src="{% static 'js/ppioinfomiz_home.js'%}"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Protecting Your Personal Information Online Infomiz</title>
+    <title>Protecting Your Personal Information Online Infomiz!</title>
 </head>
-    <h6 id="question"></h6>
-    <button id="answer1"></button>
-    <button id="answer2"></button>
-    <button id="answer3"></button>
-    <button id="answer4"></button>
-</html>
-Learnt this from https://www.geeksforgeeks.org/machine-learning/how-to-pass-data-to-javascript-in-django-framework/
-<script>
-    function CheckAnswer() {
-        var bytecoins = JSON.parse("{{bytecoins}}");
-        var question = document.getElementById("question").value;
-        var answer1 = document.getElementById("answer1").value;
-        var answer2 = document.getElementById("answer2").value;
-        var answer3 = document.getElementById("answer3").value;
-        var answer4 = document.getElementById("answer4").value;
+<body>
+    {% block content %}
+    <script>
+        class TempQ { // Template class for questions
+            constructor(question, o1, o2, o3, o4, a) {
+                // Parameters in order are question, option1, option2, option3, option4, and correct answer
+                this.question = question;
 
-        question.innerHTML = "What is NOT an example of personal information."
-    }
+                //Scramble options with Knuth Shuffle method (https://www.geeksforgeeks.org/javascript/how-to-shuffle-the-elements-of-an-array-in-javascript/)
+                const ScrambledOptions = [o1, o2, o3, o4];
+                for (let i = ScrambledOptions.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [ScrambledOptions[i], ScrambledOptions[j]] = [ScrambledOptions[j], ScrambledOptions[i]];
+                }
+
+                // Set class options to the new scrambled options
+                this.o1 = ScrambledOptions[0];
+                this.o2 = ScrambledOptions[1];
+                this.o3 = ScrambledOptions[2];
+                this.o4 = ScrambledOptions[3];
+            }
+        }
+    </script>
+    {% endblock %}
+
+    <h2 id="question"></h2>
+    <button id="answer1" onclick="CheckAnswer('answer1')"</button>
+    <button id="answer2" onclick="CheckAnswer('answer2')"></button>
+    <button id="answer3" onclick="CheckAnswer('answer3')"></button>
+    <button id="answer4" onclick="CheckAnswer('answer4')"></button>
+    <p id="question_result"></p>
+    <script>
+        function QuestionMaker() {            
+            // Creation of questions
+            const PersonalInfoQ = new TempQ("What is NOT an example of personal information?", "Full name", "Phone number", "Public username", "Password", "Public username");
+
+            //Grab html elements and 'hijack' them (This is what I think happens)
+            var bytecoins = JSON.parse("{{bytecoins}}");
+            var question = document.getElementById("question");
+            var option1 = document.getElementById("answer1");
+            var option2 = document.getElementById("answer2");
+            var option3 = document.getElementById("answer3");
+            var option4 = document.getElementById("answer4");
+            
+            //Change html to show questions and options
+            question.innerHTML = PersonalInfoQ.question
+            option1.innerHTML = PersonalInfoQ.o1;
+            option2.innerHTML = PersonalInfoQ.o2;
+            option3.innerHTML = PersonalInfoQ.o3;
+            option4.innerHTML = PersonalInfoQ.o4;
+
+            real_answer = PersonalInfoQ.a;
+            return real_answer
+        }
+
+        function CheckAnswer(option_chosen) {
+            if (((document.getElementById(option_chosen).innerHTML)) == "Public username") {
+                document.getElementById("question_result").innerHTML = "Correct";
+            } else {
+                document.getElementById("question_result").innerHTML = "Wrong";
+            }
+        }
+    </script>
+    <script>
+        QuestionMaker()
+    </script>
+</body>
+</html>
+
+<!-- Learnt this from https://www.geeksforgeeks.org/machine-learning/how-to-pass-data-to-javascript-in-django-framework/ -->
