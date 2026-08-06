@@ -68,9 +68,12 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
             }
         }
         // Creation of questions
-        const PersonalInfoQ = new TempQ("PersonalInfoQ", "What is NOT an example of personal information?", "Full name", "Phone number", "Public username", "Password", "Public username", "A public username is avaiblable for everyone to see, so it is not specific to you so it is not personal information.");
-        const HowToSecureQ = new TempQ("HowToSecureQ", "How should you keep your personal information secure?", "Only give it out to trusted services", "Share it to my friends and family", "Put it in a text file on a computer", "Go to random websites and put it there", "Only give it out to trusted services", "Trusted services like the Government keep your personal info secure, whilst sharing it to insecure places will risk your data being leaked.")
-
+        const PersonalInfoQ = new TempQ("PersonalInfoQ", "What is NOT an example of personal information?", "Your full name", " Your phone number", "Your public username", "Your reposted meme", "Your reposted meme", "A meme that has been reposted several times is not specific to you, so it is not personal information.");
+        const HowToSecureQ = new TempQ("HowToSecureQ", "What is 1 way to keep your personal information secure?", "Only give it out to trusted services", "Share it to my friends and family", "Put it in a text file on a computer", "Go to random websites and put it there", "Only give it out to trusted services", "Trusted services like the Government keep your personal info secure, whilst sharing it to insecure places will risk your data being leaked.")
+        const WhoSharePasswordQ = new TempQ("WhoSharePasswordQ", "Who should you share your passwords to (besides yourself)?", "")
+        const WhatToolQ = new TempQ("WhatToolQ", "What is 1 tool you can use to store your passwords (personal information)?", "Password manager", "Social media account", "Physical notebook", "A trustworthy friend", "Password manager", "A password manager like Bitwarden can store passwords securely, while storing passwords on a physical notebook could easily be seen or stolen (and it's less convenient).")
+        const WhatIsMultiFactQ = new TempQ("WhatIsMultiFactQ", "What is multi factor authentication?", "When you email the government to sign in for you", "When the service sends a code to your phone for you to enter", "When you enter your password again", "When you get another person to sign in for you.", "When the service sends a code to your phone for you to enter", "It is usually when the service sends a code, although it might use an authenticator app for some services.")
+        const Wh
 
     </script>
     {% endblock %}
