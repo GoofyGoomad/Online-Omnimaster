@@ -4,20 +4,42 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    {% load static %}
-    <script var bitecoins = {{bytecoins}}></script>
-    <script src="{% static 'js/ppioinfomiz_home.js'%}"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Protecting Your Personal Information Online Infomiz!</title>
 </head>
 <body>
+    <h2 id="question"></h2>
+    <button id="answer1" onclick="CheckAnswer('answer1')"</button>
+    <button id="answer2" onclick="CheckAnswer('answer2')"></button>
+    <button id="answer3" onclick="CheckAnswer('answer3')"></button>
+    <button id="answer4" onclick="CheckAnswer('answer4')"></button>
+    <p id="question_result"></p>
+    <br>
+    <button id = "next_question" onclick="QuestionMaker()">Go to next question</button>
+    <br>
+    <button id="go_home"><a href="{% url 'homepage' %}">Go back to Home</a></button>
     {% block content %}
     <script>
+        go_home_button = document.getElementById("go_home");
+        next_question_button = document.getElementById("next_question");
+        go_home_button.style.display = "none";
+
+        //Grab html elements and 'hijack' them (This is what I think happens)
+        var bytecoins = JSON.parse("{{bytecoins}}");
+        var question = document.getElementById("question");
+        var option1 = document.getElementById("answer1");
+        var option2 = document.getElementById("answer2");
+        var option3 = document.getElementById("answer3");
+        var option4 = document.getElementById("answer4");
+
+        const questionCollection = [];
+
         class TempQ { // Template class for questions
-            constructor(question, o1, o2, o3, o4, a, exp) {
+            constructor(id, question, o1, o2, o3, o4, a, exp) {
                 // Parameters in order are question, option1, option2, option3, option4, correct answer, and explanation
                 this.question = question;
+                this.a = a;
 
                 //Scramble options with Knuth Shuffle method (https://www.geeksforgeeks.org/javascript/how-to-shuffle-the-elements-of-an-array-in-javascript/)
                 const ScrambledOptions = [o1, o2, o3, o4];
@@ -33,48 +55,70 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
                 this.o4 = ScrambledOptions[3];
 
                 this.exp = exp;
+                this.id = id;
+
+                questionCollection.push(this.id);
+            }
+            SetMyQuestions() {
+                question.innerHTML = this.question;
+                option1.innerHTML = this.o1;
+                option2.innerHTML = this.o2;
+                option3.innerHTML = this.o3;
+                option4.innerHTML = this.o4;
             }
         }
+        // Creation of questions
+        const PersonalInfoQ = new TempQ("PersonalInfoQ", "What is NOT an example of personal information?", "Full name", "Phone number", "Public username", "Password", "Public username", "A public username is avaiblable for everyone to see, so it is not specific to you so it is not personal information.");
+        const HowToSecureQ = new TempQ("HowToSecureQ", "How should you keep your personal information secure?", "Only give it out to trusted services", "Share it to my friends and family", "Put it in a text file on a computer", "Go to random websites and put it there", "Only give it out to trusted services", "Trusted services like the Government keep your personal info secure, whilst sharing it to insecure places will risk your data being leaked.")
+
+
     </script>
     {% endblock %}
 
-    <h2 id="question"></h2>
-    <button id="answer1" onclick="CheckAnswer('answer1')"</button>
-    <button id="answer2" onclick="CheckAnswer('answer2')"></button>
-    <button id="answer3" onclick="CheckAnswer('answer3')"></button>
-    <button id="answer4" onclick="CheckAnswer('answer4')"></button>
-    <p id="question_result"></p>
     <script>
         function QuestionMaker() {            
-            // Creation of questions
-            const PersonalInfoQ = new TempQ("What is NOT an example of personal information?", "Full name", "Phone number", "Public username", "Password", "Public username", "A public username is avaiblable for everyone to see, and is not specific to you so it is not personal information.");
+            next_question_button.style.display = "none";
+            document.getElementById("question_result").innerHTML = "";
 
-            //Grab html elements and 'hijack' them (This is what I think happens)
-            var bytecoins = JSON.parse("{{bytecoins}}");
-            var question = document.getElementById("question");
-            var option1 = document.getElementById("answer1");
-            var option2 = document.getElementById("answer2");
-            var option3 = document.getElementById("answer3");
-            var option4 = document.getElementById("answer4");
-            
-            //Change html to show questions and options
-            question.innerHTML = PersonalInfoQ.question
-            option1.innerHTML = PersonalInfoQ.o1;
-            option2.innerHTML = PersonalInfoQ.o2;
-            option3.innerHTML = PersonalInfoQ.o3;
-            option4.innerHTML = PersonalInfoQ.o4;
+            //Scramble options with Knuth Shuffle method (https://www.geeksforgeeks.org/javascript/how-to-shuffle-the-elements-of-an-array-in-javascript/)
+            for (let i = questionCollection.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [questionCollection[i], questionCollection[j]] = [questionCollection[j], questionCollection[i]];
+            }
+            currentQuestion = questionCollection[0];
+            //removeItem(questionCollection, currentQuestion);
+            questionCollection.shift();
 
-            real_answer = PersonalInfoQ.a;
-            question_explanation = PersonalInfoQ.exp;
-            return real_answer
+            console.log(currentQuestion)
+
+            if (currentQuestion != null) {
+                if (currentQuestion == "PersonalInfoQ") {
+                    PersonalInfoQ.SetMyQuestions();
+                    real_answer = PersonalInfoQ.a;
+                    question_explanation = PersonalInfoQ.exp;
+                } else if (currentQuestion == "HowToSecureQ") {
+                    HowToSecureQ.SetMyQuestions();
+                    real_answer = HowToSecureQ.a;
+                    question_explanation = HowToSecureQ.exp;
+                }
+                return real_answer, question_explanation
+            } else {
+                go_home_button.style.display = "block";
+                question.style.display = "none";
+                option1.style.display = "none";
+                option2.style.display = "none";
+                option3.style.display = "none";
+                option4.style.display = "none";
+            }
         }
 
         function CheckAnswer(option_chosen) {
-            if (((document.getElementById(option_chosen).innerHTML)) == "real_answer") {
-                document.getElementById("question_result").innerHTML = "Correct" + question_explanation;
+            if (((document.getElementById(option_chosen).innerHTML)) == real_answer) {
+                document.getElementById("question_result").innerHTML = "Correct - " + question_explanation;
             } else {
-                document.getElementById("question_result").innerHTML = "Wrong" + question_explanation;
+                document.getElementById("question_result").innerHTML = "Wrong - " + question_explanation;
             }
+            next_question_button.style.display = "block";
         }
     </script>
     <script>
