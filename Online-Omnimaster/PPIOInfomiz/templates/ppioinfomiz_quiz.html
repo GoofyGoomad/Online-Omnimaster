@@ -3,12 +3,14 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
 -->
 <!DOCTYPE html>
 <html lang="en">
+{% load template_functions %}
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Protecting Your Personal Information Online Infomiz!</title>
 </head>
 <body>
+    <h3 id = "score"></h3> <h3>out of</h3> <h3 id="total_answered"></h3> <h3>correct.</h3>
     <h2 id="question"></h2>
     <button id="answer1" onclick="CheckAnswer('answer1')"</button>
     <button id="answer2" onclick="CheckAnswer('answer2')"></button>
@@ -26,12 +28,17 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
 
         //Grab html elements and 'hijack' them (This is what I think happens)
         var bytecoins = JSON.parse("{{bytecoins}}");
+        //var earn_bytecoins = JSON.parse("{%earn_bytecoins 5 username %}")
         var question = document.getElementById("question");
         var option1 = document.getElementById("answer1");
         var option2 = document.getElementById("answer2");
         var option3 = document.getElementById("answer3");
         var option4 = document.getElementById("answer4");
+        var score_text = document.getElementById("score");
+        var total_answered_text = document.getElementById("total_answered");
 
+        score_text.innerHTML = "0";
+        total_answered_text.innerHTML = "0";
         const questionCollection = [];
 
         class TempQ { // Template class for questions
@@ -68,11 +75,13 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
         }
         // Creation of questions
         const PersonalInfoQ = new TempQ("PersonalInfoQ", "What is NOT an example of personal information?", "Your full name", " Your phone number", "Your public username", "Your reposted meme", "Your reposted meme", "A meme that has been reposted several times is not specific to you, so it is not personal information.");
-        const HowToSecureQ = new TempQ("HowToSecureQ", "What is 1 way to keep your personal information secure?", "Only give it out to trusted services", "Share it to my friends and family", "Put it in a text file on a computer", "Go to random websites and put it there", "Only give it out to trusted services", "Trusted services like the Government keep your personal info secure, whilst sharing it to insecure places will risk your data being leaked.")
-        const WhoSharePasswordQ = new TempQ("WhoSharePasswordQ", "Who should you share your passwords to (besides yourself)?", "")
-        const WhatToolQ = new TempQ("WhatToolQ", "What is 1 tool you can use to store your passwords (personal information)?", "Password manager", "Social media account", "Physical notebook", "A trustworthy friend", "Password manager", "A password manager like Bitwarden can store passwords securely, while storing passwords on a physical notebook could easily be seen or stolen (and it's less convenient).")
-        const WhatIsMultiFactQ = new TempQ("WhatIsMultiFactQ", "What is multi factor authentication?", "When you email the government to sign in for you", "When the service sends a code to your phone for you to enter", "When you enter your password again", "When you get another person to sign in for you.", "When the service sends a code to your phone for you to enter", "It is usually when the service sends a code, although it might use an authenticator app for some services.")
-        //const Wh
+        const HowToSecureQ = new TempQ("HowToSecureQ", "What is 1 way to keep your personal information secure?", "Only give it out to trusted services", "Share it to my friends and family", "Put it in a text file on a computer", "Go to random websites and put it there", "Only give it out to trusted services", "Trusted services like the Government keep your personal info secure, whilst sharing it to insecure places will risk your data being leaked.");
+        const WhoSharePasswordQ = new TempQ("WhoSharePasswordQ", "Who should you share your passwords to (besides yourself)?", "Friends", "Family", "Random strangers online", "Nobody", "Nobody", "You should only keep your passwords to yourself and secure services to avoid them being leaked and your accounts being stolen.");
+        const WhatToolQ = new TempQ("WhatToolQ", "What is 1 tool you can use to store your passwords (personal information)?", "Password manager", "Social media account", "Physical notebook", "A trustworthy friend", "Password manager", "A password manager like Bitwarden can store passwords securely, while storing passwords on a physical notebook could easily be seen or stolen (and it's less convenient).");
+        const WhatIsMultiFactQ = new TempQ("WhatIsMultiFactQ", "What is multi factor authentication?", "When you email the government to sign in for you", "When the service sends a code to your phone for you to enter", "When you enter your password again", "When you get another person to sign in for you.", "When the service sends a code to your phone for you to enter", "It is usually when the service sends a code, although it might use an authenticator app for some services.");
+        const WhatDoesMultiFactDoQ = new TempQ("WhatDoesMultiFactDoQ", "What is the purpose of multi-factor authentication?", "Increases your layers of security", "Encrypts your data", "Makes your passwords more secure", "You need to make two passwords", "Increases your layers of security", "Multi factor authentication adds another layer of security by making the person trying to login have to enter a code.");
+        const HowOftenUpdateQ = new TempQ("HowOftenUpdateQ", "How often should you check for device updates?", "Once a week", "Once a month", "Once a fortnite", "Never", "Once a week", "This allows to keep your device up to date for security patches whilst not making it a hassle.");
+        const WhenUnsafeQ = new TempQ("WhenUnsafeQ", "When should you only connect to an unsafe network (NOT RECOMMENDED)?", "With a VPN", "With a HTTPS", "With a HTTP", "With a PHP", "With a VPN", "A VPN can encrypt your internet traffic, keeping your data secure (although I recommend not using unsafe networks even with a VPN).");
 
     </script>
     <script>
@@ -89,7 +98,7 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
             //removeItem(questionCollection, currentQuestion);
             questionCollection.shift();
 
-            console.log(currentQuestion)
+            //console.log(currentQuestion)
             //console.log(questionCollection)
 
             if (currentQuestion != null) {
@@ -105,8 +114,28 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
                     WhoSharePasswordQ.SetMyQuestions();
                     real_answer = WhoSharePasswordQ.a;
                     question_explanation = WhoSharePasswordQ.exp;
+                } else if (currentQuestion == "WhatToolQ") {
+                    WhatToolQ.SetMyQuestions();
+                    real_answer = WhatToolQ.a;
+                    question_explanation = WhatToolQ.exp;
+                }  else if (currentQuestion == "WhatIsMultiFactQ") {
+                    WhatIsMultiFactQ.SetMyQuestions();
+                    real_answer = WhatIsMultiFactQ.a;
+                    question_explanation = WhatIsMultiFactQ.exp;
+                }  else if (currentQuestion == "WhatDoesMultiFactDoQ") {
+                    WhatDoesMultiFactDoQ.SetMyQuestions();
+                    real_answer = WhatDoesMultiFactDoQ.a;
+                    question_explanation = WhatDoesMultiFactDoQ.exp;
+                }  else if (currentQuestion == "HowOftenUpdateQ") {
+                    HowOftenUpdateQ.SetMyQuestions();
+                    real_answer = HowOftenUpdateQ.a;
+                    question_explanation = HowOftenUpdateQ.exp;
+                }  else if (currentQuestion == "WhenUnsafeQ") {
+                    WhenUnsafeQ.SetMyQuestions();
+                    real_answer = WhenUnsafeQ.a;
+                    question_explanation = WhenUnsafeQ.exp;
                 }
-                return real_answer, question_explanation
+                return real_answer, question_explanation;
             } else {
                 go_home_button.style.display = "block";
                 question.style.display = "none";
@@ -116,12 +145,28 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
                 option4.style.display = "none";
             }
         }
-
+        
         function CheckAnswer(option_chosen) {
             if (((document.getElementById(option_chosen).innerHTML)) == real_answer) {
                 document.getElementById("question_result").innerHTML = "Correct - " + question_explanation;
+
+                currentScore = parseInt(score_text.innerHTML);
+                totalAnswered = parseInt(total_answered_text.innerHTML);
+
+                currentScore += 1;
+                totalAnswered += 1;
+
+                score_text.innerHTML = currentScore.toString();
+                total_answered_text.innerHTML = totalAnswered.toString();
+
+                //{%earn_bytecoins 5 username %}
+
             } else {
                 document.getElementById("question_result").innerHTML = "Wrong - " + question_explanation;
+
+                totalAnswered = parseInt(total_answered_text.innerHTML);
+                totalAnswered += 1;
+                total_answered_text.innerHTML = totalAnswered.toString();
             }
             next_question_button.style.display = "block";
         }
