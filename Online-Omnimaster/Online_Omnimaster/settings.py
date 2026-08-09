@@ -38,8 +38,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'PPIOInfomiz', #PPIOInfomiz app added
-    'users', ##users app
-    'home',
+    'users', #users app
+    'home', # App for homepage
+    'passwordcracker',
 ]
 
 # Middleware framework

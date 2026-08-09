@@ -25,4 +25,5 @@ urlpatterns = [
     path('', include('home.urls')),
     path('ppioinfomiz', include('PPIOInfomiz.urls')),
     path('', include('users.urls')),
+    path('passwordcracker', include('passwordcracker.urls'))
 ]
