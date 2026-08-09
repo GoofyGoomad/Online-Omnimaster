@@ -63,7 +63,10 @@
         <li>Especially do not connect to random people's hotspots, as they can intercept personal data sent from your device</li>
         <li>On unsafe networks, you can use a vpn like Proton VPN to make your connection secure</li>
     </ul>
-    <button onclick="{%earn_bytecoins 20 username %}">Earn Bytecoins</button>
+    <script>
+        var thing = {% earn_bytecoins 20 username %};
+    </script>
+    <button onclick="thing">Earn Bytecoins</button>
     <button><a href="{% url 'ppioinfomiz_quiz' %}">Start Quiz</a></button>
 </head>
 <body>
