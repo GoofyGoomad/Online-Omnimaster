@@ -7,6 +7,7 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.http import JsonResponse
 
 #View for /ppioinfomiz
 def PPIOInfomiz_home(request):
@@ -23,3 +24,22 @@ def PPIOInfomiz_quiz(request):
     bytecoins = user.bytecoins
     username = user.username
     return render(request, 'ppioinfomiz_quiz.html', {'bytecoins': bytecoins, 'username': username})
+
+def earn_bytecoins(request):
+        print("This ran.")
+        if request.method == 'POST':
+            user = BytecoinsUserList.objects.get(username="test")
+
+            bytecoinslist = BytecoinsUserList.objects.get(username="test")
+            user = BytecoinsUserList.objects.get(username="test")
+            bytecoins = user.bytecoins
+
+            
+            fake_bytecoins = str(bytecoins)
+            fake_bytecoins = int(fake_bytecoins)
+            fake_bytecoins += 20
+            fake_bytecoins = str(fake_bytecoins)
+            bytecoinslist.bytecoins = fake_bytecoins
+            bytecoinslist.save()
+            
+            return JsonResponse({"bytecoins": bytecoins})

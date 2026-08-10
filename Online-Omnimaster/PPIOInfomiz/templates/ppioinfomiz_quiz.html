@@ -9,6 +9,8 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Protecting Your Personal Information Online Infomiz!</title>
 </head>
+{% block permaheader %}
+{% endblock %}
 <body>
     <h3 id = "score"></h3> <h3>out of</h3> <h3 id="total_answered"></h3> <h3>correct.</h3>
     <h2 id="question"></h2>
@@ -28,7 +30,7 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
 
         //Grab html elements and 'hijack' them (This is what I think happens)
         var bytecoins = JSON.parse("{{bytecoins}}");
-        //var earn_bytecoins = JSON.parse("{%earn_bytecoins 5 username %}")
+
         var question = document.getElementById("question");
         var option1 = document.getElementById("answer1");
         var option2 = document.getElementById("answer2");
@@ -84,7 +86,17 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
         const WhenUnsafeQ = new TempQ("WhenUnsafeQ", "When should you only connect to an unsafe network (NOT RECOMMENDED)?", "With a VPN", "With a HTTPS", "With a HTTP", "With a PHP", "With a VPN", "A VPN can encrypt your internet traffic, keeping your data secure (although I recommend not using unsafe networks even with a VPN).");
 
     </script>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
     <script>
+        function EarnBytecoins() {
+            $.ajax ({
+                type: 'POST',
+                url: "{% url 'earn_bytecoins' %}",
+                data: {'bytecoins': '{{bytecoins}}', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                datatype: 'json',
+                success: console.log("Ajax worked")
+            });
+        }
         function QuestionMaker() {            
             next_question_button.style.display = "none";
             document.getElementById("question_result").innerHTML = "";
@@ -159,6 +171,9 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
                 score_text.innerHTML = currentScore.toString();
                 total_answered_text.innerHTML = totalAnswered.toString();
 
+                
+
+                EarnBytecoins();
             } else {
                 document.getElementById("question_result").innerHTML = "Wrong - " + question_explanation;
 

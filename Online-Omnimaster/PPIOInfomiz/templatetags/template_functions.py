@@ -19,13 +19,8 @@ from django.contrib.auth.models import User
 @register.simple_tag
 def earn_bytecoins(bytecoins_added, username_verification):
         user = BytecoinsUserList.objects.get(username="test")
-        #fake_bytecoins = user.bytecoins
-        
-        #user.bytecoins = user.update(F('bytecoins'))
-        #user.save(bytecoins=F(fake_bytecoins) + F(bytecoins_added))
+
         bytecoinslist = BytecoinsUserList.objects.get(username=username_verification)
-        
-        #request.POST.get('username')
         user = BytecoinsUserList.objects.get(username=username_verification)
         bytecoins = user.bytecoins
 
