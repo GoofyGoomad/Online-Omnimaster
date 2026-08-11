@@ -37,7 +37,7 @@ def earn_bytecoins(request):
             
             fake_bytecoins = str(bytecoins)
             fake_bytecoins = int(fake_bytecoins)
-            fake_bytecoins += 20
+            fake_bytecoins += 5
             fake_bytecoins = str(fake_bytecoins)
             bytecoinslist.bytecoins = fake_bytecoins
             bytecoinslist.save()
