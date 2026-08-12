@@ -64,6 +64,13 @@ class ShopItemsForUsers(models.Model):
     
     """
     Colour themes for the user's profile
+    1 - wheat
+    2 - green
+    3 - darkblue
+    4 - chocolate
+    5 - pink
+    6 - gold
+    7 - hacker
     """
     
     darkblue_theme = models.BooleanField(default=False)
@@ -76,16 +83,16 @@ class ShopItemsForUsers(models.Model):
     
     """
     Nickname ID Guide
-    1 - "Hacker"
-    2 - "The Admin"
+    1 - "Supporter"
+    2 - "Noob"
     3 - "Gamer"
-    4 - "Supporter"
+    4 - "Hacker"
     5 - "Emperor"
     6 - "Programmer"
     7 - "Linux User"
-    8 - "Noob"
+    8 - "The Greatest"
     9 - "Unicorn"
-    10 - "The Greatest"
+    10 - "The Admin"
     """
     
     nname_id1 = models.BooleanField(default=False)

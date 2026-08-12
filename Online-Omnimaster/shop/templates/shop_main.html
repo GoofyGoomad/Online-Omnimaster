@@ -3,22 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bytecoin Shop!</title>
+    <title>Bytecoin Shop</title>
 </head>
 <body>
     <script>
+        const titles = [];
         const title_costs = ["50", "50", "80", "80", "80", "150", "300", "500", "1000", "2000"];
-        current_price = 0;
+        current_title_price_index = 0;
+
+        const themes = []
+        const theme_costs = ["100", "150", "150", "250", "300", "500", "1000"];
+        current_theme_price_index = 0;
+
     </script>
+    <p>Prestige Medals</p>
+    <button>Buy 1 medal for 100 bytecoins</button>
+
+    <h4>Titles</h4>
     {% for item in titles %}
-        <p>{{item}}</p>
-        <script>
-            buy_button = document.createElement("button");
-            console.log(current_price);
-            buy_button.innerText = `Buy for ${title_costs[current_price]} bytecoins`;
-            current_price += 1;
-            document.body.appendChild(buy_button);
-        </script>
+        {% if item == "Unavailable" %}
+            <p>{{item}}</p>
+            <p>Item already bought.</p>
+            <script>
+                current_title_price_index += 1;
+        {% else %}
+            <p>{{item}}</p>
+            <script>
+                titles.push("{{ item }}");
+                buy_button = document.createElement("button");
+                buy_button.innerText = `Buy for ${title_costs[current_title_price_index]} bytecoins`;
+                buy_button.id = `title${current_title_price_index}`
+                current_title_price_index += 1;
+                document.body.appendChild(buy_button);
+            </script>
+        {% endif %}
     {% endfor %}
+
+    <h4>Themes</h4>
+    {% for item in themes %}
+        {% if item == "Unavailable" %}
+            <p>{{item}}</p>
+            <p>Item already bought.</p>
+            <script>
+                current_theme_price_index += 1;
+        {% else %}
+            <p>{{item}} theme</p>
+            <script>
+                themes.push("{{ item }}");
+                buy_button = document.createElement("button");
+                buy_button.innerText = `Buy for ${theme_costs[current_theme_price_index]} bytecoins`;
+                buy_button.id = `theme${current_theme_price_index}`
+                current_theme_price_index += 1;
+                document.body.appendChild(buy_button);
+            </script>
+        {% endif %}
+    {% endfor %}
+
+    <h4>Themes</h4>
+    
+
 </body>
 </html>

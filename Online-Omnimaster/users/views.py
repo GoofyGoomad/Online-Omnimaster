@@ -82,6 +82,6 @@ def register(request):
         
         # Display an information message indicating successful account creation
         messages.info(request, "Account created Successfully!")
-        return redirect('/')
+        return redirect('/login')
     
     return render(request, 'users_register.html')
