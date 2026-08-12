@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'users', #users app
     'home', # App for homepage
     'passwordcracker',
+    'shop',
 ]
 
 # Middleware framework

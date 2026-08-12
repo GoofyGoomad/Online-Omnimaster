@@ -77,6 +77,8 @@ def register(request):
         fake_QuestsCompleted.save()
         
         # Adds user to the table of shop items
+        fake_ShopItemsForUsers = ShopItemsForUsers(username=username)
+        fake_ShopItemsForUsers.save()
         
         # Display an information message indicating successful account creation
         messages.info(request, "Account created Successfully!")

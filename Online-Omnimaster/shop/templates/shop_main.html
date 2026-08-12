@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bytecoin Shop!</title>
+</head>
+<body>
+    <script>
+        const title_costs = ["50", "50", "80", "80", "80", "150", "300", "500", "1000", "2000"];
+        current_price = 0;
+    </script>
+    {% for item in titles %}
+        <p>{{item}}</p>
+        <script>
+            buy_button = document.createElement("button");
+            console.log(current_price);
+            buy_button.innerText = `Buy for ${title_costs[current_price]} bytecoins`;
+            current_price += 1;
+            document.body.appendChild(buy_button);
+        </script>
+    {% endfor %}
+</body>
+</html>

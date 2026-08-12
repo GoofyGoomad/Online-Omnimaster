@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 # The components of the user's profile
 class UserProfile(models.Model):
     username = models.CharField(max_length = 30, unique = True)
-    profile_picture = models.ImageField(default = "media/default_profile_picture.png")
+    profile_picture = models.ImageField(upload_to = '', default = "default_profile_picture.png")
     current_title = models.IntegerField(default = 0)
     current_theme = models.CharField(max_length = 20, default = "None")
     current_nname = models.IntegerField(default = 0)
@@ -41,12 +41,12 @@ class ShopItemsForUsers(models.Model):
     Title ID Guide
     1 - "I love Online Omnimaster!"
     2 - "I make sure I am safe online."
-    3 - "I don't get hacked, I am the hacker."
-    4 - "I do Pro Gamer moves."
-    5 - "I use Arch btw."
-    6 - "How do I make an email?"
-    7 - "Am I safe?"
-    8 - "Why did the terminal popup?"
+    3 - "Why did the terminal popup?"
+    4 - "Am I safe?"
+    5 - "How do I make an email?"
+    6 - "I use Arch btw."
+    7 - "I do Pro Gamer moves."
+    8 - "I don't get hacked, I am the hacker."
     9 - "I earned this title. My 1000 used bytecoins says so."
     10 - "Why did I waste my bytecoins on this title?"
     """
