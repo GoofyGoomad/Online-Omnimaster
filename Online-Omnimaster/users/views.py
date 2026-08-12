@@ -65,9 +65,11 @@ def register(request):
         user.save()
         
         # Sets user's profile data for their profile page (This is separate to the module 'user')
+        fake_UserProfile = UserProfile(username=username)
+        fake_UserProfile.save()
         
         # For the bytecoins data stuff
-        fake_UsersBytecoins = BytecoinsUserList(username=username, bytecoins=0)
+        fake_UsersBytecoins = BytecoinsUserList(username=username)
         fake_UsersBytecoins.save()
         
         # Adds the user to the table of quests

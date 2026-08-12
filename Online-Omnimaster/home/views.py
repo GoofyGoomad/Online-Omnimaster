@@ -7,11 +7,12 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from root import *
+from home.root import *
 
 def homepage(request): #Add homepage.html as a view for the web app
     if request.user.is_authenticated:  
-        goodies = basic_view(request)
+        userusername = request.user.username
+        bytecoins, username, profile_picture = basic_view(userusername)
         
         #username_verification = request.user.username 
         #request.POST.get('username')
@@ -22,6 +23,6 @@ def homepage(request): #Add homepage.html as a view for the web app
         """
         #user = BytecoinsUserList.objects.get(username=username_verification)
         #bytecoins = user.bytecoins
-        return render(request, 'header.html', {'bytecoins': goodies.bytecoins, 'profile_picture': goodies.profile_picture})
+        return render(request, 'homepage.html', {'bytecoins': bytecoins, 'profile_picture': profile_picture})
     else:
         return redirect('/login')

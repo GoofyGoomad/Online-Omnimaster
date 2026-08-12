@@ -6,10 +6,10 @@
 		<title>Homepage</title>
 	</head>
 	<body>
-	
+		{% load static %}
 		{% if request.user.is_authenticated %}
-			{%block permaheader%}
-			{%endblock%}
+			{% include "header.html" %}
+			<img src="{% static 'default_profile_picture.jpg' %}">
 			<h1>Welcome To The Homepage!</h1>
 			<p>Complete activities to earn some Bytecoins.</p>
 			<p>You currently have {{ bytecoins }} bytecoins.</p>
@@ -19,7 +19,7 @@
 			<button><a href="/passwordcracker">Password Cracker Test</a></button>
 		{%else%}
 			<button><a href="{% url 'login' %}">Login</a></button>
-  			<button><a href="{% url 'register' %}">Register</a></button>
+			<button><a href="{% url 'register' %}">Register</a></button>
 		{%endif%}
 	</body>
 </html>

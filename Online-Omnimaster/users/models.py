@@ -4,7 +4,7 @@ from django.contrib.auth.models import User
 # The components of the user's profile
 class UserProfile(models.Model):
     username = models.CharField(max_length = 30, unique = True)
-    profile_picture = models.ImageField(default = "default_profile_picture.png")
+    profile_picture = models.ImageField(default = "media/default_profile_picture.png")
     current_title = models.IntegerField(default = 0)
     current_theme = models.CharField(max_length = 20, default = "None")
     current_nname = models.IntegerField(default = 0)
@@ -77,13 +77,13 @@ class ShopItemsForUsers(models.Model):
     """
     Nickname ID Guide
     1 - "Hacker"
-    2 - "Pseudo Admin"
+    2 - "The Admin"
     3 - "Gamer"
     4 - "Supporter"
     5 - "Emperor"
     6 - "Programmer"
     7 - "Linux User"
-    8 - "Artist"
+    8 - "Noob"
     9 - "Unicorn"
     10 - "The Greatest"
     """
