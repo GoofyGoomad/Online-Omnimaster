@@ -1,10 +1,23 @@
 from django.db import models
 from django.contrib.auth.models import User
 
+# The components of the user's profile
+class UserProfile(models.Model):
+    username = models.CharField(max_length = 30, unique = True)
+    profile_picture = models.ImageField(default = "default_profile_picture.png")
+    current_title = models.IntegerField(default = 0)
+    current_theme = models.CharField(max_length = 20, default = "None")
+    current_nname = models.IntegerField(default = 0)
+    
+    def __str__(self): #Don't really know what this does, but I read that it shows the object's place in memory
+        return self.username
+
+# For the user's bytecoins
 class BytecoinsUserList(models.Model):
     username = models.CharField(max_length=30, unique=True)
-    bytecoins = models.IntegerField()
+    bytecoins = models.IntegerField(default = 0)
 
+# For the quests that the user has completed
 class QuestsCompleted(models.Model):
     username = models.CharField(max_length=30, unique=True)
     """
@@ -19,9 +32,10 @@ class QuestsCompleted(models.Model):
     click_or_trick = models.BooleanField(default=False)
     go_or_no = models.BooleanField(default=False)
 
+# Used for the bytecoin shop
 class ShopItemsForUsers(models.Model):
     username = models.CharField(max_length=30, unique=True)
-    prestige_medals = models.IntegerField()
+    prestige_medals = models.IntegerField(default = 0)
     
     """
     Title ID Guide
@@ -37,7 +51,6 @@ class ShopItemsForUsers(models.Model):
     10 - "Why did I waste my bytecoins on this title?"
     """
     
-    current_title = models.IntegerField()
     title_id1 = models.BooleanField(default=False)
     title_id2 = models.BooleanField(default=False)
     title_id3 = models.BooleanField(default=False)
@@ -49,4 +62,39 @@ class ShopItemsForUsers(models.Model):
     title_id9 = models.BooleanField(default=False)
     title_id10 = models.BooleanField(default=False)
     
+    """
+    Colour themes for the user's profile
+    """
     
+    darkblue_theme = models.BooleanField(default=False)
+    gold_theme = models.BooleanField(default=False)
+    green_theme = models.BooleanField(default=False)
+    hotpink_theme = models.BooleanField(default=False)
+    chocolate_theme = models.BooleanField(default=False)
+    hacker_theme = models.BooleanField(default=False) #Actually DarkGreen theme
+    wheat_theme = models.BooleanField(default=False)
+    
+    """
+    Nickname ID Guide
+    1 - "Hacker"
+    2 - "Pseudo Admin"
+    3 - "Gamer"
+    4 - "Supporter"
+    5 - "Emperor"
+    6 - "Programmer"
+    7 - "Linux User"
+    8 - "Artist"
+    9 - "Unicorn"
+    10 - "The Greatest"
+    """
+    
+    nname_id1 = models.BooleanField(default=False)
+    nname_id2 = models.BooleanField(default=False)
+    nname_id3 = models.BooleanField(default=False)
+    nname_id4 = models.BooleanField(default=False)
+    nname_id5 = models.BooleanField(default=False)
+    nname_id6 = models.BooleanField(default=False)
+    nname_id7 = models.BooleanField(default=False)
+    nname_id8 = models.BooleanField(default=False)
+    nname_id9 = models.BooleanField(default=False)
+    nname_id10 = models.BooleanField(default=False)
