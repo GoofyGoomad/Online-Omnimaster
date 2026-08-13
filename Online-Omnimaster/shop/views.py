@@ -29,6 +29,7 @@ def shop_main(request):
     if request.user.is_authenticated:
         titles.clear()
         themes.clear()
+        nicknames.clear()
         
         bytecoins, username_verification, profile_picture = basic_view(request.user.username)
         
@@ -54,8 +55,36 @@ def shop_main(request):
         thcavl(shop_items.gold_theme, "Gold")
         thcavl(shop_items.hacker_theme, "Hacker")
         
-        ncavl(shop_items.nname_id1, )
+        ncavl(shop_items.nname_id1, "Supporter")
+        ncavl(shop_items.nname_id2, "Noob")
+        ncavl(shop_items.nname_id3, "Gamer")
+        ncavl(shop_items.nname_id4, "Hacker")
+        ncavl(shop_items.nname_id5, "Emperor")
+        ncavl(shop_items.nname_id6, "Programmer")
+        ncavl(shop_items.nname_id7, "Linux User")
+        ncavl(shop_items.nname_id8, "The Greatest")
+        ncavl(shop_items.nname_id9, "Unicorn")
+        ncavl(shop_items.nname_id10, "The Admin")
         
         return render(request, "shop_main.html", {'bytecoins': bytecoins, 'username': username_verification, 'profile_picture': profile_picture, 'prestige_medals': prestige_medals, 'titles': titles, 'themes': themes, 'nicknames': nicknames })
     else:
         return redirect('/login')
+
+def shop_purchase(request):
+    if request.method == 'POST':
+        username_verification = request.user.username
+        
+        theuser = BytecoinsUserList.objects.get(username=username_verification)
+        
+        id = request.POST.get('id')
+        name = request.POST.get('name')
+        cost = request.POST.get('cost')
+        
+        bytecoins = theuser.bytecoins
+        
+        if bytecoins >= cost:
+            bytecoins -= cost
+            theuser.save()
+            message = "Purchase successful!"
+        else:
+            message = "Sorry, not enough bytecoins."

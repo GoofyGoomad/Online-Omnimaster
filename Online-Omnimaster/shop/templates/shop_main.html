@@ -6,14 +6,38 @@
     <title>Bytecoin Shop</title>
 </head>
 <body>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
+        // Parameters in function are used to help modularise
+        /*
+        category - Specifies whether it is a theme, nickname, or other
+        id - Its numerical value in its category hierarchy
+        name - Actual name of item, just in case
+        cost - Determines how much the user needs to pay for the item
+        */
+        function Purchase(category, id, name, cost) {
+            $.ajax ({
+                type: 'POST',
+                url: "{% url 'earn_bytecoins' %}",
+                data: {'category': category, 'id': id, 'name': name, 'cost': cost 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                datatype: 'json',
+                success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                    $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+                }
+            });
+        }
+
         const titles = [];
         const title_costs = ["50", "50", "80", "80", "80", "150", "300", "500", "1000", "2000"];
         current_title_price_index = 0;
 
-        const themes = []
+        const themes = [];
         const theme_costs = ["100", "150", "150", "250", "300", "500", "1000"];
         current_theme_price_index = 0;
+
+        const nicknames = [];
+        const nickname_costs = ["75", "100", "200", "300", "400", "500", "600", "800", "1000", "5000"];
+        current_nickname_price_index = 0;
 
     </script>
     <p>Prestige Medals</p>
@@ -22,12 +46,13 @@
     <h4>Titles</h4>
     {% for item in titles %}
         {% if item == "Unavailable" %}
-            <p>{{item}}</p>
+            <p>"{{item}}"</p>
             <p>Item already bought.</p>
             <script>
                 current_title_price_index += 1;
+            </script>
         {% else %}
-            <p>{{item}}</p>
+            <p>"{{item}}"</p>
             <script>
                 titles.push("{{ item }}");
                 buy_button = document.createElement("button");
@@ -59,8 +84,25 @@
         {% endif %}
     {% endfor %}
 
-    <h4>Themes</h4>
-    
+    <h4>Nicknames</h4>
+    {% for item in nicknames %}
+        {% if item == "Unavailable" %}
+            <p>"{{item}}"</p>
+            <p>Item already bought.</p>
+            <script>
+                current_nickname_price_index += 1;
+        {% else %}
+            <p>"{{item}}"</p>
+            <script>
+                nicknames.push("{{ item }}");
+                buy_button = document.createElement("button");
+                buy_button.innerText = `Buy for ${nickname_costs[current_nickname_price_index]} bytecoins`;
+                buy_button.id = `nname${current_nickname_price_index}`
+                current_nickname_price_index += 1;
+                document.body.appendChild(buy_button);
+            </script>
+        {% endif %}
+    {% endfor %}
 
 </body>
 </html>

@@ -26,7 +26,6 @@ def PPIOInfomiz_quiz(request):
     return render(request, 'ppioinfomiz_quiz.html', {'bytecoins': bytecoins, 'username': username})
 
 def earn_bytecoins(request):
-        print("This ran.")
         if request.method == 'POST':
             user = BytecoinsUserList.objects.get(username="test")
 
@@ -42,4 +41,8 @@ def earn_bytecoins(request):
             bytecoinslist.bytecoins = fake_bytecoins
             bytecoinslist.save()
             
-            return JsonResponse({"bytecoins": bytecoins})
+            bytecoinslist = BytecoinsUserList.objects.get(username="test")
+            user = BytecoinsUserList.objects.get(username="test")
+            bytecoins = user.bytecoins
+            
+            return JsonResponse({'bytecoins': bytecoins})
