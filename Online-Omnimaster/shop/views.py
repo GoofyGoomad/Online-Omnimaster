@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from users.models import *
 from shop.root import *
+from django.http import JsonResponse
 
 titles = []
 themes = []
@@ -32,6 +33,7 @@ def shop_main(request):
         nicknames.clear()
         
         bytecoins, username_verification, profile_picture = basic_view(request.user.username)
+        
         
         shop_items = ShopItemsForUsers.objects.get(username=username_verification)
         prestige_medals = shop_items.prestige_medals
@@ -78,13 +80,23 @@ def shop_purchase(request):
         
         id = request.POST.get('id')
         name = request.POST.get('name')
-        cost = request.POST.get('cost')
+        cost = int(request.POST.get('cost'))
+        print(request.POST.get('cost'))
         
         bytecoins = theuser.bytecoins
         
         if bytecoins >= cost:
-            bytecoins -= cost
+            fake_bytecoins = str(bytecoins)
+            fake_bytecoins = int(fake_bytecoins)
+            fake_bytecoins -= cost
+            fake_bytecoins = str(fake_bytecoins)
+            theuser.bytecoins = fake_bytecoins
             theuser.save()
             message = "Purchase successful!"
         else:
             message = "Sorry, not enough bytecoins."
+        
+        theuser = BytecoinsUserList.objects.get(username=username_verification)
+        bytecoins = theuser.bytecoins
+        
+        return JsonResponse({'bytecoins': bytecoins})

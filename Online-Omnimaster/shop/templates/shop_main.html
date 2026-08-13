@@ -6,6 +6,9 @@
     <title>Bytecoin Shop</title>
 </head>
 <body>
+    <a href="/"><h4>Home</h4></a>
+    <p id="bytecoins_display">{{bytecoins}}</p>
+
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
         // Parameters in function are used to help modularise
@@ -18,8 +21,8 @@
         function Purchase(category, id, name, cost) {
             $.ajax ({
                 type: 'POST',
-                url: "{% url 'earn_bytecoins' %}",
-                data: {'category': category, 'id': id, 'name': name, 'cost': cost 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                url: "{% url 'shop_purchase' %}",
+                data: {'category': category, 'id': id, 'name': name, 'cost': cost, 'csrfmiddlewaretoken': '{{csrf_token}}'},
                 datatype: 'json',
                 success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
                     $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
@@ -58,6 +61,9 @@
                 buy_button = document.createElement("button");
                 buy_button.innerText = `Buy for ${title_costs[current_title_price_index]} bytecoins`;
                 buy_button.id = `title${current_title_price_index}`
+                buy_button.onclick = function make_da_purchase() {
+                    Purchase("theme", `${current_title_price_index}`, "{{item}}", title_costs[current_title_price_index]);
+                }
                 current_title_price_index += 1;
                 document.body.appendChild(buy_button);
             </script>
