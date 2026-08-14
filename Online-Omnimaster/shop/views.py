@@ -78,10 +78,13 @@ def shop_purchase(request):
         
         theuser = BytecoinsUserList.objects.get(username=username_verification)
         
+        print(request.POST.get('cost'))
+        
         id = request.POST.get('id')
         name = request.POST.get('name')
         cost = int(request.POST.get('cost'))
         print(request.POST.get('cost'))
+        
         
         bytecoins = theuser.bytecoins
         
@@ -99,4 +102,4 @@ def shop_purchase(request):
         theuser = BytecoinsUserList.objects.get(username=username_verification)
         bytecoins = theuser.bytecoins
         
-        return JsonResponse({'bytecoins': bytecoins})
+        return JsonResponse({'bytecoins': bytecoins, 'message': message})

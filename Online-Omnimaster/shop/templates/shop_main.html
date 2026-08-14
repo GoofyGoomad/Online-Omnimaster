@@ -18,18 +18,42 @@
         name - Actual name of item, just in case
         cost - Determines how much the user needs to pay for the item
         */
-        function Purchase(category, id, name, cost) {
-            $.ajax ({
-                type: 'POST',
-                url: "{% url 'shop_purchase' %}",
-                data: {'category': category, 'id': id, 'name': name, 'cost': cost, 'csrfmiddlewaretoken': '{{csrf_token}}'},
-                datatype: 'json',
-                success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-                    $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
-                }
-            });
+        /*
+        class MyItem {
+            constructor(category, id ,name, cost,) {
+                this.category = category;
+                this.id = id;
+                this.name = name;
+                this.cost = cost;
+            }
+            function Purchase() {
+                $.ajax ({
+                    type: 'POST',
+                    url: "{% url 'shop_purchase' %}",
+                    data: {'category': this.category, 'id': this.id, 'name': this.name, 'cost': this.cost, 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                    datatype: 'json',
+                    success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                        $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+                        alert(response.message);
+                    }
+                });
+            }
         }
+        */
+        function Purchase(category, id, name, cost) {
+                $.ajax ({
+                    type: 'POST',
+                    url: "{% url 'shop_purchase' %}",
+                    data: {'category': category, 'id': id, 'name': name, 'cost': cost, 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                    datatype: 'json',
+                    success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                        $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+                        alert(response.message);
+                    }
+                });
+            }
 
+        const titless = new Map();
         const titles = [];
         const title_costs = ["50", "50", "80", "80", "80", "150", "300", "500", "1000", "2000"];
         current_title_price_index = 0;
@@ -57,12 +81,27 @@
         {% else %}
             <p>"{{item}}"</p>
             <script>
+                titless.set(`title${current_title_price_index}`, title_costs[current_title_price_index]);
                 titles.push("{{ item }}");
+                price = title_costs[current_title_price_index];
                 buy_button = document.createElement("button");
-                buy_button.innerText = `Buy for ${title_costs[current_title_price_index]} bytecoins`;
-                buy_button.id = `title${current_title_price_index}`
+                buy_button.innerText = `Buy for ${price} bytecoins`;
+                buy_button.id = `title${current_title_price_index}`;
+                console.log(price);
+
+                price_storer = document.createElement("p");
+                price_storer.innerHTML = `${price}`;
+                //price_storer.style.display = "none";
+                document.body.appendChild(price_storer);
+
+                console.log(titless);
+                der_cost = parseInt(titless.get(`title${current_title_price_index}`));
+                console.log(der_cost);
+
                 buy_button.onclick = function make_da_purchase() {
-                    Purchase("theme", `${current_title_price_index}`, "{{item}}", title_costs[current_title_price_index]);
+                    der_cost = price_storer.innerHTML;
+                    console.log(der_cost)
+                    Purchase("theme", current_title_price_index, "{{item}}", der_cost);
                 }
                 current_title_price_index += 1;
                 document.body.appendChild(buy_button);
@@ -109,6 +148,8 @@
             </script>
         {% endif %}
     {% endfor %}
-
+    <script>
+        console.log(price_storer.innerHTML);
+    </script>
 </body>
 </html>

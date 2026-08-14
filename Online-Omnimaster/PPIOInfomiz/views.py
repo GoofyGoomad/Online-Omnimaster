@@ -27,10 +27,12 @@ def PPIOInfomiz_quiz(request):
 
 def earn_bytecoins(request):
         if request.method == 'POST':
-            user = BytecoinsUserList.objects.get(username="test")
+            username_verification = request.user.username
+            
+            user = BytecoinsUserList.objects.get(username=username_verification)
 
-            bytecoinslist = BytecoinsUserList.objects.get(username="test")
-            user = BytecoinsUserList.objects.get(username="test")
+            bytecoinslist = BytecoinsUserList.objects.get(username=username_verification)
+            user = BytecoinsUserList.objects.get(username=username_verification)
             bytecoins = user.bytecoins
 
             
@@ -41,8 +43,8 @@ def earn_bytecoins(request):
             bytecoinslist.bytecoins = fake_bytecoins
             bytecoinslist.save()
             
-            bytecoinslist = BytecoinsUserList.objects.get(username="test")
-            user = BytecoinsUserList.objects.get(username="test")
+            bytecoinslist = BytecoinsUserList.objects.get(username=username_verification)
+            user = BytecoinsUserList.objects.get(username=username_verification)
             bytecoins = user.bytecoins
             
             return JsonResponse({'bytecoins': bytecoins})
