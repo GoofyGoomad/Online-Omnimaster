@@ -94,14 +94,15 @@
                 //price_storer.style.display = "none";
                 document.body.appendChild(price_storer);
 
-                console.log(titless);
-                der_cost = parseInt(titless.get(`title${current_title_price_index}`));
-                console.log(der_cost);
+                console.log(titless.get(`title${current_title_price_index}`));
+                //der_cost = parseInt(titless.get(`title${current_title_price_index}`));
+                //console.log(der_cost);
 
                 buy_button.onclick = function make_da_purchase() {
-                    der_cost = price_storer.innerHTML;
-                    console.log(der_cost)
-                    Purchase("theme", current_title_price_index, "{{item}}", der_cost);
+                    console.log(buy_button.id);
+                    der_cost = parseInt(titless.get(buy_button.id));
+                    console.log(der_cost);
+                    Purchase("title", current_title_price_index, "{{item}}", der_cost);
                 }
                 current_title_price_index += 1;
                 document.body.appendChild(buy_button);
