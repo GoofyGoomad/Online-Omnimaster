@@ -1,4 +1,5 @@
 
+from .models import ShopItemsForUsers
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
@@ -85,3 +86,56 @@ def register(request):
         return redirect('/login')
     
     return render(request, 'users_register.html')
+
+purchased_titles = []
+purchased_themes = []
+purchased_nicknames = []
+
+def my_profile(request):
+    titles = ["", "I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"]
+    
+    username_verification = request.user.username
+    
+    theuser = BytecoinsUserList.objects.get(username=username_verification)
+    bytecoins = theuser.bytecoins
+    
+    shop_items = ShopItemsForUsers.objects.get(username=username_verification)
+    
+    user_profile = UserProfile.objects.get(username=username_verification)
+    
+    profile_picture = user_profile.profile_picture
+    prestige_medals = shop_items.prestige_medals
+    current_title = titles[user_profile.current_title]
+    current_theme = user_profile.current_theme
+    current_nickname = user_profile.current_nname
+    
+    return render(request, "my_profile.html", {'username': username_verification, 'bytecoins': bytecoins, 'prestige_medals': prestige_medals, 'profile_picture': profile_picture, 'current_title': current_title, 'current_theme': current_theme, 'current_nickname': current_nickname})
+
+def edit_profile(request):
+    purchased_titles.clear()
+    purchased_themes.clear()
+    purchased_nicknames.clear()
+    username_verification = request.user.username
+    
+    titles = ["I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"]
+    themes = ["Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"]
+    nicknames = ["Hacker", "The Admin", "Gamer", "Supporter", "Emperor", "Programmer", "Linux User", "Noob", "Unicorn", "The Greatest"]
+    
+    shop_items = ShopItemsForUsers.objects.get(username=username_verification)
+    
+    for i in range(10):
+        place_in_model = str("title_id" + str(i + 1))
+        if getattr(shop_items, place_in_model) == True:
+            purchased_titles.append(titles[i])
+    
+    for i in range(7):
+        place_in_model = str("theme_id" + str(i + 1))
+        if getattr(shop_items, place_in_model) == True:
+            purchased_themes.append(themes[i])
+            
+    for i in range(10):
+        place_in_model = str("nickname_id" + str(i + 1))
+        if getattr(shop_items, place_in_model) == True:
+            purchased_nicknames.append(nicknames[i])
+    
+    return render(request, "edit_profile.html", {'purchased_titles': purchased_titles, 'purchased_nicknames': purchased_nicknames})

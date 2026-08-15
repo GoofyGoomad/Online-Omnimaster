@@ -20,6 +20,7 @@
 	<body>
 		{% if request.user.is_authenticated %}
 			{% include "header.html" %}
+			<a href="/profile"><h4>Profile</h4></a>
 			<p id='bytecoins_display'>{{bytecoins}}</p>
 
 			

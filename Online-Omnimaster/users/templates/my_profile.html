@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile</title>
+</head>
+<body>
+    <h2>{{username}}</h2>
+    <h4>A future Online Omnimaster</h4>
+    <h5>Prestige Medals: {{prestige_medals}}
+    
+    {% if current_nickname != "" %}
+        <h6>Also known as "{{current_nickname}}"</h6>
+    {% endif %}
+
+    {% if current_title != "" %}
+        <h6>"{{current_title}}"</h6>
+    {% endif %}
+
+    {% if request.user.username == username %}
+        <a href="/profile/edit">Edit Profile</a>
+    {% endif %}
+</body>
+</html>

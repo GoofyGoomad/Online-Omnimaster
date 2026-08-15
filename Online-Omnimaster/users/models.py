@@ -6,10 +6,10 @@ class UserProfile(models.Model):
     username = models.CharField(max_length = 30, unique = True)
     profile_picture = models.ImageField(upload_to = '', default = "default_profile_picture.png")
     current_title = models.IntegerField(default = 0)
-    current_theme = models.CharField(max_length = 20, default = "None")
+    current_theme = models.IntegerField(default = 0)
     current_nname = models.IntegerField(default = 0)
     
-    def __str__(self): #Don't really know what this does, but I read that it shows the object's place in memory
+    def __str__(self): # Don't really know what this does, but I read that it shows the object's place in memory
         return self.username
 
 # For the user's bytecoins
@@ -73,13 +73,13 @@ class ShopItemsForUsers(models.Model):
     7 - hacker
     """
     
-    darkblue_theme = models.BooleanField(default=False)
-    gold_theme = models.BooleanField(default=False)
-    green_theme = models.BooleanField(default=False)
-    hotpink_theme = models.BooleanField(default=False)
-    chocolate_theme = models.BooleanField(default=False)
-    hacker_theme = models.BooleanField(default=False) #Actually DarkGreen theme
-    wheat_theme = models.BooleanField(default=False)
+    theme_id1 = models.BooleanField(default=False)
+    theme_id2 = models.BooleanField(default=False)
+    theme_id3 = models.BooleanField(default=False)
+    theme_id4 = models.BooleanField(default=False)
+    theme_id5 = models.BooleanField(default=False)
+    theme_id6 = models.BooleanField(default=False) #Actually DarkGreen theme
+    theme_id7 = models.BooleanField(default=False)
     
     """
     Nickname ID Guide
@@ -95,13 +95,13 @@ class ShopItemsForUsers(models.Model):
     10 - "The Admin"
     """
     
-    nname_id1 = models.BooleanField(default=False)
-    nname_id2 = models.BooleanField(default=False)
-    nname_id3 = models.BooleanField(default=False)
-    nname_id4 = models.BooleanField(default=False)
-    nname_id5 = models.BooleanField(default=False)
-    nname_id6 = models.BooleanField(default=False)
-    nname_id7 = models.BooleanField(default=False)
-    nname_id8 = models.BooleanField(default=False)
-    nname_id9 = models.BooleanField(default=False)
-    nname_id10 = models.BooleanField(default=False)
+    nickname_id1 = models.BooleanField(default=False)
+    nickname_id2 = models.BooleanField(default=False)
+    nickname_id3 = models.BooleanField(default=False)
+    nickname_id4 = models.BooleanField(default=False)
+    nickname_id5 = models.BooleanField(default=False)
+    nickname_id6 = models.BooleanField(default=False)
+    nickname_id7 = models.BooleanField(default=False)
+    nickname_id8 = models.BooleanField(default=False)
+    nickname_id9 = models.BooleanField(default=False)
+    nickname_id10 = models.BooleanField(default=False)

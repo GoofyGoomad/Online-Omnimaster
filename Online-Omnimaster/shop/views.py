@@ -49,24 +49,24 @@ def shop_main(request):
         tcavl(shop_items.title_id9, "I earned this title. My 1000 used bytecoins says so.")
         tcavl(shop_items.title_id10, "Why did I waste my bytecoins on this title?")
         
-        thcavl(shop_items.wheat_theme, "Wheat")
-        thcavl(shop_items.green_theme, "Green")
-        thcavl(shop_items.darkblue_theme, "Dark Blue")
-        thcavl(shop_items.chocolate_theme, "Chocolate")
-        thcavl(shop_items.hotpink_theme, "Hot Pink")
-        thcavl(shop_items.gold_theme, "Gold")
-        thcavl(shop_items.hacker_theme, "Hacker")
+        thcavl(shop_items.theme_id1, "Wheat")
+        thcavl(shop_items.theme_id2, "Green")
+        thcavl(shop_items.theme_id3, "Dark Blue")
+        thcavl(shop_items.theme_id4, "Chocolate")
+        thcavl(shop_items.theme_id5, "Hot Pink")
+        thcavl(shop_items.theme_id6, "Gold")
+        thcavl(shop_items.theme_id7, "Hacker")
         
-        ncavl(shop_items.nname_id1, "Supporter")
-        ncavl(shop_items.nname_id2, "Noob")
-        ncavl(shop_items.nname_id3, "Gamer")
-        ncavl(shop_items.nname_id4, "Hacker")
-        ncavl(shop_items.nname_id5, "Emperor")
-        ncavl(shop_items.nname_id6, "Programmer")
-        ncavl(shop_items.nname_id7, "Linux User")
-        ncavl(shop_items.nname_id8, "The Greatest")
-        ncavl(shop_items.nname_id9, "Unicorn")
-        ncavl(shop_items.nname_id10, "The Admin")
+        ncavl(shop_items.nickname_id1, "Supporter")
+        ncavl(shop_items.nickname_id2, "Noob")
+        ncavl(shop_items.nickname_id3, "Gamer")
+        ncavl(shop_items.nickname_id4, "Hacker")
+        ncavl(shop_items.nickname_id5, "Emperor")
+        ncavl(shop_items.nickname_id6, "Programmer")
+        ncavl(shop_items.nickname_id7, "Linux User")
+        ncavl(shop_items.nickname_id8, "The Greatest")
+        ncavl(shop_items.nickname_id9, "Unicorn")
+        ncavl(shop_items.nickname_id10, "The Admin")
         
         return render(request, "shop_main.html", {'bytecoins': bytecoins, 'username': username_verification, 'profile_picture': profile_picture, 'prestige_medals': prestige_medals, 'titles': titles, 'themes': themes, 'nicknames': nicknames })
     else:
@@ -77,12 +77,15 @@ def finalise_purchase(username_verification, category, theid):
     bytecoins = theuser.bytecoins
     
     shop_items = ShopItemsForUsers.objects.get(username=username_verification)
-    place_in_model = category + "_id" + theid
-
-    setattr(shop_items, place_in_model, True)
-    #shop_items.save() #Comment out this line to deactivate permanent purchases
     
-    return place_in_model
+    if category == "prestige_medals":
+        shop_items.prestige_medals += 1
+        shop_items.save()
+    else:
+        place_in_model = category + "_id" + theid
+
+        setattr(shop_items, place_in_model, True)
+        shop_items.save() #Comment out this line to deactivate permanent purchases
 
 def shop_purchase(request):
     if request.method == 'POST':
@@ -110,6 +113,14 @@ def shop_purchase(request):
         theuser = BytecoinsUserList.objects.get(username=username_verification)
         bytecoins = theuser.bytecoins
         
-        item = finalise_purchase(username_verification, category, theid)
+        finalise_purchase(username_verification, category, theid)
         
-        return JsonResponse({'bytecoins': bytecoins, 'id': theid, 'item': item, 'message': message})
+        shop_items = ShopItemsForUsers.objects.get(username=username_verification)
+        
+        prestige_medals = shop_items.prestige_medals
+        if category == "prestige_medals":
+            no_cat = True
+        else:
+            no_cat = False
+        
+        return JsonResponse({'bytecoins': bytecoins, 'no_cat': no_cat, 'prestige_medals': prestige_medals, 'id': theid, 'message': message})
