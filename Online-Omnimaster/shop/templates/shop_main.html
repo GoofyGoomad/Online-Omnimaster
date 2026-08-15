@@ -120,6 +120,7 @@
     {% for item in themes %}
         {% if item == "Unavailable" %}
             <script>
+                console.log(theme_costs[current_theme_price_index]);
                 themess.set(`theme${current_theme_price_index}`, theme_costs[current_theme_price_index]);
                 themes.push("{{ item }}");
                 current_theme_price_index += 1;
@@ -133,9 +134,11 @@
             </script>
         {% else %}
             <script>
-                themess.set(`title${current_title_price_index}_button`, title_costs[current_title_price_index]);
+                console.log(theme_costs);
+                console.log(themess);
+                themess.set(`theme${current_theme_price_index}_button`, theme_costs[current_theme_price_index]);
                 themes.push("{{ item }}");
-                price = title_costs[current_theme_price_index];
+                price = theme_costs[current_theme_price_index];
 
                 item_display = document.createElement("p");
                 item_display.innerText = "{{item}}";
@@ -152,9 +155,9 @@
                     der_cost = 0;
                     console.log(this.id);
                     der_cost = themess.get(`${this.id}`);
+                    console.log(der_cost);
                     temp_nums = [];
                     for (letter of this.id) {
-                        console.log(letter);
                         l = parseInt(letter);
                         console.log(l);
                         if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
