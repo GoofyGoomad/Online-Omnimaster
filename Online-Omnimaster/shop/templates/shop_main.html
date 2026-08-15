@@ -87,21 +87,9 @@
                 buy_button = document.createElement("button");
                 buy_button.innerText = `Buy for ${price} bytecoins`;
                 buy_button.id = `title${current_title_price_index}`;
-                console.log(price);
 
-                price_storer = document.createElement("p");
-                price_storer.innerHTML = `${price}`;
-                //price_storer.style.display = "none";
-                document.body.appendChild(price_storer);
-
-                console.log(titless.get(`title${current_title_price_index}`));
-                //der_cost = parseInt(titless.get(`title${current_title_price_index}`));
-                //console.log(der_cost);
-
-                buy_button.onclick = function make_da_purchase() {
-                    console.log(buy_button.id);
-                    der_cost = parseInt(titless.get(buy_button.id));
-                    console.log(der_cost);
+                buy_button.onclick = function make_da_purchase(thisid) {
+                    der_cost = titless.get(this.id);
                     Purchase("title", current_title_price_index, "{{item}}", der_cost);
                 }
                 current_title_price_index += 1;

@@ -93,7 +93,7 @@ Yes, I know the answers can be seen with the browser debugger or source viewer b
             $.ajax ({
                 type: 'POST',
                 url: "{% url 'earn_bytecoins' %}",
-                data: {'bytecoins': '{{bytecoins}}', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                data: {'added_bytecoins': '5', 'csrfmiddlewaretoken': '{{csrf_token}}'},
                 datatype: 'json',
                 success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
                     $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically

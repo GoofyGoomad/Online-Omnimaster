@@ -5,14 +5,46 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Homepage</title>
 	</head>
+	<script>
+        // Source - https://stackoverflow.com/a/46532733
+        // Posted by Lotok, modified by community. See post 'Timeline' for change history
+        // Retrieved 2026-08-15, License - CC BY-SA 4.0
+
+        if(performance.navigation.type == 2){
+        location.reload(true);
+		window.location.reload(true);
+        }
+		
+    </script>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 	<body>
 		{% if request.user.is_authenticated %}
 			{% include "header.html" %}
+			<p id='bytecoins_display'>{{bytecoins}}</p>
+
+			
 			<a href="/shop"><h4>Shop</h4></a>
 			<img src="{{profile_picture}}" height="50" width="50">
 			<h1>Welcome To The Homepage!</h1>
 			<p>Complete activities to earn some Bytecoins.</p>
-			<p>You currently have {{ bytecoins }} bytecoins.</p>
+			<p id="bytecoins_shower">You currently have {{ bytecoins }} bytecoins.</p>
+
+			<script>
+				function UpdateBytecoins() {
+					$.ajax ({
+						type: 'POST',
+						url: "{% url 'display_bytecoins' %}",
+						data: {'bytecoins': '{{bytecoins}}', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+						datatype: 'json',
+						success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+							$(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+							$(document.getElementById("bytecoins_shower")).text(response.bytecoins);
+							console.log("This ran");
+						}
+					});
+				}
+				UpdateBytecoins();
+			</script>
 
 			<a href="/ppioinfomiz"><button>Protecting Your Identity Online Infomiz</button></a>
 			<br>

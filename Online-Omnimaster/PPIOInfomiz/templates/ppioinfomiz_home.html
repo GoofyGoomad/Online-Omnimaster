@@ -2,6 +2,8 @@
 {% load template_functions%}
 <html lang="en">
 <head>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Protecting Your Personal Information Online Infomiz</title>
@@ -65,9 +67,19 @@
         <li>On unsafe networks, you can use a vpn like Proton VPN to make your connection secure</li>
     </ul>
     <script>
-        var thing = {% earn_bytecoins 20 username %};
+        function EarnBytecoins() {
+            $.ajax ({
+                type: 'POST',
+                url: "{% url 'earn_bytecoins' %}",
+                data: {'added_bytecoins': '20', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                datatype: 'json',
+                success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                    $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+                }
+            });
+        }
     </script>
-    <button onclick="thing">Earn Bytecoins</button>
+    <button onclick=EarnBytecoins()>Earn Bytecoins</button>
     <button><a href="{% url 'ppioinfomiz_quiz' %}">Start Quiz</a></button>
 </head>
 <body>

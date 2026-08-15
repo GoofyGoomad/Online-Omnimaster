@@ -8,6 +8,7 @@ from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from home.root import *
+from django.http import JsonResponse
 
 def homepage(request): #Add homepage.html as a view for the web app
     if request.user.is_authenticated:  
@@ -27,3 +28,13 @@ def homepage(request): #Add homepage.html as a view for the web app
         return render(request, 'homepage.html', {'bytecoins': bytecoins, 'profile_picture': profile_picture})
     else:
         return redirect('/login')
+
+def display_bytecoins(request):
+        if request.method == 'POST':
+            username_verification = request.user.username
+            
+            user = BytecoinsUserList.objects.get(username=username_verification)
+            bytecoins = user.bytecoins
+            print(bytecoins)
+            
+            return JsonResponse({'bytecoins': bytecoins})

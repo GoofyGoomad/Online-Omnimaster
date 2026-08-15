@@ -72,18 +72,23 @@ def shop_main(request):
     else:
         return redirect('/login')
 
+def finalise_purchase(username_verification, category, id):
+    theuser = BytecoinsUserList.objects.get(username=username_verification)
+    bytecoins = theuser.bytecoins
+    if category == "title":
+        if id == 0:
+            pass
+
 def shop_purchase(request):
     if request.method == 'POST':
         username_verification = request.user.username
         
         theuser = BytecoinsUserList.objects.get(username=username_verification)
         
-        print(request.POST.get('cost'))
-        
+        category = request.POST.get('category')
         id = request.POST.get('id')
         name = request.POST.get('name')
         cost = int(request.POST.get('cost'))
-        print(request.POST.get('cost'))
         
         
         bytecoins = theuser.bytecoins
