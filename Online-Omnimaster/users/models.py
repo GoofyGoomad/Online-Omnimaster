@@ -46,7 +46,7 @@ class ShopItemsForUsers(models.Model):
     5 - "How do I make an email?"
     6 - "I use Arch btw."
     7 - "I do Pro Gamer moves."
-    8 - "I don't get hacked, I am the hacker."
+    8 - "I do not get hacked, I am the hacker."
     9 - "I earned this title. My 1000 used bytecoins says so."
     10 - "Why did I waste my bytecoins on this title?"
     """

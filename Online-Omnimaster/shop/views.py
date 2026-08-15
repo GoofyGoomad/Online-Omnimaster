@@ -45,7 +45,7 @@ def shop_main(request):
         tcavl(shop_items.title_id5, "How do I make an email?")
         tcavl(shop_items.title_id6, "I use Arch btw.")
         tcavl(shop_items.title_id7, "I do Pro Gamer moves.")
-        tcavl(shop_items.title_id8, "I don't get hacked, I am the hacker.")
+        tcavl(shop_items.title_id8, "I do not get hacked, I am the hacker.")
         tcavl(shop_items.title_id9, "I earned this title. My 1000 used bytecoins says so.")
         tcavl(shop_items.title_id10, "Why did I waste my bytecoins on this title?")
         
@@ -72,12 +72,17 @@ def shop_main(request):
     else:
         return redirect('/login')
 
-def finalise_purchase(username_verification, category, id):
+def finalise_purchase(username_verification, category, theid):
     theuser = BytecoinsUserList.objects.get(username=username_verification)
     bytecoins = theuser.bytecoins
-    if category == "title":
-        if id == 0:
-            pass
+    
+    shop_items = ShopItemsForUsers.objects.get(username=username_verification)
+    place_in_model = category + "_id" + theid
+
+    setattr(shop_items, place_in_model, True)
+    #shop_items.save() #Comment out this line to deactivate permanent purchases
+    
+    return place_in_model
 
 def shop_purchase(request):
     if request.method == 'POST':
@@ -86,19 +91,17 @@ def shop_purchase(request):
         theuser = BytecoinsUserList.objects.get(username=username_verification)
         
         category = request.POST.get('category')
-        id = request.POST.get('id')
+        theid = str(request.POST.get('id'))
         name = request.POST.get('name')
         cost = int(request.POST.get('cost'))
         
+        print(theid)
         
         bytecoins = theuser.bytecoins
         
         if bytecoins >= cost:
-            fake_bytecoins = str(bytecoins)
-            fake_bytecoins = int(fake_bytecoins)
-            fake_bytecoins -= cost
-            fake_bytecoins = str(fake_bytecoins)
-            theuser.bytecoins = fake_bytecoins
+            bytecoins -= cost
+            theuser.bytecoins = bytecoins
             theuser.save()
             message = "Purchase successful!"
         else:
@@ -107,4 +110,6 @@ def shop_purchase(request):
         theuser = BytecoinsUserList.objects.get(username=username_verification)
         bytecoins = theuser.bytecoins
         
-        return JsonResponse({'bytecoins': bytecoins, 'message': message})
+        item = finalise_purchase(username_verification, category, theid)
+        
+        return JsonResponse({'bytecoins': bytecoins, 'id': theid, 'item': item, 'message': message})
