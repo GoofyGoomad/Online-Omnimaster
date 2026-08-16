@@ -7,6 +7,8 @@
 </head>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
+    const currently_equipped_titles = new Map();
+
     const titless = new Map();
     titles = ["I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"];
     const title_ids = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
@@ -29,8 +31,23 @@
             success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
                 $(document.getElementById("current_title_id")).text(name);  // Update the page dynamically
 
-                console.log(`title${id}_button`);
-                document.getElementById(`title${id}_button`).outerHTML = `<p>${name} equipped!</p>`;
+                for ([key, value] of currently_equipped_titles) {
+                    console.log([key, value]);
+                    console.log(`${category}${key}_button`);
+                    console.log("This ran")
+                    $(document.getElementById(`${category}${key}_button`)).text(value);
+                    document.getElementById(`${category}${key}_button`).disabled = "";
+                    document.getElementById(`${category}${key}_button`).enabled = "enabled";
+                    currently_equipped_titles.delete(id);
+                }
+
+                currently_equipped_titles.set(id, name);
+                console.log(currently_equipped_titles);
+
+                console.log(`${category}${id}_button`);
+                $(document.getElementById(`${category}${id}_button`)).text(`${name} equipped!`);
+                document.getElementById(`${category}${id}_button`).disabled = "disabled";
+
                 alert(response.message);
             }
         });
