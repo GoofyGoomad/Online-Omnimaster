@@ -5,17 +5,6 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Homepage</title>
 	</head>
-	<script>
-        // Source - https://stackoverflow.com/a/46532733
-        // Posted by Lotok, modified by community. See post 'Timeline' for change history
-        // Retrieved 2026-08-15, License - CC BY-SA 4.0
-
-        if(performance.navigation.type == 2){
-        location.reload(true);
-		window.location.reload(true);
-        }
-		
-    </script>
 	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 	<body>
 		{% if request.user.is_authenticated %}

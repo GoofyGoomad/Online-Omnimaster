@@ -6,6 +6,7 @@
     <title>Your Profile</title>
 </head>
 <body>
+    <img src="{{profile_picture}}" height="50" width="50">
     <h2>{{username}}</h2>
     <h4>A future Online Omnimaster</h4>
     <h5>Prestige Medals: {{prestige_medals}}
@@ -19,6 +20,7 @@
     {% endif %}
 
     {% if request.user.username == username %}
+        <br>
         <a href="/profile/edit">Edit Profile</a>
     {% endif %}
 </body>

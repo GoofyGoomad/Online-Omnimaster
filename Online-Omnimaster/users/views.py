@@ -1,4 +1,3 @@
-
 from .models import ShopItemsForUsers
 from django.shortcuts import render, redirect
 from django.contrib import messages
@@ -7,8 +6,10 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from .models import *
 import users.forms as f
+from json import dumps
+from django.http import JsonResponse
 
-#Big thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/user-authentication-system-using-django/
+#Big thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/user-authentication-system-using-django/ for user login and registration
 
 #View for login page
 def sign_in(request):
@@ -88,11 +89,14 @@ def register(request):
     return render(request, 'users_register.html')
 
 purchased_titles = []
+purchased_title_ids = []
 purchased_themes = []
 purchased_nicknames = []
 
 def my_profile(request):
     titles = ["", "I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"]
+    themes = ["", "Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"]
+    nicknames = ["", "Hacker", "The Admin", "Gamer", "Supporter", "Emperor", "Programmer", "Linux User", "Noob", "Unicorn", "The Greatest"]
     
     username_verification = request.user.username
     
@@ -103,23 +107,28 @@ def my_profile(request):
     
     user_profile = UserProfile.objects.get(username=username_verification)
     
+    print(user_profile.current_theme)
     profile_picture = user_profile.profile_picture
     prestige_medals = shop_items.prestige_medals
     current_title = titles[user_profile.current_title]
-    current_theme = user_profile.current_theme
-    current_nickname = user_profile.current_nname
+    current_theme = themes[int(user_profile.current_theme)]
+    current_nickname = nicknames[user_profile.current_nname]
+    
+    profile_picture = "/media/default_profile_picture.jpg"
     
     return render(request, "my_profile.html", {'username': username_verification, 'bytecoins': bytecoins, 'prestige_medals': prestige_medals, 'profile_picture': profile_picture, 'current_title': current_title, 'current_theme': current_theme, 'current_nickname': current_nickname})
 
 def edit_profile(request):
     purchased_titles.clear()
+    purchased_title_ids.clear()
     purchased_themes.clear()
     purchased_nicknames.clear()
+    
     username_verification = request.user.username
     
     titles = ["I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"]
     themes = ["Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"]
-    nicknames = ["Hacker", "The Admin", "Gamer", "Supporter", "Emperor", "Programmer", "Linux User", "Noob", "Unicorn", "The Greatest"]
+    nicknames: list[str] = ["Hacker", "The Admin", "Gamer", "Supporter", "Emperor", "Programmer", "Linux User", "Noob", "Unicorn", "The Greatest"]
     
     shop_items = ShopItemsForUsers.objects.get(username=username_verification)
     
@@ -127,6 +136,9 @@ def edit_profile(request):
         place_in_model = str("title_id" + str(i + 1))
         if getattr(shop_items, place_in_model) == True:
             purchased_titles.append(titles[i])
+            purchased_title_ids.append(i + 1)
+        else:
+            purchased_titles.append("NotBought")
     
     for i in range(7):
         place_in_model = str("theme_id" + str(i + 1))
@@ -138,4 +150,19 @@ def edit_profile(request):
         if getattr(shop_items, place_in_model) == True:
             purchased_nicknames.append(nicknames[i])
     
-    return render(request, "edit_profile.html", {'purchased_titles': purchased_titles, 'purchased_nicknames': purchased_nicknames})
+    user_profile = UserProfile.objects.get(username=username_verification)
+    current_title_id = user_profile.current_title
+    
+    if current_title_id == 0:
+        current_title_id = "None"
+    
+    return render(request, "edit_profile.html", {'current_title_id': current_title_id, 'titles': titles, 'purchased_titles': purchased_titles, 'purchased_title_ids': purchased_title_ids, 'purchased_nicknames': purchased_nicknames})
+
+def equip_item(request):
+    if request.method == "POST":
+        category = request.POST.get('category')
+        theid = str(request.POST.get('id'))
+        name = request.POST.get('name')
+        message = f'{name} equipped!'
+        
+        return JsonResponse({'category': category, 'id': theid, 'name': name, 'message': message})

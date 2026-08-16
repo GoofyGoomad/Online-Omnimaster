@@ -25,7 +25,7 @@ SECRET_KEY = '75644e25-1d6c-4d91-8bba-58f6aec4959c'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['192.168.4.156', '0.0.0.0', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['0.0.0.0', 'localhost', '127.0.0.1']
 
 # Application references
 # https://docs.djangoproject.com/en/2.1/ref/settings/#std:setting-INSTALLED_APPS
@@ -37,11 +37,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'PPIOInfomiz', #PPIOInfomiz app added
+    
+    # Essential apps
     'users', #users app
     'home', # App for homepage
-    'passwordcracker',
     'shop',
+    
+    # Games the user will play
+    'passwordcracker',
+    'PPIOInfomiz', #PPIOInfomiz app added
 ]
 
 # Middleware framework

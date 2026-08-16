@@ -3,11 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Profile Editor</title>
 </head>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    const titless = new Map();
+    titles = ["I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"];
+    const title_ids = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+    current_title_index = 0;
+
+    const themess = new Map();
+    const themes = [];
+    current_theme_index = 0;
+
+    const nicknamess = new Map();
+    const nicknames = [];
+    current_nickname_index = 0;
+
+    function EquipItem(category, id, name) {
+        $.ajax ({
+            type: 'POST',
+            url: "{% url 'equip_item' %}",
+            data: {'category': category, 'id': id, 'name': name, 'csrfmiddlewaretoken': '{{csrf_token}}'},
+            datatype: 'json',
+            success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                $(document.getElementById("current_title_id")).text(name);  // Update the page dynamically
+
+                console.log(`title${id}_button`);
+                document.getElementById(`title${id}_button`).outerHTML = `<p>${name} equipped!</p>`;
+                alert(response.message);
+            }
+        });
+    }
+</script>
 <body>
+    <h2>Titles</h2>
+    <p>Currently equipped title is:</p>
+    <script>
+        current_title_display = document.createElement("p");
+        current_title_display.innerText = '"{{current_title_id}}"';
+        current_title_display.id = "current_title_id";
+        document.body.appendChild(current_title_display);
+    </script>
+
     {% for item in purchased_titles %}
-        <p>{{item}}</p>
+        {% if item == "NotBought" %}
+            <script>
+                null_display = document.createElement("p");
+                null_display.innerText = `"${titles[current_title_index]}" not purchased.`;
+                document.body.appendChild(null_display)
+
+                current_title_index += 1;
+            </script>
+        {% else %}
+            <script>
+                titles.push("{{item}}");
+
+                equip_button = document.createElement("button");
+                equip_button.innerText = `Equip "{{item}}"`;
+                equip_button.id = `title${title_ids[current_title_index]}_button`;
+                console.log(equip_button.id);
+                equip_button.onclick = function equip_my_item() {
+                    temp_nums = [];
+                    for (letter of this.id) {
+                        console.log(letter);
+                        l = parseInt(letter);
+                        console.log(l);
+                        if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
+                            temp_nums.push(letter);
+                        }
+                    }
+                    console.log(temp_nums);
+                    theid = parseInt(temp_nums.join(""))
+                    der_name = this.innerHTML
+                    der_name = der_name.replace("Equip ", "")
+
+                    EquipItem('title', theid, der_name)
+                }
+                console.log(title_ids);
+
+                document.body.appendChild(equip_button);
+
+                current_title_index += 1;
+            </script>
+        {% endif %}
     {% endfor %}
 
     {% for item in purchased_nicknames %}
