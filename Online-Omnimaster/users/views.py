@@ -191,7 +191,8 @@ def edit_profile(request):
 def equip_item(request):
     if request.method == "POST":
         category = request.POST.get('category')
-        theid = int(request.POST.get('id')) - 1
+        theid = int(request.POST.get('id'))
+        theid -= 1
         name = request.POST.get('name')
         
         username_verification = request.user.username
