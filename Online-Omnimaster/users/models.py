@@ -7,7 +7,7 @@ class UserProfile(models.Model):
     profile_picture = models.ImageField(upload_to = '', default = "default_profile_picture.png")
     current_title = models.IntegerField(default = 0)
     current_theme = models.IntegerField(default = 0)
-    current_nname = models.IntegerField(default = 0)
+    current_nickname = models.IntegerField(default = 0)
     
     def __str__(self): # Don't really know what this does, but I read that it shows the object's place in memory
         return self.username

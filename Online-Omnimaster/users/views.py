@@ -91,12 +91,14 @@ def register(request):
 purchased_titles = []
 purchased_title_ids = []
 purchased_themes = []
+purchased_theme_ids = []
 purchased_nicknames = []
+purchased_nickname_ids = []
 
 def my_profile(request):
-    titles = ["", "I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"]
-    themes = ["", "Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"]
-    nicknames = ["", "Hacker", "The Admin", "Gamer", "Supporter", "Emperor", "Programmer", "Linux User", "Noob", "Unicorn", "The Greatest"]
+    titles = ["I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"]
+    themes = ["Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"]
+    nicknames = ["Supporter", "Noob", "Gamer", "Hacker", "Emperor", "Programmer", "Linux User", "The Greatest", "Unicorn", "The Admin"]
     
     username_verification = request.user.username
     
@@ -107,14 +109,29 @@ def my_profile(request):
     
     user_profile = UserProfile.objects.get(username=username_verification)
     
-    print(user_profile.current_theme)
+    
+    
+    print(user_profile.current_title)
     profile_picture = user_profile.profile_picture
     prestige_medals = shop_items.prestige_medals
-    current_title = titles[user_profile.current_title]
-    current_theme = themes[int(user_profile.current_theme)]
-    current_nickname = nicknames[user_profile.current_nname]
+    if user_profile.current_title == 0:
+        current_title = ""
+    else:
+        current_title = titles[user_profile.current_title]
+    
+    if user_profile.current_theme == 0:
+        current_theme = ""
+    else:
+        current_theme = themes[user_profile.current_theme]
+    
+    if user_profile.current_nickname == 0:
+        current_nickname = ""
+    else:
+        current_nickname = nicknames[user_profile.current_nickname]
     
     profile_picture = "/media/default_profile_picture.jpg"
+    
+    print(user_profile.current_nickname)
     
     return render(request, "my_profile.html", {'username': username_verification, 'bytecoins': bytecoins, 'prestige_medals': prestige_medals, 'profile_picture': profile_picture, 'current_title': current_title, 'current_theme': current_theme, 'current_nickname': current_nickname})
 
@@ -122,13 +139,15 @@ def edit_profile(request):
     purchased_titles.clear()
     purchased_title_ids.clear()
     purchased_themes.clear()
+    purchased_theme_ids.clear()
     purchased_nicknames.clear()
+    purchased_nickname_ids.clear()
     
     username_verification = request.user.username
     
     titles = ["I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"]
     themes = ["Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"]
-    nicknames: list[str] = ["Hacker", "The Admin", "Gamer", "Supporter", "Emperor", "Programmer", "Linux User", "Noob", "Unicorn", "The Greatest"]
+    nicknames: list[str] = ["Supporter", "Noob", "Gamer", "Hacker", "Emperor", "Programmer", "Linux User", "The Greatest", "Unicorn", "The Admin"]
     
     shop_items = ShopItemsForUsers.objects.get(username=username_verification)
     
@@ -139,30 +158,56 @@ def edit_profile(request):
             purchased_title_ids.append(i + 1)
         else:
             purchased_titles.append("NotBought")
-    
+        
+        
     for i in range(7):
         place_in_model = str("theme_id" + str(i + 1))
         if getattr(shop_items, place_in_model) == True:
             purchased_themes.append(themes[i])
-            
+            purchased_theme_ids.append(i + 1)
+        else:
+            purchased_themes.append("NotBought")
+
     for i in range(10):
         place_in_model = str("nickname_id" + str(i + 1))
         if getattr(shop_items, place_in_model) == True:
             purchased_nicknames.append(nicknames[i])
+            purchased_nickname_ids.append(i + 1)
+        else:
+            purchased_nicknames.append("NotBought")
     
     user_profile = UserProfile.objects.get(username=username_verification)
-    current_title_id = user_profile.current_title
     
-    if current_title_id == 0:
-        current_title_id = "None"
+    current_title_id = int(user_profile.current_title)
+    current_title = titles[user_profile.current_title]
+    current_theme_id = int(user_profile.current_theme)
+    current_theme = themes[user_profile.current_theme]
+    current_nickname_id = int(user_profile.current_nickname)
+    current_nickname = nicknames[user_profile.current_nickname]
     
-    return render(request, "edit_profile.html", {'current_title_id': current_title_id, 'titles': titles, 'purchased_titles': purchased_titles, 'purchased_title_ids': purchased_title_ids, 'purchased_nicknames': purchased_nicknames})
+    
+    return render(request, "edit_profile.html", {'current_title': current_title, 'current_title_id': current_title_id, 'current_theme': current_theme, 'current_theme_id': current_theme_id, 'current_nickname': current_nickname, 'current_nickname_id': current_nickname_id, 'titles': titles, 'purchased_titles': purchased_titles, 'purchased_title_ids': purchased_title_ids, 'purchased_themes': purchased_themes, 'purchased_nicknames': purchased_nicknames})
 
 def equip_item(request):
     if request.method == "POST":
         category = request.POST.get('category')
-        theid = str(request.POST.get('id'))
+        theid = int(request.POST.get('id')) - 1
         name = request.POST.get('name')
+        
+        username_verification = request.user.username
+        
+        theuser = BytecoinsUserList.objects.get(username=username_verification)
+        bytecoins = theuser.bytecoins
+    
+        shop_items = ShopItemsForUsers.objects.get(username=username_verification)
+        user_profile = UserProfile.objects.get(username=username_verification)
+        
+        place_in_model = "current_" + str(category)
+
+        print(theid)
+        setattr(user_profile, place_in_model, theid)
+        user_profile.save()
+        
         message = f'{name} equipped!'
         
         return JsonResponse({'category': category, 'id': theid, 'name': name, 'message': message})

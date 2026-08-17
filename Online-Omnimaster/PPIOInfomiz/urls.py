@@ -3,6 +3,6 @@ from . import views
 
 urlpatterns = [
     path('', views.PPIOInfomiz_home),
-    path('/quiz', views.PPIOInfomiz_quiz, name='ppioinfomiz_quiz'),
-    path('/earn_bytecoins', views.earn_bytecoins, name="earn_bytecoins")
+    path('quiz/', views.PPIOInfomiz_quiz, name='ppioinfomiz_quiz'),
+    path('earn_bytecoins/', views.earn_bytecoins, name="earn_bytecoins")
 ]

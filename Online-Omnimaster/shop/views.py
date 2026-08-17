@@ -102,25 +102,33 @@ def shop_purchase(request):
         
         bytecoins = theuser.bytecoins
         
+        shop_items = ShopItemsForUsers.objects.get(username=username_verification)
+            
+        prestige_medals = shop_items.prestige_medals
+        
         if bytecoins >= cost:
             bytecoins -= cost
             theuser.bytecoins = bytecoins
             theuser.save()
             message = "Purchase successful!"
+            
+            theuser = BytecoinsUserList.objects.get(username=username_verification)
+            bytecoins = theuser.bytecoins
+            
+            finalise_purchase(username_verification, category, theid)
+            
+            
+            
+            if category == "prestige_medals":
+                no_cat = True
+            else:
+                no_cat = False
         else:
             message = "Sorry, not enough bytecoins."
-        
-        theuser = BytecoinsUserList.objects.get(username=username_verification)
-        bytecoins = theuser.bytecoins
-        
-        finalise_purchase(username_verification, category, theid)
-        
-        shop_items = ShopItemsForUsers.objects.get(username=username_verification)
-        
-        prestige_medals = shop_items.prestige_medals
-        if category == "prestige_medals":
-            no_cat = True
-        else:
-            no_cat = False
+            
+            if category == "prestige_medals":
+                no_cat = True
+            else:
+                no_cat = False
         
         return JsonResponse({'bytecoins': bytecoins, 'no_cat': no_cat, 'prestige_medals': prestige_medals, 'id': theid, 'message': message})

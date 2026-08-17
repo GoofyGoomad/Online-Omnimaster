@@ -7,6 +7,7 @@
 </head>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
+    console.log("{{current_title_id}}");
     const currently_equipped_titles = new Map();
 
     const titless = new Map();
@@ -14,12 +15,14 @@
     const title_ids = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
     current_title_index = 0;
 
-    const themess = new Map();
-    const themes = [];
+    const currently_equipped_themes = new Map();
+    const themes = ["Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"];
+    const theme_ids = ["1", "2", "3", "4", "5", "6", "7"];
     current_theme_index = 0;
 
-    const nicknamess = new Map();
-    const nicknames = [];
+    const currently_equipped_nicknames = new Map();
+    const nicknames = ["Supporter", "Noob", "Gamer", "Hacker", "Emperor", "Programmer", "Linux User", "The Greatest", "Unicorn", "The Admin"];
+    const nickname_ids = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
     current_nickname_index = 0;
 
     function EquipItem(category, id, name) {
@@ -29,26 +32,55 @@
             data: {'category': category, 'id': id, 'name': name, 'csrfmiddlewaretoken': '{{csrf_token}}'},
             datatype: 'json',
             success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-                $(document.getElementById("current_title_id")).text(name);  // Update the page dynamically
+                $(document.getElementById(`current_${category}_id`)).text(name);  // Update the page dynamically
+                console.log(currently_equipped_titles);
 
-                for ([key, value] of currently_equipped_titles) {
-                    console.log([key, value]);
-                    console.log(`${category}${key}_button`);
-                    console.log("This ran")
-                    $(document.getElementById(`${category}${key}_button`)).text(value);
-                    document.getElementById(`${category}${key}_button`).disabled = "";
-                    document.getElementById(`${category}${key}_button`).enabled = "enabled";
-                    currently_equipped_titles.delete(id);
+                if (category == "title") {
+                    for ([key, value] of currently_equipped_titles) {
+                        console.log([key, value]);
+                        console.log(`${category}${key}_button`);
+                        console.log("This ran")
+                        $(document.getElementById(`${category}${key}_button`)).text(value);
+                        document.getElementById(`${category}${key}_button`).disabled = "";
+                        document.getElementById(`${category}${key}_button`).enabled = "enabled";
+                        currently_equipped_titles.delete(id);
+
+                        
+                    }
+                    currently_equipped_titles.set(id, name);
+                } else if (category == "theme") {
+                    for ([key, value] of currently_equipped_themes) {
+                        console.log([key, value]);
+                        console.log(`${category}${key}_button`);
+                        console.log("This ran")
+                        $(document.getElementById(`${category}${key}_button`)).text(value);
+                        document.getElementById(`${category}${key}_button`).disabled = "";
+                        document.getElementById(`${category}${key}_button`).enabled = "enabled";
+                        currently_equipped_themes.delete(id);
+
+                    }
+                    currently_equipped_themes.set(id, name);
+                } else if (category == "nickname") {
+                    for ([key, value] of currently_equipped_nicknames) {
+                        console.log([key, value]);
+                        console.log(`${category}${key}_button`);
+                        console.log("This ran")
+                        $(document.getElementById(`${category}${key}_button`)).text(value);
+                        document.getElementById(`${category}${key}_button`).disabled = "";
+                        document.getElementById(`${category}${key}_button`).enabled = "enabled";
+                        currently_equipped_nicknames.delete(id);
+
+                        
+                    }
+                    currently_equipped_nicknames.set(id, name);
                 }
 
-                currently_equipped_titles.set(id, name);
+                
                 console.log(currently_equipped_titles);
 
                 console.log(`${category}${id}_button`);
                 $(document.getElementById(`${category}${id}_button`)).text(`${name} equipped!`);
                 document.getElementById(`${category}${id}_button`).disabled = "disabled";
-
-                alert(response.message);
             }
         });
     }
@@ -58,9 +90,43 @@
     <p>Currently equipped title is:</p>
     <script>
         current_title_display = document.createElement("p");
-        current_title_display.innerText = '"{{current_title_id}}"';
+        current_title_display.innerText = '"{{current_title}}"';
         current_title_display.id = "current_title_id";
         document.body.appendChild(current_title_display);
+
+        current_title = titles[parseInt("{{current_title_id}}")]
+        current_title_id = parseInt("{{current_title_id}}") + 1
+
+        currently_equipped_titles.set((current_title_id).toString(), current_title);
+        console.log(currently_equipped_titles);
+    </script>
+
+    <p>Currently equipped theme is:</p>
+    <script>
+        current_theme_display = document.createElement("p");
+        current_theme_display.innerText = '"{{current_theme}}"';
+        current_theme_display.id = "current_theme_id";
+        document.body.appendChild(current_theme_display);
+
+        current_theme = themes[parseInt("{{current_theme_id}}")]
+        current_theme_id = parseInt("{{current_theme_id}}") + 1
+
+        currently_equipped_themes.set((current_theme_id).toString(), current_theme);
+        console.log(currently_equipped_titles);
+    </script>
+
+    <p>Currently equipped nickname is:</p>
+    <script>
+        current_nickname_display = document.createElement("p");
+        current_nickname_display.innerText = '"{{current_nickname}}"';
+        current_nickname_display.id = "current_nickname_id";
+        document.body.appendChild(current_nickname_display);
+
+        current_nickname = nicknames[parseInt("{{current_nickname_id}}")]
+        current_nickname_id = parseInt("{{current_nickname_id}}") + 1
+
+        currently_equipped_nicknames.set((current_nickname_id).toString(), current_nickname);
+        console.log(currently_equipped_titles);
     </script>
 
     {% for item in purchased_titles %}
@@ -75,31 +141,66 @@
         {% else %}
             <script>
                 titles.push("{{item}}");
-
-                equip_button = document.createElement("button");
-                equip_button.innerText = `Equip "{{item}}"`;
-                equip_button.id = `title${title_ids[current_title_index]}_button`;
-                console.log(equip_button.id);
-                equip_button.onclick = function equip_my_item() {
-                    temp_nums = [];
-                    for (letter of this.id) {
-                        console.log(letter);
-                        l = parseInt(letter);
-                        console.log(l);
-                        if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
-                            temp_nums.push(letter);
+                if (current_title_index != (parseInt("{{current_title_id}}"))) {
+                    equip_button = document.createElement("button");
+                    equip_button.innerText = `Equip "{{item}}"`;
+                    equip_button.id = `title${title_ids[current_title_index]}_button`;
+                    console.log(equip_button.id);
+                    equip_button.onclick = function equip_my_item() {
+                        temp_nums = [];
+                        for (letter of this.id) {
+                            console.log(letter);
+                            l = parseInt(letter);
+                            console.log(l);
+                            if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
+                                temp_nums.push(letter);
+                            }
                         }
+                        console.log(temp_nums);
+                        theid = parseInt(temp_nums.join(""))
+                        der_name = this.innerHTML
+                        der_name = der_name.replace("Equip ", "")
+
+                        EquipItem('title', theid, der_name)
                     }
-                    console.log(temp_nums);
-                    theid = parseInt(temp_nums.join(""))
-                    der_name = this.innerHTML
-                    der_name = der_name.replace("Equip ", "")
 
-                    EquipItem('title', theid, der_name)
+                    
+
+                    console.log(title_ids);
+
+                    document.body.appendChild(equip_button);
+                } else {
+                    equip_button = document.createElement("button");
+                    equip_button.innerText = `"{{item}}" already equipped!`;
+                    equip_button.id = `title${title_ids[current_title_index]}_button`;
+                    console.log(equip_button.id);
+                    equip_button.onclick = function equip_my_item() {
+                        temp_nums = [];
+                        for (letter of this.id) {
+                            console.log(letter);
+                            l = parseInt(letter);
+                            console.log(l);
+                            if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
+                                temp_nums.push(letter);
+                            }
+                        }
+                        console.log(temp_nums);
+                        theid = parseInt(temp_nums.join(""))
+                        der_name = this.innerHTML
+                        der_name = der_name.replace("Equip ", "")
+
+                        EquipItem('title', theid, der_name)
+                    }
+                    equip_button.disabled = "disabled";
+
+                    
+
+                    console.log(title_ids);
+
+                    document.body.appendChild(equip_button);
                 }
-                console.log(title_ids);
 
-                document.body.appendChild(equip_button);
+                
 
                 current_title_index += 1;
             </script>

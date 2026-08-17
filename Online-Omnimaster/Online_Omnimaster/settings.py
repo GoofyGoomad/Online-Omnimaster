@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     # Games the user will play
     'passwordcracker',
     'PPIOInfomiz', #PPIOInfomiz app added
+    'FORmessages',
 ]
 
 # Middleware framework
