@@ -27,4 +27,5 @@ urlpatterns = [
     path('', include('users.urls')),
     path('passwordcracker', include('passwordcracker.urls')),
     path('shop', include('shop.urls')),
+    path('fakeorrealmessages/', include("FORmessages.urls")),
 ]
