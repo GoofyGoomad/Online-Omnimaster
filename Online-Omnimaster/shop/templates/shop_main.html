@@ -196,6 +196,7 @@
     {% for item in nicknames %}
         {% if item == "Unavailable" %}
             <script>
+                console.log(nickname_costs[current_nickname_price_index]);
                 nicknamess.set(`nickname${current_nickname_price_index}`, nickname_costs[current_nickname_price_index]);
                 nicknames.push("{{ item }}");
                 current_nickname_price_index += 1;
@@ -209,12 +210,14 @@
             </script>
         {% else %}
             <script>
+                console.log(nickname_costs);
+                console.log(nicknamess);
                 nicknamess.set(`nickname${current_nickname_price_index}_button`, nickname_costs[current_nickname_price_index]);
                 nicknames.push("{{ item }}");
                 price = nickname_costs[current_nickname_price_index];
 
                 item_display = document.createElement("p");
-                item_display.innerText = '"{{item}}"';
+                item_display.innerText = "{{item}}";
                 item_display.id = `nickname${current_nickname_price_index}`;
                 document.body.appendChild(item_display);
 
@@ -228,9 +231,9 @@
                     der_cost = 0;
                     console.log(this.id);
                     der_cost = nicknamess.get(`${this.id}`);
+                    console.log(der_cost);
                     temp_nums = [];
                     for (letter of this.id) {
-                        console.log(letter);
                         l = parseInt(letter);
                         console.log(l);
                         if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
@@ -242,7 +245,7 @@
                     console.log(theid);
                     Purchase("nickname", theid, "{{item}}", der_cost);
                 }
-                current_title_price_index += 1;
+                current_nickname_price_index += 1;
                 document.body.appendChild(buy_button);
             </script>
         {% endif %}

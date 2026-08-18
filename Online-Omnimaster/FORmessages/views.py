@@ -5,6 +5,11 @@ from random import shuffle
 # Information found from https://www.acma.gov.au/dealing-with-spam
 # Some ideas for fake messages borrowed from https://www.pandasecurity.com/en/mediacenter/spam-text-message-examples/
 
+senders = []
+messages = []
+answers = []
+explanations = []
+
 """
 class Q:
     def __init__(self, sender, message, answer, explanation):
@@ -28,17 +33,29 @@ def do_scramble(thing):
     return thing
 
 def FORmesages_game(request):
-    messages = []
+    senders.clear()
+    messages.clear()
+    answers.clear()
+    explanations.clear()
     
-    senders = Message.objects.values_list("sender", flat=True)
+    ids = Message.objects.values_list("id", flat=True)
     
-    #senders = 
-    #senders = senders[: ]
-    senders = do_scramble(senders)
+    ids = do_scramble(ids)
     
-    for item in senders:
-        messages.append(Message.objects.filter(sender=item).values("message"))
-    answers = Message.objects.values_list("answer", flat=True)
-    explanations = Message.objects.values_list("explanation", flat=True)
+    for item in ids:
+        sender = list(Message.objects.filter(id=item).values_list("sender", flat=True))
+        senders.append(sender[0])
+    
+    for item in ids:
+        message = list(Message.objects.filter(id=item).values_list("message", flat=True))
+        messages.append(message[0])
+    
+    for item in ids:
+        answer = list(Message.objects.filter(id=item).values_list("answer", flat=True))
+        answers.append(str(answer[0]))
+    
+    for item in ids:
+        explanation = list(Message.objects.filter(id=item).values_list("explanation", flat=True))
+        explanations.append(explanation[0])
     
     return render(request, "FORmessages_game.html", {'senders': senders, 'messages': messages, 'answers': answers, 'explanations': explanations})

@@ -109,22 +109,19 @@ def my_profile(request):
     
     user_profile = UserProfile.objects.get(username=username_verification)
     
-    
-    
-    print(user_profile.current_title)
     profile_picture = user_profile.profile_picture
     prestige_medals = shop_items.prestige_medals
-    if user_profile.current_title == 0:
+    if (int(user_profile.current_title) + 1) == 0:
         current_title = ""
     else:
-        current_title = titles[user_profile.current_title]
+        current_title = titles[(user_profile.current_title)]
     
-    if user_profile.current_theme == 0:
+    if (int(user_profile.current_theme) + 1) == 0:
         current_theme = ""
     else:
-        current_theme = themes[user_profile.current_theme]
+        current_theme = themes[user_profile.current_theme - 1]
     
-    if user_profile.current_nickname == 0:
+    if (int(user_profile.current_nickname) + 1) == 0:
         current_nickname = ""
     else:
         current_nickname = nicknames[user_profile.current_nickname]

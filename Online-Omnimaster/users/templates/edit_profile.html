@@ -208,11 +208,160 @@
     {% endfor %}
 
     {% for item in purchased_nicknames %}
-        <p>{{item}}</p>
+        {% if item == "NotBought" %}
+            <script>
+                null_display = document.createElement("p");
+                null_display.innerText = `"${nicknames[current_nickname_index]}" not purchased.`;
+                document.body.appendChild(null_display)
+
+                current_nickname_index += 1;
+            </script>
+        {% else %}
+            <script>
+                nicknames.push("{{item}}");
+                if (current_nickname_index != (parseInt("{{current_nickname_id}}"))) {
+                    equip_button = document.createElement("button");
+                    equip_button.innerText = `Equip "{{item}}"`;
+                    equip_button.id = `nickname${nickname_ids[current_nickname_index]}_button`;
+                    console.log(equip_button.id);
+                    equip_button.onclick = function equip_my_item() {
+                        temp_nums = [];
+                        for (letter of this.id) {
+                            console.log(letter);
+                            l = parseInt(letter);
+                            console.log(l);
+                            if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
+                                temp_nums.push(letter);
+                            }
+                        }
+                        console.log(temp_nums);
+                        theid = parseInt(temp_nums.join(""))
+                        der_name = this.innerHTML
+                        der_name = der_name.replace("Equip ", "")
+
+                        EquipItem('nickname', theid, der_name)
+                    }
+
+                    
+
+                    console.log(nickname_ids);
+
+                    document.body.appendChild(equip_button);
+                } else {
+                    equip_button = document.createElement("button");
+                    equip_button.innerText = `"{{item}}" already equipped!`;
+                    equip_button.id = `nickname${nickname_ids[current_nickname_index]}_button`;
+                    console.log(equip_button.id);
+                    equip_button.onclick = function equip_my_item() {
+                        temp_nums = [];
+                        for (letter of this.id) {
+                            console.log(letter);
+                            l = parseInt(letter);
+                            console.log(l);
+                            if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
+                                temp_nums.push(letter);
+                            }
+                        }
+                        console.log(temp_nums);
+                        theid = parseInt(temp_nums.join(""))
+                        der_name = this.innerHTML
+                        der_name = der_name.replace("Equip ", "")
+
+                        EquipItem('nickname', theid, der_name)
+                    }
+                    equip_button.disabled = "disabled";
+
+                    
+
+                    console.log(nickname_ids);
+
+                    document.body.appendChild(equip_button);
+                }
+
+                
+
+                current_nickname_index += 1;
+            </script>
+        {% endif %}
     {% endfor %}
 
     {% for item in purchased_themes %}
-        <p>{{item}}</p>
+        {% if item == "NotBought" %}
+            <script>
+                null_display = document.createElement("p");
+                null_display.innerText = `"${themes[current_theme_index]}" not purchased.`;
+                document.body.appendChild(null_display)
+
+                current_theme_index += 1;
+            </script>
+        {% else %}
+            <script>
+                themes.push("{{item}}");
+                if (current_theme_index != (parseInt("{{current_theme_id}}"))) {
+                    equip_button = document.createElement("button");
+                    equip_button.innerText = `Equip "{{item}}"`;
+                    equip_button.id = `theme${theme_ids[current_theme_index]}_button`;
+                    console.log(equip_button.id);
+                    equip_button.onclick = function equip_my_item() {
+                        temp_nums = [];
+                        for (letter of this.id) {
+                            console.log(letter);
+                            l = parseInt(letter);
+                            console.log(l);
+                            if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
+                                temp_nums.push(letter);
+                            }
+                        }
+                        console.log(temp_nums);
+                        theid = parseInt(temp_nums.join(""))
+                        der_name = this.innerHTML
+                        der_name = der_name.replace("Equip ", "")
+
+                        EquipItem('theme', theid, der_name)
+                    }
+
+                    
+
+                    console.log(theme_ids);
+
+                    document.body.appendChild(equip_button);
+                } else {
+                    equip_button = document.createElement("button");
+                    equip_button.innerText = `"{{item}}" already equipped!`;
+                    equip_button.id = `theme${theme_ids[current_theme_index]}_button`;
+                    console.log(equip_button.id);
+                    equip_button.onclick = function equip_my_item() {
+                        temp_nums = [];
+                        for (letter of this.id) {
+                            console.log(letter);
+                            l = parseInt(letter);
+                            console.log(l);
+                            if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
+                                temp_nums.push(letter);
+                            }
+                        }
+                        console.log(temp_nums);
+                        theid = parseInt(temp_nums.join(""))
+                        der_name = this.innerHTML
+                        der_name = der_name.replace("Equip ", "")
+
+                        EquipItem('theme', theid, der_name)
+                    }
+                    equip_button.disabled = "disabled";
+
+                    
+
+                    console.log(theme_ids);
+
+                    document.body.appendChild(equip_button);
+                }
+
+                
+
+                current_theme_index += 1;
+            </script>
+        {% endif %}
     {% endfor %}
+
 </body>
 </html>
