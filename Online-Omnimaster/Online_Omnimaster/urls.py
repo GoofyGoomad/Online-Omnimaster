@@ -20,12 +20,13 @@ from django.urls import path, include
 from . import views
 
 urlpatterns = [
-    # Uncomment the next line to enable the admin:
-    path('admin/', admin.site.urls),
+    path('admin/', admin.site.urls), # Admin url
+    
     path('', include('home.urls')),
-    path('ppioinfomiz', include('PPIOInfomiz.urls')),
+    path('ppioinfomiz/', include('PPIOInfomiz.urls')),
     path('', include('users.urls')),
-    path('passwordcracker', include('passwordcracker.urls')),
-    path('shop', include('shop.urls')),
+    path('passwordcracker/', include('passwordcracker.urls')),
+    path('shop/', include('shop.urls')),
     path('fakeorrealmessages/', include("FORmessages.urls")),
+    path("goodtools/", include("goodtools.urls"))
 ]

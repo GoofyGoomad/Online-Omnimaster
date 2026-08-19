@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'passwordcracker',
     'PPIOInfomiz', #PPIOInfomiz app added
     'FORmessages',
+    'goodtools',
 ]
 
 # Middleware framework

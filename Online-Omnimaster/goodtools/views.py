@@ -1,3 +1,4 @@
 from django.shortcuts import render
 
-# Create your views here.
+def goodtools_home(request):
+    return render (request, "goodtools_home.html")
