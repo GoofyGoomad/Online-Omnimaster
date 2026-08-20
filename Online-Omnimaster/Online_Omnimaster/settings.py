@@ -39,15 +39,16 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     
     # Essential apps
-    'users', #users app
+    'users', # Users app that creates accounts and lets the user login. It also manages profiles and the editing of profiles.
     'home', # App for homepage
-    'shop',
+    'shop', # Shop where users can buy items for bytecoins
     
     # Games the user will play
     'passwordcracker',
     'PPIOInfomiz', #PPIOInfomiz app added
     'FORmessages',
     'goodtools',
+    'goorno',
 ]
 
 # Middleware framework

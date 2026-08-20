@@ -28,5 +28,6 @@ urlpatterns = [
     path('passwordcracker/', include('passwordcracker.urls')),
     path('shop/', include('shop.urls')),
     path('fakeorrealmessages/', include("FORmessages.urls")),
-    path("goodtools/", include("goodtools.urls"))
+    path("goodtools/", include("goodtools.urls")),
+    path("goorno/", include("goorno.urls")),
 ]
