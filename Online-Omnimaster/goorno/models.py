@@ -11,5 +11,7 @@ class WebsitesForGame(models.Model): # These attributes will be used to form dat
     filler_text = models.CharField(max_length = 100)
     # Whether the user should have gone or they shouldn't have
     answer = models.BooleanField()
-    # Explanation for why they should have gone to it or not
-    explanation = models.CharField()
+
+class Temp(models.Model):
+    username = models.CharField(max_length=30)
+    url = models.CharField(max_length=100)

@@ -1,14 +1,20 @@
-from django.shortcuts import render
+from goorno.models import WebsitesForGame
+from django.shortcuts import render, redirect
+from random import shuffle
+from django.http import JsonResponse
+from users.models import *
 from goorno.models import *
 
+filler_texts = []
+answers = []
+
 class W:
-    def __init__(self, group, search, url, filler_text, answer, explanation):
+    def __init__(self, group, search, url, filler_text, answer):
         self.group = group
         self.search = search
         self.url = url
         self.filler_text = filler_text
         self.answer = answer
-        self.explanation = explanation
     def add(self):
         model_website = WebsitesForGame(
             group = self.group,
@@ -16,11 +22,110 @@ class W:
             url=self.url,
             filler_text = self.filler_text,
             answer = self.answer,
-            explanation = self.explanation,
         )
         model_website.save()
 
 def goorno_home(request):
+    
+    
+    return render(request, "goorno_home.html")
+
+def do_scramble(thing):
+    thing = list(thing)
+    shuffle(thing)
+    return thing
+
+def goorno_game(request):
+    filler_texts.clear()
+    answers.clear()
+    
+    # Get all values in the SQL column 'group'
+    groups = WebsitesForGame.objects.values_list("group", flat=True)
+    
+    # Do the scramble array function
+    groups = do_scramble(groups)
+    
+    # Current group is the first item in the groups array
+    current_group = (list(groups))[0]
+    
+    searches = WebsitesForGame.objects.filter(group=current_group).values_list("search", flat=True)
+    current_search = (list(searches))[0]
+    
+    urls = WebsitesForGame.objects.filter(group=current_group).values_list("url", flat=True)
+    urls = do_scramble(urls)
+    
+    for item in urls:    
+        filler_texts.append((list(WebsitesForGame.objects.filter(url=item).values_list("filler_text", flat=True)))[0])
+        answers.append(str((list(WebsitesForGame.objects.filter(url=item).values_list("answer", flat=True)))[0]))
+    
+    filler_text = filler_texts[0]
+    print(filler_text)
+    
+    return render(
+        request, 
+        "goorno_game.html",
+        {
+            'current_group': current_group,
+            'searches': searches,
+            'current_search': current_search,
+            'urls': urls,
+            'filler_text': filler_text,
+            'answers': answers,
+        }
+    )
+
+def game_correct(request):
+    try:
+        x = Temp.objects.get(username=request.user.username)
+        url = str(x.url)
+    
+        x.delete()
+    except:
+        url = 0
+    
+    return render(request, 'game_correct.html', {'url': url})
+
+def game_wrong(request):
+    try:
+        x = Temp.objects.get(username=request.user.username)
+        url = str(x.url)
+    
+        x.delete()
+    except:
+        url = 0
+    
+    return render(request, 'game_wrong.html', {'url': url})
+
+def RedirectionChecker(request):
+    username_verification = request.user.username
+    
+    bytecoinslist = BytecoinsUserList.objects.get(username=username_verification)
+    user = BytecoinsUserList.objects.get(username=username_verification)
+    bytecoins = user.bytecoins
+    
+    url = str(request.POST.get('url'))
+    answer = str(request.POST.get('answer'))
+    print(answer)
+    
+    if answer == "True":
+        print("WEUFHUEHWFEIWUF")
+        fake_bytecoins = str(bytecoins)
+        fake_bytecoins = int(fake_bytecoins)
+        fake_bytecoins += 10
+        print(fake_bytecoins)
+        fake_bytecoins = str(fake_bytecoins)
+        bytecoinslist.bytecoins = fake_bytecoins
+        bytecoinslist.save()
+    #user.save()
+    print(bytecoins)
+    
+    x = Temp(username=username_verification, url=url)
+    x.save()
+    return JsonResponse({'answer': answer})
+
+"""
+current = 0
+    
     groups = [
         "Steam",
         "Steam",
@@ -541,50 +646,145 @@ def goorno_home(request):
         "Learn to Code — For Free freeCodeCamp is a donor-supported tax-exempt 501 (c) (3) charitable organization (United States Federal Tax Identification Number: 82-0779546).",
         "Learn to Code — For Free freeCodeCamp is a donor-supported tax-exempt 501 (c) (3) charitable organization (United States Federal Tax Identification Number: 82-0779546).",
     ]
-    answer = [
-        True
-        False
-        False
-        False
-        True
-        False
-        False
-        False
-        True
-        False
-        False
-        False
-        True
-        False
-        False
-        False
-        True
-        False
-        False
-        False
-        True
-        False
-        False
-        False
-        True
-        False
-        False
-        False
-        True
-        False
-        False
-        False
-        
+    answers = [
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
+        True,
+        False,
+        False,
+        False,
     ]
-    explanation = []
     
-    #for item in groups:
-    print(str(len(groups)))
-    #for item in searches:
-    print(str(len(searches)))
-    #for item in urls:
-    print(str(len(urls)))
-    #for item in filler_texts:
-    print(str(len(searches)))
-    
-    return render(request, "goorno_home.html")
+    for group in groups:
+        search = searches[current]
+        url = urls[current]
+        filler_text = filler_texts[current]
+        answer = answers[current]
+        
+        x = W(group, search, url, filler_text, answer)
+        x.add()
+        
+        current += 1
+"""

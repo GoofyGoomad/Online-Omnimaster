@@ -42,6 +42,7 @@ def FORmesages_game(request):
     
     ids = do_scramble(ids)
     
+    # Iterates through each ID to find the corresponding attributes; sender, message, answer, and explanation
     for item in ids:
         sender = list(Message.objects.filter(id=item).values_list("sender", flat=True))
         senders.append(sender[0])

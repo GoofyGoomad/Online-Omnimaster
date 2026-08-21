@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'FORmessages',
     'goodtools',
     'goorno',
+    'digifootinfomiz',
 ]
 
 # Middleware framework

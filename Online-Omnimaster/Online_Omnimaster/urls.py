@@ -30,4 +30,5 @@ urlpatterns = [
     path('fakeorrealmessages/', include("FORmessages.urls")),
     path("goodtools/", include("goodtools.urls")),
     path("goorno/", include("goorno.urls")),
+    path('digifootinfomiz/', include("digifootinfomiz.urls")),
 ]
