@@ -1,6 +1,11 @@
 from django.shortcuts import render
 from digifootinfomiz.models import *
 
+def digifootinfomiz_home(request):
+    
+    return render(request, "digifootinfomiz_home.html")
+
+"""
 class Q:
         def __init__(self, question, option1, option2, option3, option4, answer, explanation):
             self.question = question
@@ -21,17 +26,4 @@ class Q:
                 explanation = self.explanation,
                 )
             model_question.save()
-
-def digifootinfomiz_home(request):
-    x = Q(
-        "How hard is it to get rid of your digital footprint", 
-        "Very hard", 
-        "Easy",
-        "",
-        "",
-        "",
-        "",
-        )
-    x.add_question()
-    
-    return render(request, "digifootinfomiz_home.html")
+"""
