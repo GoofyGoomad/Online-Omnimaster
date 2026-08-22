@@ -24,13 +24,13 @@ class Q:
 
 def digifootinfomiz_home(request):
     x = Q(
-        "What is one factor that does NOT contribute to your digital footprint?", 
-        "Talking to people in real life", 
-        "Posting a funny meme online",
-        "Sending a message in a group chat",
-        "Asking a question on an online forum",
-        "Talking to people in real life",
-        "Talking to someone in real life is not digital, so it does contribute to your digital footprint"
+        "How hard is it to get rid of your digital footprint", 
+        "Very hard", 
+        "Easy",
+        "",
+        "",
+        "",
+        "",
         )
     x.add_question()
     
