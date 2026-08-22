@@ -3,10 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Digital Footprint and Reputation Infomiz!</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
-    <p>{{id}}</p>
-    <p>{{current_question}}</p>
+    <h3 id="current_question">{{current_question}}</h3>
+    <script>
+        function CheckAnswer(option_chosen, answer, explanation, theid) {
+            $.ajax ({
+                type: 'POST',
+                url: "{% url 'check_answer' %}",
+                data: {'option_chosen': option_chosen, 'answer': answer, 'explanation': explanation,  'added_bytecoins': '5', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                datatype: 'json',
+                success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                    alert(response.explanation);
+                    $(document.getElementById(theid.toString())).text(response.);
+
+                    //$(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+                }
+            });
+        }
+
+        options = {{options|safe}};
+        button_id = 0;
+
+        for (item of options) {
+            button_id += 1;
+
+            option_html = document.createElement("button");
+            option_html.innerText = item;
+            option_html.id = button_id;
+            option_html.onclick = function checkAns() {
+                CheckAnswer(this.innerText, ("{{answer|safe}}"), ("{{explanation|safe}}"), this.id);
+            }
+
+            document.body.appendChild(option_html);
+            console.log("this ran");
+        }
+    </script>
 </body>
 </html>
