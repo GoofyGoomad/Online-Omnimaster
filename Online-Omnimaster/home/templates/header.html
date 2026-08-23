@@ -1,3 +1,21 @@
-<a href="/"><h4>Home</h4></a>
-<a href="/shop"><h4>Shop</h4></a>
-<a href="/profile"><h4>Profile</h4></a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>{% block title %}Title{% endblock %} </title>
+</head>
+<body>
+    {% block navbar %}
+    <a href="/"><h4>Home</h4></a>
+    <a href="/shop"><h4>Shop</h4></a>
+    <a href="/profile"><h4>Profile</h4></a>
+	<p id='bytecoins_display'>{{bytecoins}}</p>
+    <img src="{{profile_picture}}" height="50" width="50">
+    {% endblock %}
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

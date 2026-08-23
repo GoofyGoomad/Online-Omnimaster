@@ -1,20 +1,8 @@
-<!DOCTYPE html>
-<html lang="en-au">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>Homepage</title>
-	</head>
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-	<body>
+{% extends "header.html" %}
+	{% block title %}Homepage{% endblock %}
+	{% block content %}
 		{% if request.user.is_authenticated %}
-			{% include "header.html" %}
-			<a href="/profile"><h4>Profile</h4></a>
-			<p id='bytecoins_display'>{{bytecoins}}</p>
-
 			
-			<a href="/shop"><h4>Shop</h4></a>
-			<img src="{{profile_picture}}" height="50" width="50">
 			<h1>Welcome To The Homepage!</h1>
 			<p>Complete activities to earn some Bytecoins.</p>
 			<p id="bytecoins_shower">You currently have {{ bytecoins }} bytecoins.</p>
@@ -27,7 +15,7 @@
 						data: {'bytecoins': '{{bytecoins}}', 'csrfmiddlewaretoken': '{{csrf_token}}'},
 						datatype: 'json',
 						success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-							$(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+							$(document.getElementById("bytecoins_display")).text(`You currently have ${({{response.bytecoins}})}`);  // Update the page dynamically
 							$(document.getElementById("bytecoins_shower")).text(response.bytecoins);
 							console.log("This ran");
 						}
@@ -43,5 +31,4 @@
 			<button><a href="{% url 'login' %}">Login</a></button>
 			<button><a href="{% url 'register' %}">Register</a></button>
 		{%endif%}
-	</body>
-</html>
+	{% endblock %}
