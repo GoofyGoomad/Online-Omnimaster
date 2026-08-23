@@ -98,6 +98,7 @@ def check_answer(request):
         new_options = do_scramble(options)
         new_answer = (list(Question.objects.filter(id=new_theid).values_list("answer", flat=True)))[0]
         new_explanation = (list(Question.objects.filter(id=new_theid).values_list("explanation", flat=True)))[0]
+        
     return JsonResponse(
         {
             'explanation': explanation,

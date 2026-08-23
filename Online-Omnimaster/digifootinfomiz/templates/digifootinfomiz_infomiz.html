@@ -7,8 +7,38 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
+    <h4 id="score">0 out of 0 correct</h4>
     <h3 id="current_question">{{current_question}}</h3>
     <script>
+        correct = 0;
+        total = 0;
+
+        function NewQuestion(question, options, answer, explanation) {
+            current_question = document.getElementById("current_question");
+            option1 = document.getElementById("1");
+            option2 = document.getElementById("2");
+            option3 = document.getElementById("3");
+            option4 = document.getElementById("4");
+            option1.remove();
+            option2.remove();
+            option3.remove();
+            option4.remove();
+
+            current_question.innerHTML = question;
+            button_id = 0;
+            for (item of options) {
+                button_id += 1;
+    
+                option_html = document.createElement("button");
+                option_html.innerText = item;
+                option_html.id = button_id;
+                option_html.onclick = function checkAns() {
+                    CheckAnswer(this.innerText, answer, explanation, this.id);
+                }
+    
+                document.body.appendChild(option_html);
+            }
+        }
         function CheckAnswer(option_chosen, answer, explanation, theid) {
             $.ajax ({
                 type: 'POST',
@@ -17,25 +47,30 @@
                 datatype: 'json',
                 success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
                     alert(response.explanation);
-                    new_options = response.new_options
-
-                    option1 = document.getElementById("1");
-                    option2 = document.getElementById("2");
-                    option3 = document.getElementById("3");
-                    option4 = document.getElementById("4");
-                    console.log(option1);
-                    option1.remove();
-                    option2.remove();
-                    option3.remove();
-                    option4.remove();
-
+                    NewQuestion(response.new_question, response.new_options, response.new_answer, response.new_explanation);
+                    
+                    score_html = document.getElementById("score");
+                    for (letter of response.explanation) {
+                        console.log(letter)
+                        if (letter == "C") {
+                            console.log("this ran")
+                            correct += 1;
+                            total += 1;
+                            score_html.innerHTML = `${correct} out of ${total} correct.`;
+                        } else if (letter == "I") {
+                            total += 1;
+                            score_html.innerHTML = `${correct} out of ${total} correct.`;
+                        }
+                        break
+                    }
+                    //score_html = innerText
                     /*
                     $(document.getElementById("current_question")).text(response.new_question);
                     $(document.getElementById("1")).text(new_options[0]);
                     $(document.getElementById("2")).text(new_options[1]);
                     $(document.getElementById("3")).text(new_options[2]);
                     $(document.getElementById("4")).text(new_options[3]);
-                    */
+                    
 
                     answer = response.answer
                     explanation = response.explanation
@@ -59,7 +94,7 @@
             
                         document.body.appendChild(option_html);
                     }
-
+                    */
                     //$(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
                 }
             });
