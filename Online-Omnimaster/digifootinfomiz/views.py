@@ -49,12 +49,13 @@ def check_answer(request):
         option_chosen = str(request.POST.get('option_chosen'))
         answer = str(request.POST.get('answer'))
         
+        username_verification = request.user.username
         
         if option_chosen == answer:
             
             add_bytecoins = int(request.POST.get('added_bytecoins'))
             
-            username_verification = request.user.username
+            
             
             user = BytecoinsUserList.objects.get(username=username_verification)
 
@@ -79,6 +80,9 @@ def check_answer(request):
         else:
             explanation = "Incorrect - " + str(request.POST.get('explanation'))
         
+        user = BytecoinsUserList.objects.get(username=username_verification)
+        bytecoins = user.bytecoins
+        
         options = []
         options.clear()
         
@@ -87,10 +91,10 @@ def check_answer(request):
         new_theid = ids[0]
         
         new_question = (list(Question.objects.filter(id=new_theid).values_list("question", flat=True)))[0]
-        new_option1 = options.append((list(Question.objects.filter(id=new_theid).values_list("option1", flat=True)))[0])
-        new_option2 = options.append((list(Question.objects.filter(id=new_theid).values_list("option2", flat=True)))[0])
-        new_option3 = options.append((list(Question.objects.filter(id=new_theid).values_list("option3", flat=True)))[0])
-        new_option4 = options.append((list(Question.objects.filter(id=new_theid).values_list("option4", flat=True)))[0])
+        new_option1 = options.append(str((list(Question.objects.filter(id=new_theid).values_list("option1", flat=True)))[0]))
+        new_option2 = options.append(str((list(Question.objects.filter(id=new_theid).values_list("option2", flat=True)))[0]))
+        new_option3 = options.append(str((list(Question.objects.filter(id=new_theid).values_list("option3", flat=True)))[0]))
+        new_option4 = options.append(str((list(Question.objects.filter(id=new_theid).values_list("option4", flat=True)))[0]))
         new_options = do_scramble(options)
         new_answer = (list(Question.objects.filter(id=new_theid).values_list("answer", flat=True)))[0]
         new_explanation = (list(Question.objects.filter(id=new_theid).values_list("explanation", flat=True)))[0]

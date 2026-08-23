@@ -17,7 +17,48 @@
                 datatype: 'json',
                 success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
                     alert(response.explanation);
-                    $(document.getElementById(theid.toString())).text(response.);
+                    new_options = response.new_options
+
+                    option1 = document.getElementById("1");
+                    option2 = document.getElementById("2");
+                    option3 = document.getElementById("3");
+                    option4 = document.getElementById("4");
+                    console.log(option1);
+                    option1.remove();
+                    option2.remove();
+                    option3.remove();
+                    option4.remove();
+
+                    /*
+                    $(document.getElementById("current_question")).text(response.new_question);
+                    $(document.getElementById("1")).text(new_options[0]);
+                    $(document.getElementById("2")).text(new_options[1]);
+                    $(document.getElementById("3")).text(new_options[2]);
+                    $(document.getElementById("4")).text(new_options[3]);
+                    */
+
+                    answer = response.answer
+                    explanation = response.explanation
+                    console.log(explanation)
+                    button_id = 0
+
+                    for (item of new_options) {
+                        
+                        button_id += 1;
+
+                        option_html = document.createElement("button");
+                        option_html.innerText = item;
+                        option_html.id = button_id;
+
+                        option_html = document.createElement("button");
+                        option_html.innerText = item;
+                        option_html.id = button_id;
+                        option_html.onclick = function checkAns() {
+                            CheckAnswer(this.innerText, answer, explanation, this.id);
+                        }
+            
+                        document.body.appendChild(option_html);
+                    }
 
                     //$(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
                 }
@@ -26,6 +67,8 @@
 
         options = {{options|safe}};
         button_id = 0;
+        answer = "{{answer|safe}}";
+        explanation = "{{explanation|safe}}";
 
         for (item of options) {
             button_id += 1;
@@ -34,11 +77,10 @@
             option_html.innerText = item;
             option_html.id = button_id;
             option_html.onclick = function checkAns() {
-                CheckAnswer(this.innerText, ("{{answer|safe}}"), ("{{explanation|safe}}"), this.id);
+                CheckAnswer(this.innerText, answer, explanation, this.id);
             }
 
             document.body.appendChild(option_html);
-            console.log("this ran");
         }
     </script>
 </body>
