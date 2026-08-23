@@ -31,4 +31,5 @@ urlpatterns = [
     path("goodtools/", include("goodtools.urls")),
     path("goorno/", include("goorno.urls")),
     path('digifootinfomiz/', include("digifootinfomiz.urls")),
+    path('ai-threat-information/', include("aiinfo.urls")),
 ]

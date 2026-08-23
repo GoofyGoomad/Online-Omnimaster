@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'goodtools',
     'goorno',
     'digifootinfomiz',
+    'aiinfo',
 ]
 
 # Middleware framework
