@@ -9,22 +9,30 @@
 </head>
 <body>
     <style>
-            div.navbar-nav {
-            display: inline-block;
+        .navbar {
+            /*
+            Source - https://stackoverflow.com/a/51197117
+            Posted by Taras S., modified by community. See post 'Timeline' for change history
+            Retrieved 2026-08-24, License - CC BY-SA 4.0
+            */
+            display: flex;
+            white-space: nowrap;
+            overflow: hidden; /* Optional: Handle overflow behavior */
+            text-overflow: ellipsis; /* Optional: Show ellipsis for overflow */
+            border: 1px solid #ccc; /* Optional: Add border for visibility */
+            padding: 5px; /* Optional: Add padding for spacing */
         }
     </style>
-
     <!-- Bootstrap nav bar from https://www.w3schools.com/bootstrap5/bootstrap_navbar.php -->
-    <nav class="navbar nabar-expand-sm bg-dark">
+    <nav class="navbar navbar-default bg-dark">
         {% block navbar %}
-        <div class="navbar-nav">
-            <a href="/"><h4>Home</h4></a>
-            <a href="/shop"><h4>Shop</h4></a>
-            <a href="/profile"><h4>Profile</h4></a>
-            <p id='bytecoins_display'>{{bytecoins}}</p>
+        <div class="navbar"> 
+            <a href="/"><h4> Home </h4></a> <a href="/shop"><h4> Shop </h4></a>
+            <a href="/profile"><h4> Profile </h4></a>
+            <p id='bytecoins_shower'>{{bytecoins}}</p>
             <img src="{{profile_picture}}" height="50" width="50">
-        {% endblock %}
         </div>
+        {% endblock %}
     </nav>
     {% block content %}
     {% endblock %}
