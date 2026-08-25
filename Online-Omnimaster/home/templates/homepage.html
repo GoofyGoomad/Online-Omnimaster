@@ -8,6 +8,7 @@
 			<p id="bytecoins_shower">You currently have {{ bytecoins }} bytecoins.</p>
 
 			<script>
+				/*
 				function UpdateBytecoins() {
 					$.ajax ({
 						type: 'POST',
@@ -15,13 +16,14 @@
 						data: {'bytecoins': '{{bytecoins}}', 'csrfmiddlewaretoken': '{{csrf_token}}'},
 						datatype: 'json',
 						success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-							$(document.getElementById("bytecoins_display")).text(`You currently have ${response.bytecoins}`);  // Update the page dynamically
+							$(document.getElementById("bytecoins_display")).text(`You currently have ${response.bytecoins}	`);  // Update the page dynamically
 							$(document.getElementById("bytecoins_shower")).text(response.bytecoins);
 							console.log("This ran");
 						}
 					});
 				}
 				UpdateBytecoins();
+				*/
 			</script>
 
 			<a href="/ppioinfomiz"><button>Protecting Your Identity Online Infomiz</button></a>

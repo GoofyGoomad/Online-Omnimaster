@@ -9,34 +9,69 @@
 </head>
 <body>
     <style>
-        .navbar{
+        /*
+            Source - https://stackoverflow.com/a/39587299
+            Posted by Srilekhya
+            Retrieved 2026-08-25, License - CC BY-SA 3.0
+        */
+        /* body and * set the background colour of the whole webpage */
+
+        * > body {
+            background-color: floralwhite;
+            font-family: Monaco, monospace;
+        }
+
+        .navbar {
             /*
             Source - https://stackoverflow.com/a/51197117
             Posted by Taras S., modified by community. See post 'Timeline' for change history
             Retrieved 2026-08-24, License - CC BY-SA 4.0
             */
-            display: flex;
             white-space: nowrap;
             overflow: hidden; /* Optional: Handle overflow behavior */
             text-overflow: ellipsis; /* Optional: Show ellipsis for overflow */
             border: 1px solid #ccc; /* Optional: Add border for visibility */
-            padding: 20px; /* Optional: Add padding for spacing */
+            justify-content: space-between;
+            background-color: cornsilk !important;
+
         }
+        /*
+        Figured out how to give elements in a div css with:
+        Source - https://stackoverflow.com/q/15901522
+        Posted by user1702964, modified by community. See post 'Timeline' for change history
+        Retrieved 2026-08-25, License - CC BY-SA 3.0
+        */
         .navbar * {
-            padding-right: 5px; 
+            display: inline;
+            padding-left: 5px;
+            color: indigo;
         }
+        .navbar img {
+            display: inline;
+            box-sizing: border-box;
+        }
+        .average-text {
+
+        }
+
     </style>
-    <!-- Bootstrap nav bar from https://www.w3schools.com/bootstrap5/bootstrap_navbar.php -->
-    <nav class="navbar navbar-default bg-dark">
-        {% block navbar %}
-        <div class="navbar"> 
-            <a href="/"><h4> Home </h4></a> <a href="/shop"><h4> Shop </h4></a>
-            <a href="/profile"><h4> Profile </h4></a>
-            <p id='bytecoins_shower'>{{bytecoins}}</p>
-            <img src="{{profile_picture}}" height="50" width="50">
+    <!-- Bootstrap nav bar info from https://www.w3schools.com/bootstrap5/bootstrap_navbar.php -->
+    {% block navbar %}
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <ul class="nav navbar-nav"> 
+                <a href="/"><h4> Home </h4></a>
+                <a href="/shop"><h4> Shop </h4></a>
+                
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                <li><p id='bytecoins_shower'>{{bytecoins}} Bytecoins</p></li>
+                <li><a class="navbar-text" href="/profile"><h4>Profile</h4></a></li>
+                <li><img src="{{profile_picture}}"></li>
+            </ul>  
         </div>
-        {% endblock %}
     </nav>
+    {% endblock %}
     {% block content %}
     {% endblock %}
 </body>
