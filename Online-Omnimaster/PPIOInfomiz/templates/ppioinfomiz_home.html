@@ -1,92 +1,151 @@
-<!DOCTYPE html>
-{% load template_functions%}
-<html lang="en">
-<head>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+{% extends "header.html" %}
     
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Protecting Your Personal Information Online Infomiz</title>
-    {% include "header.html" %}
-    <h1>How To Protect Personal Information Online Infomiz!</h1>
-    <p>Making sure your personal information is secure online is essential to avoid phishing, scams, and doxxes.</p>
+    {% block title %}Protecting Your Personal Information Online Infomiz!{% endblock %}
 
-    <h2>What is your personal information?</h2>
-    <p>Your personal information online are data that is specific to you.</p>
-    <p>These could be your:</p>
-    <ul>
-        <li>Full name</li>
-        <li>Birth date</li>
-        <li> Phone number or parent's phone number</li>
-        <li>Home address</li>
-        <li>Password</li>
-    </ul>
+    {% block content %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dongle&family=Mukta+Malar:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+        <style>
+            h1, h2, h3, h4 {
+                margin: 0;
+                text-indent: 2rem;
+                text-align: justify;
+                color: lightgoldenrodyellow;
+                font-family: "Dongle", sans-serif;
+                font-size: 60px;
+            }
+            p, li {
+                list-style-position: inside;
+                margin: 0;
+                text-indent: 2rem;
+                text-align: justify;
+                color: lightgoldenrodyellow;
+                font-family: "Dongle", sans-serif;
+                font-size: 30px;
+            }
+            h1 {
+                margin: 80px !important;
+                text-align: center !important;
+            }
+        </style>
+        <div class="container-lg">
+            <h1>How To Protect Personal Information Online Infomiz!</h1>
+            <p style="text-align:center !important; margin: 80px;">Making sure your personal information is secure online is essential to avoid phishing, scams, and doxxes.</p>
 
-    <p>It is very important that these information do not reach people can exploit this, like scammers or hackers.</p>
+            <h2>What is your personal information?</h2>
+            <p>Your personal information online is data that is specific to you.</p>
+            <p>These could be your:</p>
+            <ul>
+                <li>Full name</li>
+                <li>Birth date</li>
+                <li> Phone number or parent's phone number</li>
+                <li>Home address</li>
+                <li>Password</li>
+            </ul>
 
-    
+            <p>It is very important that these information do not reach people can exploit this, like scammers or hackers.</p>
 
-    <h2>How do I keep my personal information secure?</h2>
-    
-    <h3>1. Make sure you only give out this information to trusted services</h3>
-    <h4>For an app</h4>
-    <ul>
-        <li>Check if the reviews on the store are higher than 4 out of 5</li>
-    </ul>
-    <h4>For a website</h4> 
-    <ul>
-        <li>You can use a secure Domain Name System (DNS) like cloudflare (https://one.one.one.one/dns/) or nextdns (https://nextdns.io/) to ensure that only legally registered websites can be accessed</li>
-        <li>AlternativeTo (alternativeto.net) is a website to go to official websites of apps, websites, and more. </li>
-    </ul>
-    
-    <h3>2. Use a secure and trustworthy password manager</h3>
-    <ul>
-        <li>A password manager can store your passwords safely without you having to remember them. They can also generate secure passwords for you</li>
-        <li>Bitwarden is probably the best free one, as it was rated 4/5 on PC Mag (and the creator of this web app uses it too!)</li>
-    </ul>
-    <h3>3. DO NOT SHARE YOUR PASSWORD</h3>
-    <ul>
-        <li>Not friends, strangers, or on online platforms</li>
-        <li>This can decrease your attack surface (how many ways you could have your details stolen)</li>
-        <li>Make sure it is in your head only or in a secure place (online or in real life)</li>
-    </ul>
+            
 
-    <ul>4. Use multi-factor authentication if the service has it</ul>
-        <li>Multi-factor authentication requires you to enter a password and usually sends a code to your phone to check if it is actually you logging in </li>
-        <li>This can increase your layers of security, further preventing your data being stolen</li>https://www.reddit.com/user/voices38/submitted/
-    </ul>
-    <h3>5. Update your device regularly</h3> 
-    <ul>
-        <li>Check if your device needs an update once a week</li>
-        <li>Updates are usually security related, which is very important to keep your device safe.</li>
-    </ul>
-    <h3> 6.DONT CONNECT TO UNSAFE NETWORKS</h3>
-    <ul>
-        <li>If your device says the wifi network is not secured, you should probably not trust it</li>
-        <li>Especially do not connect to random people's hotspots, as they can intercept personal data sent from your device</li>
-        <li>On unsafe networks, you can use a vpn like Proton VPN to make your connection secure</li>
-    </ul>
-    <script>
-        function EarnBytecoins() {
-            $.ajax ({
-                type: 'POST',
-                url: "{% url 'earn_bytecoins' %}",
-                data: {'added_bytecoins': '20', 'csrfmiddlewaretoken': '{{csrf_token}}'},
-                datatype: 'json',
-                success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-                    $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+            <h2>How do I keep my personal information secure?</h2>
+            
+            <h3>1. Make sure you only give out this information to trusted services</h3>
+            <h4>For an app</h4>
+            <ul>
+                <li>Check if the reviews on the store are higher than 4 out of 5</li>
+            </ul>
+            <h4>For a website</h4> 
+            <ul>
+                <li>You can use a secure Domain Name System (DNS) like cloudflare (https://one.one.one.one/dns/) or nextdns (https://nextdns.io/) to ensure that only legally registered websites can be accessed</li>
+                <li>AlternativeTo (alternativeto.net) is a website to go to official websites of apps, websites, and more. </li>
+            </ul>
+            
+            <h3>2. Use a secure and trustworthy password manager</h3>
+            <ul>
+                <li>A password manager can store your passwords safely without you having to remember them. They can also generate secure passwords for you</li>
+                <li>Bitwarden is probably the best free one, as it was rated 4/5 on PC Mag (and the creator of this web app uses it too!)</li>
+            </ul>
+            <h3>3. DO NOT SHARE YOUR PASSWORD</h3>
+            <ul>
+                <li>Not friends, strangers, or on online platforms</li>
+                <li>This can decrease your attack surface (how many ways you could have your details stolen)</li>
+                <li>Make sure it is in your head only or in a secure place (online or in real life)</li>
+            </ul>
+
+            <h3>4. Use multi-factor authentication if the service has it</h3>
+            <ul>
+                <li>Multi-factor authentication requires you to enter a password and usually sends a code to your phone to check if it is actually you logging in </li>
+                <li>This can increase your layers of security, further preventing your data being stolen</li>
+            </ul>
+            <h3>5. Update your device regularly</h3> 
+            <ul>
+                <li>Check if your device needs an update once a week</li>
+                <li>Updates are usually security related, which is very important to keep your device safe.</li>
+            </ul>
+            <h3> 6. DONT CONNECT TO UNSAFE NETWORKS</h3>
+            <ul>
+                <li>If your device says the wifi network is not secured, you should probably not trust it</li>
+                <li>Especially do not connect to random people's hotspots, as they can intercept personal data sent from your device</li>
+                <li>On unsafe networks, you can use a vpn like Proton VPN to make your connection secure</li>
+            </ul>
+            <script>
+                function EarnBytecoins() {
+                    $.ajax ({
+                        type: 'POST',
+                        url: "{% url 'earn_bytecoins' %}",
+                        data: {'added_bytecoins': '20', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                        datatype: 'json',
+                        success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                            $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+                        }
+                    });
                 }
-            });
-        }
-    </script>
-    <button onclick=EarnBytecoins()>Earn Bytecoins</button>
-    <button><a href="{% url 'ppioinfomiz_quiz' %}">Start Quiz</a></button>
-</head>
-<body>
-    
-</body>
-</html>
-<!--
-    https://au.pcmag.com/password-managers/62543/bitwarden
-    https://www.esafety.gov.au/young-people/protecting-your-identity
--->
+            </script>
+            <style>
+                .collect_button {
+                    display: block;
+                    margin: auto;
+                    background-color: rgb(61, 61, 61);
+					justify-content: center;
+					align-items: center;
+					width: 300px;
+					height: 50px;
+					color: dodgerblue;
+					font-family: "Mukta Malar", sans-serif;
+					font-size: x-large;
+                    text-align: center;
+					border: 5px solid #000
+                    
+                }
+            </style>
+            <button class="collect_button" onclick=EarnBytecoins()><strong>Collect 20 Bytecoins</strong></button>
+            <br>
+            <br>
+            <style>
+                .start_ppioinfomiz {
+                    display: block;
+                    margin: auto;
+                    background-color: rgb(61, 61, 61);
+					justify-content: center;
+					align-items: center;
+					width: 600px;
+					height: 100px;
+					color: rgb(0, 235, 35);
+					font-family: "Andale Mono", monospace;
+					font-size: x-large;
+                    text-align: center;
+					border: 5px solid #000
+                    
+                }
+            </style>
+            <a href="{% url 'ppioinfomiz_quiz' %}"><button class="start_ppioinfomiz"><strong>Start Infomiz</strong></button></a>
+            <br>
+        </div>
+    <!--
+        https://au.pcmag.com/password-managers/62543/bitwarden
+        https://www.esafety.gov.au/young-people/protecting-your-identity
+
+        Centred button with https://html-tuts.com/how-to-center-buttons-in-html-answer/
+    -->
+    {% endblock %}

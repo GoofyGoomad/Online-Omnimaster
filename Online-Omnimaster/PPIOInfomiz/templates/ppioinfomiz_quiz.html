@@ -1,219 +1,235 @@
 <!--
 Yes, I know the answers can be seen with the browser debugger or source viewer but I may or may not find a workaround.
 -->
-<!DOCTYPE html>
-<html lang="en">
-{% load template_functions %}
-<head>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Protecting Your Personal Information Online Infomiz!</title>
-</head>
-<body>
-    {% include "header.html" %}
+{% extends "header.html" %}
+    {% block title %}Protecting Your Personal Information Online Infomiz Time!{% endblock %}
 
-    <h3 id = "score"></h3> <h3>out of</h3> <h3 id="total_answered"></h3> <h3>correct.</h3>
-    <h2 id="question"></h2>
-    <button id="answer1" onclick="CheckAnswer('answer1')"</button>
-    <button id="answer2" onclick="CheckAnswer('answer2')"></button>
-    <button id="answer3" onclick="CheckAnswer('answer3')"></button>
-    <button id="answer4" onclick="CheckAnswer('answer4')"></button>
-    <p id="question_result"></p>
-    <br>
-    <button id = "next_question" onclick="QuestionMaker()">Go to next question</button>
-    <br>
-    <button id="go_home"><a href="{% url 'homepage' %}">Go back to Home</a></button>
-    <script>
-        go_home_button = document.getElementById("go_home");
-        next_question_button = document.getElementById("next_question");
-        go_home_button.style.display = "none";
+    {% block content %}
+        <style>
+            .answer_button {
+                background-color: lightgray;
+                color: darkblue;
+                height: 70px;
+                padding: 10px;
+                border: 4px solid #000;
+                margin: 5px;
+                font-size: x-large;
+            }
+            .col-centered {
+                float: none;
+                margin-right: auto;
+                margin-left: auto;
+            }
+        </style>
+        <div style="margin: 80px; font-family: Monaco, monospace;">
+            <h3 id = "score" style="float: right; color: lightskyblue;">0 out of 8 correct</h3>
+            <br>
+            <br>
 
-        //Grab html elements and 'hijack' them (This is what I think happens)
-        var bytecoins = JSON.parse("{{bytecoins}}");
+            <h2 id="question" 
+                style="font-size: xx-large; background-color: cornflowerblue; color: lightgoldenrodyellow; border: 5px solid blue; text-align: center; place-items: center display: inline-block; padding: 10px; margin: auto;"
+                >
+            </h2>
+            <br>
 
-        var question = document.getElementById("question");
-        var option1 = document.getElementById("answer1");
-        var option2 = document.getElementById("answer2");
-        var option3 = document.getElementById("answer3");
-        var option4 = document.getElementById("answer4");
-        var score_text = document.getElementById("score");
-        var total_answered_text = document.getElementById("total_answered");
+            <div class="row col-centered" align="center">
+                <button class="answer_button" id="answer1" onclick="CheckAnswer('answer1')"></button>
+                <button class="answer_button" id="answer2" onclick="CheckAnswer('answer2')"></button>
+                <button class="answer_button" id="answer3" onclick="CheckAnswer('answer3')"></button>
+                <button class="answer_button" id="answer4" onclick="CheckAnswer('answer4')"></button>
+            </div>
+            <p id="question_result" style="background-color: black; text-align: center;"></p>
+            <br>
+            <button id = "next_question" onclick="QuestionMaker()" style="display: block; margin: auto; background-color: cornflowerblue; color: lightgoldenrodyellow; border: 5px solid blue; padding: 10px; font-size: large;">Go to next question</button>
+            <br>
+            <button id="go_home" style="display: block; margin: auto; background-color: cornflowerblue; color: lightgoldenrodyellow; border: 5px solid blue; padding: 10px; font-size: large;"><a href="{% url 'homepage' %}">Go back to Home</a></button>
+            <script>
+                go_home_button = document.getElementById("go_home");
+                next_question_button = document.getElementById("next_question");
+                go_home_button.style.display = "none";
 
-        score_text.innerHTML = "0";
-        total_answered_text.innerHTML = "0";
-        const questionCollection = [];
+                //Grab html elements and 'hijack' them (This is what I think happens)
+                var bytecoins = JSON.parse("{{bytecoins}}");
 
-        class TempQ { // Template class for questions
-            constructor(id, question, o1, o2, o3, o4, a, exp) {
-                // Parameters in order are question, option1, option2, option3, option4, correct answer, and explanation
-                this.question = question;
-                this.a = a;
+                var question = document.getElementById("question");
+                var option1 = document.getElementById("answer1");
+                var option2 = document.getElementById("answer2");
+                var option3 = document.getElementById("answer3");
+                var option4 = document.getElementById("answer4");
+                var score_text = document.getElementById("score");
+                var total_answered_text = document.getElementById("total_answered");
 
-                //Scramble options with Knuth Shuffle method (https://www.geeksforgeeks.org/javascript/how-to-shuffle-the-elements-of-an-array-in-javascript/)
-                const ScrambledOptions = [o1, o2, o3, o4];
-                for (let i = ScrambledOptions.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [ScrambledOptions[i], ScrambledOptions[j]] = [ScrambledOptions[j], ScrambledOptions[i]];
+                const questionCollection = [];
+
+                class TempQ { // Template class for questions
+                    constructor(id, question, o1, o2, o3, o4, a, exp) {
+                        // Parameters in order are question, option1, option2, option3, option4, correct answer, and explanation
+                        this.question = question;
+                        this.a = a;
+
+                        //Scramble options with Knuth Shuffle method (https://www.geeksforgeeks.org/javascript/how-to-shuffle-the-elements-of-an-array-in-javascript/)
+                        const ScrambledOptions = [o1, o2, o3, o4];
+                        for (let i = ScrambledOptions.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [ScrambledOptions[i], ScrambledOptions[j]] = [ScrambledOptions[j], ScrambledOptions[i]];
+                        }
+
+                        // Set class options to the new scrambled options
+                        this.o1 = ScrambledOptions[0];
+                        this.o2 = ScrambledOptions[1];
+                        this.o3 = ScrambledOptions[2];
+                        this.o4 = ScrambledOptions[3];
+
+                        this.exp = exp;
+                        this.id = id;
+
+                        questionCollection.push(this.id);
+                    }
+                    SetMyQuestions() {
+
+                        question.innerHTML = this.question;
+                        option1.innerHTML = this.o1;
+                        option2.innerHTML = this.o2;
+                        option3.innerHTML = this.o3;
+                        option4.innerHTML = this.o4;
+                    }
+                }
+                // Creation of questions
+                const PersonalInfoQ = new TempQ("PersonalInfoQ", "What is NOT an example of personal information?", "Your full name", " Your phone number", "Your public username", "Your reposted meme", "Your reposted meme", "A meme that has been reposted several times is not specific to you, so it is not personal information.");
+                const HowToSecureQ = new TempQ("HowToSecureQ", "What is 1 way to keep your personal information secure?", "Only give it out to trusted services", "Share it to my friends and family", "Put it in a text file on a computer", "Go to random websites and put it there", "Only give it out to trusted services", "Trusted services like the Government keep your personal info secure, whilst sharing it to insecure places will risk your data being leaked.");
+                const WhoSharePasswordQ = new TempQ("WhoSharePasswordQ", "Who should you share your passwords to (besides yourself)?", "Friends", "Family", "Random strangers online", "Nobody", "Nobody", "You should only keep your passwords to yourself and secure services to avoid them being leaked and your accounts being stolen.");
+                const WhatToolQ = new TempQ("WhatToolQ", "What is 1 tool you can use to store your passwords (personal information)?", "Password manager", "Social media account", "Physical notebook", "A trustworthy friend", "Password manager", "A password manager like Bitwarden can store passwords securely, while storing passwords on a physical notebook could easily be seen or stolen (and it's less convenient).");
+                const WhatIsMultiFactQ = new TempQ("WhatIsMultiFactQ", "What is multi factor authentication?", "When you email the government to sign in for you", "When the service sends a code to your phone for you to enter", "When you enter your password again", "When you get another person to sign in for you.", "When the service sends a code to your phone for you to enter", "It is usually when the service sends a code, although it might use an authenticator app for some services.");
+                const WhatDoesMultiFactDoQ = new TempQ("WhatDoesMultiFactDoQ", "What is the purpose of multi-factor authentication?", "Increases your layers of security", "Encrypts your data", "Makes your passwords more secure", "You need to make two passwords", "Increases your layers of security", "Multi factor authentication adds another layer of security by making the person trying to login have to enter a code.");
+                const HowOftenUpdateQ = new TempQ("HowOftenUpdateQ", "How often should you check for device updates?", "Once a week", "Once a month", "Once a fortnite", "Never", "Once a week", "This allows to keep your device up to date for security patches whilst not making it a hassle.");
+                const WhenUnsafeQ = new TempQ("WhenUnsafeQ", "When should you only connect to an unsafe network (NOT RECOMMENDED)?", "With a VPN", "With a HTTPS", "With a HTTP", "With a PHP", "With a VPN", "A VPN can encrypt your internet traffic, keeping your data secure (although I recommend not using unsafe networks even with a VPN).");
+
+            </script>
+            <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+            <script>
+                function EarnBytecoins() {
+                    $.ajax ({
+                        type: 'POST',
+                        url: "{% url 'earn_bytecoins' %}",
+                        data: {'added_bytecoins': '5', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                        datatype: 'json',
+                        success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                            $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+                            $(document.getElementById("bytecoins_shower")).text(response.bytecoins);
+                        }
+                    });
                 }
 
-                // Set class options to the new scrambled options
-                this.o1 = ScrambledOptions[0];
-                this.o2 = ScrambledOptions[1];
-                this.o3 = ScrambledOptions[2];
-                this.o4 = ScrambledOptions[3];
+                function QuestionMaker() {     
+                    option1.enabled = "enabled";
+                    option2.enabled = "enabled";
+                    option3.enabled = "enabled";
+                    option4.enabled = 'enabled';
 
-                this.exp = exp;
-                this.id = id;
+                    option1.disabled = "";
+                    option2.disabled = "";
+                    option3.disabled = "";
+                    option4.disabled = "";
 
-                questionCollection.push(this.id);
-            }
-            SetMyQuestions() {
+                    next_question_button.style.display = "none";
+                    document.getElementById("question_result").innerHTML = "";
 
-                question.innerHTML = this.question;
-                option1.innerHTML = this.o1;
-                option2.innerHTML = this.o2;
-                option3.innerHTML = this.o3;
-                option4.innerHTML = this.o4;
-            }
-        }
-        // Creation of questions
-        const PersonalInfoQ = new TempQ("PersonalInfoQ", "What is NOT an example of personal information?", "Your full name", " Your phone number", "Your public username", "Your reposted meme", "Your reposted meme", "A meme that has been reposted several times is not specific to you, so it is not personal information.");
-        const HowToSecureQ = new TempQ("HowToSecureQ", "What is 1 way to keep your personal information secure?", "Only give it out to trusted services", "Share it to my friends and family", "Put it in a text file on a computer", "Go to random websites and put it there", "Only give it out to trusted services", "Trusted services like the Government keep your personal info secure, whilst sharing it to insecure places will risk your data being leaked.");
-        const WhoSharePasswordQ = new TempQ("WhoSharePasswordQ", "Who should you share your passwords to (besides yourself)?", "Friends", "Family", "Random strangers online", "Nobody", "Nobody", "You should only keep your passwords to yourself and secure services to avoid them being leaked and your accounts being stolen.");
-        const WhatToolQ = new TempQ("WhatToolQ", "What is 1 tool you can use to store your passwords (personal information)?", "Password manager", "Social media account", "Physical notebook", "A trustworthy friend", "Password manager", "A password manager like Bitwarden can store passwords securely, while storing passwords on a physical notebook could easily be seen or stolen (and it's less convenient).");
-        const WhatIsMultiFactQ = new TempQ("WhatIsMultiFactQ", "What is multi factor authentication?", "When you email the government to sign in for you", "When the service sends a code to your phone for you to enter", "When you enter your password again", "When you get another person to sign in for you.", "When the service sends a code to your phone for you to enter", "It is usually when the service sends a code, although it might use an authenticator app for some services.");
-        const WhatDoesMultiFactDoQ = new TempQ("WhatDoesMultiFactDoQ", "What is the purpose of multi-factor authentication?", "Increases your layers of security", "Encrypts your data", "Makes your passwords more secure", "You need to make two passwords", "Increases your layers of security", "Multi factor authentication adds another layer of security by making the person trying to login have to enter a code.");
-        const HowOftenUpdateQ = new TempQ("HowOftenUpdateQ", "How often should you check for device updates?", "Once a week", "Once a month", "Once a fortnite", "Never", "Once a week", "This allows to keep your device up to date for security patches whilst not making it a hassle.");
-        const WhenUnsafeQ = new TempQ("WhenUnsafeQ", "When should you only connect to an unsafe network (NOT RECOMMENDED)?", "With a VPN", "With a HTTPS", "With a HTTP", "With a PHP", "With a VPN", "A VPN can encrypt your internet traffic, keeping your data secure (although I recommend not using unsafe networks even with a VPN).");
+                    //Scramble options with Knuth Shuffle method (https://www.geeksforgeeks.org/javascript/how-to-shuffle-the-elements-of-an-array-in-javascript/)
+                    for (let i = questionCollection.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [questionCollection[i], questionCollection[j]] = [questionCollection[j], questionCollection[i]];
+                    }
+                    currentQuestion = questionCollection[0];
+                    //removeItem(questionCollection, currentQuestion);
+                    questionCollection.shift();
 
-    </script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        function EarnBytecoins() {
-            $.ajax ({
-                type: 'POST',
-                url: "{% url 'earn_bytecoins' %}",
-                data: {'added_bytecoins': '5', 'csrfmiddlewaretoken': '{{csrf_token}}'},
-                datatype: 'json',
-                success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-                    $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+                    //console.log(currentQuestion)
+                    //console.log(questionCollection)
+
+                    if (currentQuestion != null) {
+                        
+                        if (currentQuestion == "PersonalInfoQ") {
+                            PersonalInfoQ.SetMyQuestions();
+                            real_answer = PersonalInfoQ.a;
+                            question_explanation = PersonalInfoQ.exp;
+                        } else if (currentQuestion == "HowToSecureQ") {
+                            HowToSecureQ.SetMyQuestions();
+                            real_answer = HowToSecureQ.a;
+                            question_explanation = HowToSecureQ.exp;
+                        } else if (currentQuestion == "WhoSharePasswordQ") {
+                            WhoSharePasswordQ.SetMyQuestions();
+                            real_answer = WhoSharePasswordQ.a;
+                            question_explanation = WhoSharePasswordQ.exp;
+                        } else if (currentQuestion == "WhatToolQ") {
+                            WhatToolQ.SetMyQuestions();
+                            real_answer = WhatToolQ.a;
+                            question_explanation = WhatToolQ.exp;
+                        }  else if (currentQuestion == "WhatIsMultiFactQ") {
+                            WhatIsMultiFactQ.SetMyQuestions();
+                            real_answer = WhatIsMultiFactQ.a;
+                            question_explanation = WhatIsMultiFactQ.exp;
+                        }  else if (currentQuestion == "WhatDoesMultiFactDoQ") {
+                            WhatDoesMultiFactDoQ.SetMyQuestions();
+                            real_answer = WhatDoesMultiFactDoQ.a;
+                            question_explanation = WhatDoesMultiFactDoQ.exp;
+                        }  else if (currentQuestion == "HowOftenUpdateQ") {
+                            HowOftenUpdateQ.SetMyQuestions();
+                            real_answer = HowOftenUpdateQ.a;
+                            question_explanation = HowOftenUpdateQ.exp;
+                        }  else if (currentQuestion == "WhenUnsafeQ") {
+                            WhenUnsafeQ.SetMyQuestions();
+                            real_answer = WhenUnsafeQ.a;
+                            question_explanation = WhenUnsafeQ.exp;
+                        }
+                        return real_answer, question_explanation;
+                    } else {
+                        go_home_button.style.display = "block";
+                        question.style.display = "none";
+                        option1.style.display = "none";
+                        option2.style.display = "none";
+                        option3.style.display = "none";
+                        option4.style.display = "none";
+                    }
                 }
-            });
-        }
-
-        function QuestionMaker() {     
-            option1.enabled = "enabled";
-            option2.enabled = "enabled";
-            option3.enabled = "enabled";
-            option4.enabled = 'enabled';
-
-            option1.disabled = "";
-            option2.disabled = "";
-            option3.disabled = "";
-            option4.disabled = "";
-
-            next_question_button.style.display = "none";
-            document.getElementById("question_result").innerHTML = "";
-
-            //Scramble options with Knuth Shuffle method (https://www.geeksforgeeks.org/javascript/how-to-shuffle-the-elements-of-an-array-in-javascript/)
-            for (let i = questionCollection.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [questionCollection[i], questionCollection[j]] = [questionCollection[j], questionCollection[i]];
-            }
-            currentQuestion = questionCollection[0];
-            //removeItem(questionCollection, currentQuestion);
-            questionCollection.shift();
-
-            //console.log(currentQuestion)
-            //console.log(questionCollection)
-
-            if (currentQuestion != null) {
                 
-                if (currentQuestion == "PersonalInfoQ") {
-                    PersonalInfoQ.SetMyQuestions();
-                    real_answer = PersonalInfoQ.a;
-                    question_explanation = PersonalInfoQ.exp;
-                } else if (currentQuestion == "HowToSecureQ") {
-                    HowToSecureQ.SetMyQuestions();
-                    real_answer = HowToSecureQ.a;
-                    question_explanation = HowToSecureQ.exp;
-                } else if (currentQuestion == "WhoSharePasswordQ") {
-                    WhoSharePasswordQ.SetMyQuestions();
-                    real_answer = WhoSharePasswordQ.a;
-                    question_explanation = WhoSharePasswordQ.exp;
-                } else if (currentQuestion == "WhatToolQ") {
-                    WhatToolQ.SetMyQuestions();
-                    real_answer = WhatToolQ.a;
-                    question_explanation = WhatToolQ.exp;
-                }  else if (currentQuestion == "WhatIsMultiFactQ") {
-                    WhatIsMultiFactQ.SetMyQuestions();
-                    real_answer = WhatIsMultiFactQ.a;
-                    question_explanation = WhatIsMultiFactQ.exp;
-                }  else if (currentQuestion == "WhatDoesMultiFactDoQ") {
-                    WhatDoesMultiFactDoQ.SetMyQuestions();
-                    real_answer = WhatDoesMultiFactDoQ.a;
-                    question_explanation = WhatDoesMultiFactDoQ.exp;
-                }  else if (currentQuestion == "HowOftenUpdateQ") {
-                    HowOftenUpdateQ.SetMyQuestions();
-                    real_answer = HowOftenUpdateQ.a;
-                    question_explanation = HowOftenUpdateQ.exp;
-                }  else if (currentQuestion == "WhenUnsafeQ") {
-                    WhenUnsafeQ.SetMyQuestions();
-                    real_answer = WhenUnsafeQ.a;
-                    question_explanation = WhenUnsafeQ.exp;
+                function CheckAnswer(option_chosen) {
+                    if (((document.getElementById(option_chosen).innerHTML)) == real_answer) {
+                        option1.disabled = "disabled";
+                        option2.disabled = "disabled";
+                        option3.disabled = "disabled";
+                        option4.disabled = "disabled";
+
+                        document.getElementById("question_result").innerHTML = "Correct - " + question_explanation;
+                        document.getElementById("question_result").style.color = "springgreen";
+
+                        currentScore = parseInt(score_text.innerHTML);
+
+                        currentScore += 1;
+
+                        score_text.innerHTML = `${currentScore.toString()} out of 8 correct`;
+
+                        
+
+                        EarnBytecoins();
+                    } else {
+                        option1.disabled = "disabled";
+                        option2.disabled = "disabled";
+                        option3.disabled = "disabled";
+                        option4.disabled = "disabled";
+
+                        document.getElementById("question_result").innerHTML = "Wrong - " + question_explanation;
+                        document.getElementById("question_result").style.color = "red";
+                    }
+                    next_question_button.style.display = "block";
                 }
-                return real_answer, question_explanation;
-            } else {
-                go_home_button.style.display = "block";
-                question.style.display = "none";
-                option1.style.display = "none";
-                option2.style.display = "none";
-                option3.style.display = "none";
-                option4.style.display = "none";
-            }
-        }
-        
-        function CheckAnswer(option_chosen) {
-            if (((document.getElementById(option_chosen).innerHTML)) == real_answer) {
-                option1.disabled = "disabled";
-                option2.disabled = "disabled";
-                option3.disabled = "disabled";
-                option4.disabled = "disabled";
+            </script>
+            <script>
+                QuestionMaker()
+            </script>
+        </div>
+    {% endblock %}
 
-                document.getElementById("question_result").innerHTML = "Correct - " + question_explanation;
-
-                currentScore = parseInt(score_text.innerHTML);
-                totalAnswered = parseInt(total_answered_text.innerHTML);
-
-                currentScore += 1;
-                totalAnswered += 1;
-
-                score_text.innerHTML = currentScore.toString();
-                total_answered_text.innerHTML = totalAnswered.toString();
-
-                
-
-                EarnBytecoins();
-            } else {
-                option1.disabled = "disabled";
-                option2.disabled = "disabled";
-                option3.disabled = "disabled";
-                option4.disabled = "disabled";
-
-                document.getElementById("question_result").innerHTML = "Wrong - " + question_explanation;
-
-                totalAnswered = parseInt(total_answered_text.innerHTML);
-                totalAnswered += 1;
-                total_answered_text.innerHTML = totalAnswered.toString();
-            }
-            next_question_button.style.display = "block";
-        }
-    </script>
-    <script>
-        QuestionMaker()
-    </script>
-</body>
-</html>
-
-<!-- Learnt this from https://www.geeksforgeeks.org/machine-learning/how-to-pass-data-to-javascript-in-django-framework/ -->
+<!-- 
+Learnt ajax requesting from https://www.geeksforgeeks.org/machine-learning/how-to-pass-data-to-javascript-in-django-framework/ 
+Learnt border around text in css from https://www.geeksforgeeks.org/css/how-to-add-border-around-text-using-css/
+-->
