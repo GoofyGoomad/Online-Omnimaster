@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'goorno',
     'digifootinfomiz',
     'aiinfo',
+    'onlinetermsquiz',
 ]
 
 # Middleware framework

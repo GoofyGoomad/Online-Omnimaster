@@ -23,13 +23,14 @@ urlpatterns = [
     path('admin/', admin.site.urls), # Admin url
     
     path('', include('home.urls')),
-    path('ppioinfomiz/', include('PPIOInfomiz.urls')),
+    path('protecting-personal-information-online-infomiz/', include('PPIOInfomiz.urls')),
     path('', include('users.urls')),
-    path('passwordcracker/', include('passwordcracker.urls')),
-    path('shop/', include('shop.urls')),
-    path('fakeorrealmessages/', include("FORmessages.urls")),
-    path("goodtools/", include("goodtools.urls")),
-    path("goorno/", include("goorno.urls")),
-    path('digifootinfomiz/', include("digifootinfomiz.urls")),
+    path('password-cracker/', include('passwordcracker.urls')),
+    path('bytecoin-shop/', include('shop.urls')),
+    path('fake-or-real-messages/', include("FORmessages.urls")),
+    path("recommended-tools/", include("goodtools.urls")),
+    path("go-or-no-websites/", include("goorno.urls")),
+    path('digital-footprint-and-reputation-infomiz/', include("digifootinfomiz.urls")),
     path('ai-threat-information/', include("aiinfo.urls")),
+    path("online-terms-quiz/", include("onlinetermsquiz.urls")),
 ]

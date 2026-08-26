@@ -2,39 +2,136 @@
 	{% block title %}Homepage{% endblock %}
 	{% block content %}
 		{% if request.user.is_authenticated %}
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 			<style>
 				h1 {
 					font-family: "Andale Mono", monospace;
-					color: indigo;
+					color: lightgoldenrodyellow;
+					margin-top: 80px;
+					text-align: center;
+				}
+				/* Centering html elements learnt from https://www.w3schools.com/csS/css_align.asp */
+				.game-portal {
+					background-color: rgb(61, 61, 61);
+					justify-content: center;
+					align-items: center;
+					width: 400px;
+					height: 200px;
+					color: rgb(0, 235, 35);
+					font-family: "Mukta Malar", sans-serif;
+					font-size: x-large;
+					border: 5px solid #000
+				}
+				.game-portal p {
+					font-size: large !important; 
+				}
+				/*
+					Source - https://stackoverflow.com/a/29132524
+					Posted by Kevin
+					Retrieved 2026-08-26, License - CC BY-SA 3.0
+				*/
+					
+				.col-centered {
+					float: none;
+					margin-right: auto;
+					margin-left: auto;
+				}
+				.bytecoins_teller {
+					text-align: center;
+					color: lightgoldenrodyellow;
+					font-size: x-large;
 				}
 			</style>
 
-			<h1><strong>Welcome To The Homepage!</strong></h1>
-			<p class="average-text">Complete activities to earn some Bytecoins.</p>
-			<p id="bytecoins_shower">You currently have {{ bytecoins }} bytecoins.</p>
-
-			<script>
-				/*
-				function UpdateBytecoins() {
-					$.ajax ({
-						type: 'POST',
-						url: "{% url 'display_bytecoins' %}",
-						data: {'bytecoins': '{{bytecoins}}', 'csrfmiddlewaretoken': '{{csrf_token}}'},
-						datatype: 'json',
-						success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-							$(document.getElementById("bytecoins_display")).text(`You currently have ${response.bytecoins}	`);  // Update the page dynamically
-							$(document.getElementById("bytecoins_shower")).text(response.bytecoins);
-							console.log("This ran");
-						}
-					});
-				}
-				UpdateBytecoins();
-				*/
-			</script>
-
-			<a href="/ppioinfomiz"><button>Protecting Your Identity Online Infomiz</button></a>
+			<h1 class="container-fluid"><strong>Welcome To Online Omnimaster!</strong></h1>
 			<br>
-			<button><a href="/passwordcracker">Password Cracker Test</a></button>
+			<p class="bytecoins_teller" id="bytecoins_teller">You currently have {{ bytecoins }} Bytecoins.</p>
+			<p class="guide-text">Learn about online safety and become an "Online Omnimaster"</p>
+			<p class="guide-text container-fluid">To start, complete some activities below to earn some Bytecoins.</p>
+			<p class="guide-text container-fluid">Then spend your Bytecoins in the shop...</p>
+			<br>
+			<br>
+			<br>
+			<br>
+			<br>
+
+			
+			<!-- Grid info of bootstrap learnt from https://www.w3schools.com/bootstrap5/bootstrap_grid_basic.php, https://www.geeksforgeeks.org/bootstrap/bootstrap-grid-system/ -->
+			<div class="row col-centered" align="center">
+				<div class="bg w-25 col-sm-3 well">
+					<a href="{% url "ppioinfomiz_home" %}">
+						<button class="game-portal">
+							<strong>Protecting Your Identity Online Infomiz!</strong>
+							<p>Learn how to protect your personal 'data' online and answer some questions...</p>
+						</button>
+					</a>
+				</div>
+				<div class="bg w-25 col-sm-3 well">
+					<a href="{% url "FORmessages_home" %}">
+						<button class="game-portal">
+							<strong>Fake or Real Messages?</strong>
+							<p>Guess whether the message is legitimate or devious...</p>
+						</button>
+					</a>
+				</div>
+				<div class="bg w-25 col-sm-3 well">
+					<a href="{% url "goorno_home" %}">
+						<button class="game-portal">
+							<strong>Websites! Go or No?</strong>
+							<p>Should you go to this website? No, the other one! Oh, they're both fake.</p>
+						</button>
+					</a>
+				</div>
+				<div class="bg w-25 col-sm-3 well">
+					<a href="{% url "digifootinfomiz_home" %}">
+						<button class="game-portal">
+							<strong>Digital Footprint and Reputation Infomiz!</strong>
+							<p>Learn what your digital footprint and reputation is and answer some questions too!</p>
+						</button>
+					</a>
+				</div>
+			</div>
+
+			<br>
+
+			<div class="row col-centered" align="center">
+				<div class="bg w-25 col-sm-3 well">
+					<a href="{% url "passwordcracker_home"%}">
+						<button class="game-portal">
+							<strong>Password Cracker!</strong>
+							<p>Type in any password and this password cracker is guaranteed to find it!</p>
+						</button>
+					</a>
+				</div>
+				<div class="bg w-25 col-sm-3 well">
+					<a href="{% url "otq_quiz" %}">
+						<button class="game-portal">
+							<strong>Online Terms Quiz!</strong>
+							<p>Test your knowledge for common tech terms online...</p>
+						</button>
+					</a>
+				</div>
+				<div class="bg w-25 col-sm-3 well">
+					<a href="{% url "goodtools_home" %}">
+						<button class="game-portal">
+							<strong>Perfect Tools for Privacy!</strong>
+							<p>Want to keep yourself and your data private online?</p>
+						</button>
+					</a>
+				</div>
+				<div class="bg w-25 col-sm-3 well">
+					<a href="{% url "aiinfo_home" %}">
+						<button class="game-portal">
+							<strong>The Threat of Artificial Intelligence...</strong>
+							<p>Learn about the cybersecurity threat that AI is...</p>
+						</button>
+					</a>
+				</div>
+			</div>
+
 		{%else%}
 			<button><a href="{% url 'login' %}">Login</a></button>
 			<button><a href="{% url 'register' %}">Register</a></button>

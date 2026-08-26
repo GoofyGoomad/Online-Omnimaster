@@ -23,3 +23,6 @@ Information on Django, langauges, and basic commands:
 W3Schools - https://www.w3schools.com/
 DuckDuckGo Search Assist - Only AI used for basic information
 _________________________________
+CSS Fonts and Icons:
+https://fonts.google.com/specimen/Mukta+Malar?lang=en_Latn&categoryFilters=Feeling:%2FExpressive%2FCalm&preview.lang=en_Latn
+_________________________________

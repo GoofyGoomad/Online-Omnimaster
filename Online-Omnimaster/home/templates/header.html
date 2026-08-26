@@ -50,19 +50,20 @@
             display: inline;
             box-sizing: border-box;
         }
-        .average-text {
+        .guide-text {
             font-family: Monaco, monospace;
-            color: indigo;
+            color: lightgoldenrodyellow;
+            text-align: center;
         }
 
     </style>
     <!-- Bootstrap nav bar info from https://www.w3schools.com/bootstrap5/bootstrap_navbar.php -->
     {% block navbar %}
-    <nav class="navbar navbar-inverse navbar-fixed-top">
+    <nav class="navbar navbar-inverse navbar-expand-sm fixed-top">
         <div class="container-fluid">
             <ul class="nav navbar-nav"> 
-                <a href="/"><h4> Home </h4></a>
-                <a href="/shop"><h4> Shop </h4></a>
+                <a href="/"><h4>Home</h4></a>
+                <a href="{% url "shop_main" %}"><h4>Shop</h4></a>
                 
             </ul>
             <ul class="nav navbar-nav navbar-right">
