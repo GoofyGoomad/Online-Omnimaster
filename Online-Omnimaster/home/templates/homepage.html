@@ -2,9 +2,15 @@
 	{% block title %}Homepage{% endblock %}
 	{% block content %}
 		{% if request.user.is_authenticated %}
-			
-			<h1>Welcome To The Homepage!</h1>
-			<p>Complete activities to earn some Bytecoins.</p>
+			<style>
+				h1 {
+					font-family: "Andale Mono", monospace;
+					color: indigo;
+				}
+			</style>
+
+			<h1><strong>Welcome To The Homepage!</strong></h1>
+			<p class="average-text">Complete activities to earn some Bytecoins.</p>
 			<p id="bytecoins_shower">You currently have {{ bytecoins }} bytecoins.</p>
 
 			<script>
