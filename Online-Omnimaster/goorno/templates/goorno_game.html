@@ -1,59 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Go Or No Website Game!</title>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-</head>
-<body>
-    <input type="text" value = "{{current_search}}" readonly>
+{% extends "header.html" %}
+    {% block title %}Go or No Website Game!{% endblock %}
+    {% block content %}
+        <input type="text" value = "{{current_search}}" readonly>
 
-    <script>
-        function Redirection(url, answer) {
-            $.ajax ({
-                type: "POST",
-                url: "{% url 'redirection_checker' %}",
-                data: {'url': url, 'answer': answer, 'csrfmiddlewaretoken': "{{csrf_token}}"},
-                datatype: "json",
-                // Redundant as webpage redirects before this can run
-                success: function(response) {
-                    if (response.answer == "True") {
-                        window.location = "{% url 'goorno_correct' %}"
-                    } else if (response.answer == "False") {
-                        window.location = "{% url 'goorno_wrong' %}"
+        <script>
+            function Redirection(url, answer) {
+                $.ajax ({
+                    type: "POST",
+                    url: "{% url 'redirection_checker' %}",
+                    data: {'url': url, 'answer': answer, 'csrfmiddlewaretoken': "{{csrf_token}}"},
+                    datatype: "json",
+                    // Redundant as webpage redirects before this can run
+                    success: function(response) {
+                        if (response.answer == "True") {
+                            window.location = "{% url 'goorno_correct' %}"
+                        } else if (response.answer == "False") {
+                            window.location = "{% url 'goorno_wrong' %}"
+                        }
                     }
-                }
-            });
-        }
-
-        urls = {{urls|safe}};
-        answers = {{answers|safe}};
-
-        answer_map = new Map()
-
-        for (i = 0; i < 4; i++) {
-            line_break = document.createElement("br");
-            document.body.appendChild(line_break);
-
-            title_html = document.createElement("p");
-            title_html.innerText = "{{current_group}}";
-            filler_text_html = document.createElement("p");
-            filler_text_html.innerText = "{{filler_text|safe}}";
-
-            document.body.appendChild(title_html);
-
-            url = document.createElement("a");
-            url.id = i;
-            url.innerText = urls[i];
-            url.onclick = function url_click() {
-                Redirection(urls[this.id], answers[this.id])
+                });
             }
 
-            document.body.appendChild(url);
-            document.body.appendChild(filler_text_html);
-        }
-    </script>
-    <a href="{% url 'goorno_wrong' %}">Thing</a>
-</body>
-</html>
+            urls = {{urls|safe}};
+            answers = {{answers|safe}};
+
+            answer_map = new Map()
+
+            for (i = 0; i < 4; i++) {
+                line_break = document.createElement("br");
+                document.body.appendChild(line_break);
+
+                title_html = document.createElement("p");
+                title_html.innerText = "{{current_group}}";
+                filler_text_html = document.createElement("p");
+                filler_text_html.innerText = "{{filler_text|safe}}";
+
+                document.body.appendChild(title_html);
+
+                url = document.createElement("a");
+                url.id = i;
+                url.innerText = urls[i];
+                url.onclick = function url_click() {
+                    Redirection(urls[this.id], answers[this.id])
+                }
+
+                document.body.appendChild(url);
+                document.body.appendChild(filler_text_html);
+            }
+        </script>
+    {% endblock %}

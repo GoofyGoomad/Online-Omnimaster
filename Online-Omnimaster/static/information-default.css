@@ -1,0 +1,46 @@
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    text-indent: 2rem;
+    text-align: justify;
+    color: lightgoldenrodyellow;
+    font-family: "Dongle", sans-serif;
+    font-size: 60px;
+}
+p, li {
+    list-style-position: inside;
+    margin: 0;
+    display: flex;
+    text-indent: 2rem;
+    text-align: left;
+    justify-content: left;
+    padding: 1px;
+    color: lightgoldenrodyellow;
+    font-family: "Dongle", sans-serif;
+    font-size: 40px;
+}
+h1 {
+    font-size: 100px !important;
+
+    text-align: center !important;
+}
+h2 {
+    font-size: 80px;
+}
+.game-subtitle {
+    font-size: 40px;
+}
+.start_game {
+    display: block;
+    margin: auto;
+    background-color: rgb(61, 61, 61);
+    justify-content: center;
+    align-items: center;
+    width: 600px;
+    height: 100px;
+    color: rgb(0, 235, 35);
+    font-family: "Andale Mono", monospace;
+    font-size: x-large;
+    text-align: center;
+    border: 5px solid #000
+    
+}

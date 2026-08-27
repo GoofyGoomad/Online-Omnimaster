@@ -1,44 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Fake Or Real Messages!</h1>
-    <p>In this game, you have to guess whether the message is fake (as in it is not official and probably a scam), or real (from an official service)!</p>
-    
-    <p>But first, you need to know some concepts and common scam practices with Short Message Service (SMS).</p>
-    <!-- https://www.pandasecurity.com/en/mediacenter/spam-text-message-examples/ -->
+{% extends "header.html" %}
+    {% block title %}Fake or Real Messages Game Information{% endblock %}
+    {% block content %}
+        
+        <link rel="stylesheet" href="/static/information-default.css">
+        <div align="justify">
+            <h1>Fake Or Real Messages!</h1>
+            <h2 class="game-subtitle">In this game, you have to guess whether the message is fake (as in it is not official and probably a scam), or real (from an official service)!</h2>
+            
+            <p>But first, you need to know some concepts and common scam practices with Short Message Service (SMS).</p>
+            <!-- https://www.pandasecurity.com/en/mediacenter/spam-text-message-examples/ -->
 
-    <h3>Phishing</h3>
-    <!-- https://www.cyber.gov.au/threats/types-threats/phishing -->
-    <p>This is when cybercriminals use techniques to trick you into giving your personal information to them. </p>
-    <p>It is called 'Phishing' as it is similar to real fishing.</p>
-    <p>Think of it as a fake link that acts like bait, and then you click the link, 'taking the bait', and then you enter your credentials.</p>
-    <p>Once you enter your credentials, they've 'got you by the hook' and your accounts can now be compromised.</p>
+            <h3>Phishing</h3>
+            <!-- https://www.cyber.gov.au/threats/types-threats/phishing -->
+            <p>This is when cybercriminals use techniques to trick you into giving your personal information to them. </p>
+            <p>It is called 'Phishing' as it is similar to real fishing.</p>
+            <p>Think of it as a fake link that acts like bait, and then you click the link, 'taking the bait', and then you enter your credentials.</p>
+            <p>Once you enter your credentials, they've 'got you by the hook' and your accounts can now be compromised.</p>
 
-    <p>Cybercriminals trying to phish you may use fake links, nefarious QR codes, or sharing verification codes.</p>
+            <p>Cybercriminals trying to phish you may use fake links, nefarious QR codes, or sharing verification codes.</p>
 
-    <h4>How do I check if the sender is Phishing me?</h4>
-    <!-- https://www.scamwatch.gov.au/types-of-scams/phishing-scams#toc-warning-signs-it-might-be-a-scam -->
-    <p>DO NOT click the link as soon as you see it. Make sure it is not misspelt, as they usually cannot use official links because they do not own the domain.</p>
-    <!-- https://aws.amazon.com/compare/the-difference-between-https-and-http/ -->
-    <p>The link could also use http instead of https at the start of the URL, which is a less secure connection and is a likely indicator of a fake website.</p>
-    <p>The name of the sender is misspelt, indicating that it is not the official sender of that service e.g.(fake: Appl3, real: Apple)</p>
+            <h4>How do I check if the sender is Phishing me?</h4>
+            <!-- https://www.scamwatch.gov.au/types-of-scams/phishing-scams#toc-warning-signs-it-might-be-a-scam -->
+            <p>DO NOT click a link as soon as you see it. </p>
+            <p>Make sure it is not misspelt, as they usually cannot use official links because they do not own the domain.</p>
+            <!-- https://aws.amazon.com/compare/the-difference-between-https-and-http/ -->
+            <p>The link could also use http instead of https at the start of the URL, which is a less secure connection and is a likely indicator of a fake website.</p>
+            <p>The name of the sender is misspelt, indicating that it is not the official sender of that service e.g.(fake: Appl3, real: Apple)</p>
 
-    <h3>Impersonation Money Scams</h3>
-    <p>Cybercriminals may impersonate people you know to ask you for money</p>
-    <p>They could take the name of services you use, friends, family or celebrities to get you send them money</p>
+            <h3>Impersonation Money Scams</h3>
+            <p>Cybercriminals may impersonate people you know to ask you for money</p>
+            <p>They could take the name of services you use, friends, family or celebrities to get you send them money</p>
 
-    <h4>How to check if it is real?</h4>
-    <p>Their request is unusually urgent. This likely indicates they are pressuring you to send them something.</p>
-    <p>If they are asking you to go to a suspicious link, which is identical to 'Phishing' discussed before. This probably means it is fake.</p>
-    <p>Try to call the person or go to the official app/website to confirm the request</p>
+            <h4>How to check if it is real?</h4>
+            <p>Their request is unusually urgent. This likely indicates they are pressuring you to send them something.</p>
+            <p>If they are asking you to go to a suspicious link, which is identical to 'Phishing' discussed before. This probably means it is fake.</p>
+            <p>Try to call the person or go to the official app/website to confirm the request</p>
 
-    <p>Please note that changes have been made to SMS by the government. Company senders now need an official ID to be recognised. The extent of the change's success is unknown to the user at the time of creation.
+            <p>Please note that changes have been made to SMS by the government. </p>
+            <p>Company senders now need an official ID to be recognised.</p>
+            <p>The extent of the change's success is unknown to the user at the time of creation.</p>
+        </div>
 
-    <button><a href="{% url 'FORmessages_game' %}">Start the game!<a></button>
-</body>
-</html>
+        <a href="{% url 'FORmessages_game' %}"><button class="start_game">Start the game!</button><a>
+    {% endblock %}
+<!-- Loading static CSS learnt from https://www.w3schools.com/django/django_add_css_file_global.php -->

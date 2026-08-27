@@ -3,32 +3,8 @@
     {% block title %}Protecting Your Personal Information Online Infomiz!{% endblock %}
 
     {% block content %}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dongle&family=Mukta+Malar:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
-        <style>
-            h1, h2, h3, h4 {
-                margin: 0;
-                text-indent: 2rem;
-                text-align: justify;
-                color: lightgoldenrodyellow;
-                font-family: "Dongle", sans-serif;
-                font-size: 60px;
-            }
-            p, li {
-                list-style-position: inside;
-                margin: 0;
-                text-indent: 2rem;
-                text-align: justify;
-                color: lightgoldenrodyellow;
-                font-family: "Dongle", sans-serif;
-                font-size: 30px;
-            }
-            h1 {
-                margin: 80px !important;
-                text-align: center !important;
-            }
-        </style>
+    <link rel="stylesheet" href="/static/information-default.css">
+
         <div class="container-lg">
             <h1>How To Protect Personal Information Online Infomiz!</h1>
             <p style="text-align:center !important; margin: 80px;">Making sure your personal information is secure online is essential to avoid phishing, scams, and doxxes.</p>
@@ -139,7 +115,7 @@
                     
                 }
             </style>
-            <a href="{% url 'ppioinfomiz_quiz' %}"><button class="start_ppioinfomiz"><strong>Start Infomiz</strong></button></a>
+            <a href="{% url 'ppioinfomiz_quiz' %}"><button class="start_game"><strong>Start Infomiz</strong></button></a>
             <br>
         </div>
     <!--

@@ -1,87 +1,176 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fake or Real Messages Game!</title>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-</head>
-<body>
-    <h3 id="current_sender"></h3>
-    <p id="current_message"></p>
-    <p id = "score_display">0 out of 19 correct</p>
-    <script>
-        current = 0;
-
-        score = 0;
-        senders = {{senders|safe}}; // Put |safe to convert the python array into the javascript array
-        messages = {{messages|safe}};
-        answers = {{answers|safe}};
-        explanations = {{explanations|safe}};
-        document.getElementById("current_sender").innerHTML = senders[0];
-        document.getElementById("current_message").innerHTML = messages[0];
-        console.log(senders.length);
-
-        function EarnBytecoins() {
-            $.ajax ({
-                type: 'POST',
-                url: "{% url 'earn_bytecoins' %}",
-                data: {'added_bytecoins': '3', 'csrfmiddlewaretoken': '{{csrf_token}}'},
-                datatype: 'json',
-                success: function() { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-                    if (current > senders.length) {
-                        // Info found from - https://www.w3schools.com/jsref/prop_style_visibility.asp
-                        document.getElementById("go_back_home").style.visibility = "visible";
-                        document.getElementById("current_sender").style.visibility = "hidden";
-                        document.getElementById("current_message").style.visibility = "hidden";
-                        document.getElementById("fake_button").style.visibility = "hidden";
-                        document.getElementById("real_button").style.visibility = "hidden";
-                        if (score < 15) {
-                            document.getElementById("retry_button").style.visibility = "visible";
-                        }
-                    } else {
-                        score += 1;
-                        $(document.getElementById("current_sender")).text(senders[current]);
-                        $(document.getElementById("current_message")).text(messages[current]);
-                        $(document.getElementById("score_display")).text(`${score} out of 19 correct`);
-                    }
-                }
-            });
-        }
-
-        function CheckAnswer(answer) {
-            if (answer == answers[current]) {
-                alert(`Correct - ${explanations[current]}`)
-                current += 1;
-                EarnBytecoins()
-            } else {
-                alert(`Incorrect - ${explanations[current]}`)
-                current += 1;
-                if (current > senders.length) {
-                    // Info found from - https://www.w3schools.com/jsref/prop_style_visibility.asp
-                    document.getElementById("go_back_home").style.visibility = "visible";
-                    document.getElementById("current_sender").style.visibility = "hidden";
-                    document.getElementById("current_message").style.visibility = "hidden";
-                    document.getElementById("fake_button").style.visibility = "hidden";
-                    document.getElementById("real_button").style.visibility = "hidden";
-                    if (score < 15) {
-                        document.getElementById("retry_button").style.visibility = "visible";
-                    }
-                } else {
-                    $(document.getElementById("current_sender")).text(senders[current]);
-                    $(document.getElementById("current_message")).text(messages[current]);
-                }
+{% extends "header.html" %}
+    {% block title %}Fake or Real Messages Game!{% endblock %}
+    {% block content %}
+        <style>
+            * {
+                overflow: hidden;
             }
-        }
-    </script>
-    <button id="fake_button"onclick="CheckAnswer('False')">Fake</button>
-    <button id="real_button" onclick="CheckAnswer('True')">Real</button>
-    <br>
-    <button id="go_back_home"><a href="{% url 'homepage' %}">Go Back to the Homepage</a></button>
-    <button id = "retry_button"><a href="{% url 'FORmessages_home' %}">Want to retry?</a></button>
-    <script>
-        document.getElementById("go_back_home").style.visibility = "hidden";
-        document.getElementById("retry_button").style.visibility = "hidden";
-    </script>
-</body>
-</html>
+            .game_content {
+                background-color: white !important;
+            }
+            .vertical-line {
+
+                border-left: 5px solid black;
+                height: 100vh;
+            }
+            .game_content > h3 {
+                font-size: 3em;
+                padding: 20em 5px;
+                text-align: center;
+                justify-content: center;
+                border: 10px solid black;
+                padding-top: 1em;
+                float: left;
+            }
+            .game_content > .message-border-holder > p {
+                color: black;
+                font-size: 1.5em;
+                border: 5px solid lightgray;
+                border-radius: 5px;
+                background-color: lightgray;
+            }
+            .game_content > .message-border-holder {
+                box-sizing: border-box;
+                -moz-box-sizing: border-box;
+                -webkit-box-sizing: border-box;
+                padding: 50em 5px;
+                padding-top: 1em;
+                text-align: left;
+                justify-content: left;
+                border: 10px solid black;
+                padding-right: 50px;
+                float: none;
+                overflow: hidden;
+            }
+            .answer_button {
+                background-color: lightgray;
+                text-align: center;
+                color: darkblue;
+                height: 50px;
+                width: 200px;
+                border: 4px solid #000;
+                font-size: x-large;
+                display: inline-block;
+                margin-left: 630px;
+
+            }
+        </style>
+        <h2 style="color: lightgoldenrodyellow !important; display: flex; text-align: justify; justify-content: center; align-items: center;" id = "score_display">0 out of 19 correct</h2>
+        <button class="answer_button" id="fake_button"onclick="CheckAnswer('False')">Fake</button>
+        <button class="answer_button" style="margin-left:50px !important;" id="real_button" onclick="CheckAnswer('True')">Real</button>
+        <br>
+        <br>
+        <div class="game_content">
+            <h3 id="current_sender"></h3>
+            <div class = "message-border-holder"><p id="current_message"></p></div>
+            
+            <div class="modal fade" id="answer_popup" role="dialog">
+                <div class="modal-dialog">
+
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="modal-title" class="modal-title"></h4>
+                    </div>
+                    <div class="modal-body">
+                        <p id="modal-body-text"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="close_button" type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+
+            <script>
+                //document.getElementById("answer-popup").style.visibility = "hidden";
+
+                current = 0;
+                score = 0;
+                senders = {{senders|safe}}; // Put |safe to convert the python array into the javascript array
+                messages = {{messages|safe}};
+                answers = {{answers|safe}};
+                explanations = {{explanations|safe}};
+                document.getElementById("current_sender").innerHTML = senders[0];
+                document.getElementById("current_message").innerHTML = messages[0];
+                console.log(senders.length);
+
+                function EarnBytecoins() {
+                    $.ajax ({
+                        type: 'POST',
+                        url: "{% url 'earn_bytecoins' %}",
+                        data: {'added_bytecoins': '3', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                        datatype: 'json',
+                        success: function() { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                            if (current > senders.length) {
+                                // Info found from - https://www.w3schools.com/jsref/prop_style_visibility.asp
+                                document.getElementById("go_back_home").style.visibility = "visible";
+                                document.getElementById("current_sender").style.visibility = "hidden";
+                                document.getElementById("current_message").style.visibility = "hidden";
+                                document.getElementById("fake_button").style.visibility = "hidden";
+                                document.getElementById("real_button").style.visibility = "hidden";
+                                if (score < 15) {
+                                    document.getElementById("retry_button").style.visibility = "visible";
+                                }
+                            } else {
+                                score += 1;
+                                $(document.getElementById("current_sender")).text(senders[current]);
+                                $(document.getElementById("current_message")).text(messages[current]);
+                                $(document.getElementById("score_display")).text(`${score} out of 19 correct`);
+                            }
+                        }
+                    });
+                }
+                function OpenPopup(result, explanation) {
+                    var answer_popup = new bootstrap.Modal(document.getElementById("answer_popup"));
+                    
+                    document.getElementById("close_button").onclick = function Close() {
+                        answer_popup.hide();
+                    }
+                    document.getElementById("modal-title").innerText = result;
+                    document.getElementById("modal-body-text").innerText = explanation;
+
+                    answer_popup.show();
+                    
+                }
+
+                function CheckAnswer(answer) {
+                    if (answer == answers[current]) {
+                        OpenPopup("Correct", explanations[current]);
+                        current += 1;
+                        EarnBytecoins();
+                    } else {
+                        OpenPopup("Incorrect", explanations[current]);
+                        current += 1;
+                        if (current > senders.length) {
+                            // Info found from - https://www.w3schools.com/jsref/prop_style_visibility.asp
+                            document.getElementById("go_back_home").style.visibility = "visible";
+                            document.getElementById("current_sender").style.visibility = "hidden";
+                            document.getElementById("current_message").style.visibility = "hidden";
+                            document.getElementById("fake_button").style.visibility = "hidden";
+                            document.getElementById("real_button").style.visibility = "hidden";
+                            if (score < 15) {
+                                document.getElementById("retry_button").style.visibility = "visible";
+                            }
+                        } else {
+                            $(document.getElementById("current_sender")).text(senders[current]);
+                            $(document.getElementById("current_message")).text(messages[current]);
+                        }
+                    }
+                }
+            </script>
+            
+            <br>
+            <button id="go_back_home"><a href="{% url 'homepage' %}">Go Back to the Homepage</a></button>
+            <button id = "retry_button"><a href="{% url 'FORmessages_home' %}">Want to retry?</a></button>
+            <script>
+                document.getElementById("go_back_home").style.visibility = "hidden";
+                document.getElementById("retry_button").style.visibility = "hidden";
+            </script>
+        </div>
+    {% endblock %}
+<!-- 
+    Vertical line learnt from - https://www.geeksforgeeks.org/html/how-to-make-a-vertical-line-using-html/
+    Centering two html elements learnt from - https://stackoverflow.com/a/4767993
+    Bootstrap modals/popups learnt from - https://www.w3schools.com/bootstrap/bootstrap_modal.asp
+-->
