@@ -5,37 +5,56 @@
             * {
                 overflow: hidden;
             }
+            .gamecontent {
+            
+                color: beige !important;
+                position: relative;
+                top: 100%;
+                left: 100%;
+                transform: translate(-85%, 0%);
+                margin: 0;
+            }
+            .gamecontent > p {
+                width: 80%;
+            }
+            .gamecontent > a {
+                width: 80%;
+                color: blue !important;
+                text-decoration-line: underline;
+            }
             .search_bar > * {
-                margin: 5px;
                 display: inline;
+                top: 100%;
+                left: 100%;
+                transform: translate(-125%, 0%) !important;
+                margin: 0;
             }
-            .search_bar > #supersearch_title {
-                padding-top: 20px;
-                margin: 5px;
-                justify-content: center;
+            #supersearch_title {
+                color: coral;
+                position: relative;
+                top: 100%;
+                left: 100%;
+                transform: translate( -98%, 125%);
             }
-            .search_bar > #current_search {
-                margin: 5px;
+            #current_search {
+                position: relative;
+                top: 100%;
+                left: 100%;
+                transform: translate( -212%, 0%);
+                margin: 0;
                 border-radius: 10px;
                 padding: 5px;
                 height: 50px;
-                width: 800px;
-            }
-            #gamecontent > * {
-                color: green;
-                position: relative;
-                top: 50%;
-                left: 100%;
-                transform: translate(-50%, -50%);
-                margin: 0;
+                width: 80% !important;
             }
         </style>
 
-        <div class="search_bar">
-            <h2 id="supersearch_title">SuperSearch</h2><input id="current_search" type="text" value = "{{current_search}}" readonly>
-        </div>
-
-        <div id="gamecontent">
+        <h2 id="supersearch_title">SuperSearch</h2>
+        <div id="gamecontent" class="gamecontent">
+            <div class="search_bar">
+                
+                <input id="current_search" type="text" value = "{{current_search}}" readonly>
+            </div>
             <script>
                 function Redirection(url, answer) {
                     $.ajax ({
@@ -61,14 +80,14 @@
 
                 for (i = 0; i < 4; i++) {
                     line_break = document.createElement("br");
-                    document.body.appendChild(line_break);
+                    document.getElementById("gamecontent").appendChild(line_break);
 
                     title_html = document.createElement("p");
                     title_html.innerText = "{{current_group}}";
                     filler_text_html = document.createElement("p");
                     filler_text_html.innerText = "{{filler_text|safe}}";
 
-                    document.body.appendChild(title_html);
+                    document.getElementById("gamecontent").appendChild(title_html);
 
                     url = document.createElement("a");
                     url.id = i;
@@ -77,8 +96,8 @@
                         Redirection(urls[this.id], answers[this.id])
                     }
 
-                    document.body.appendChild(url);
-                    document.body.appendChild(filler_text_html);
+                    document.getElementById("gamecontent").appendChild(url);
+                    document.getElementById("gamecontent").appendChild(filler_text_html);
                 }
             </script>
         </div>
