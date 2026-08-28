@@ -1,51 +1,82 @@
 {% extends "header.html" %}
     {% block title %}Go or No Website Game!{% endblock %}
     {% block content %}
-        <input type="text" value = "{{current_search}}" readonly>
-
-        <script>
-            function Redirection(url, answer) {
-                $.ajax ({
-                    type: "POST",
-                    url: "{% url 'redirection_checker' %}",
-                    data: {'url': url, 'answer': answer, 'csrfmiddlewaretoken': "{{csrf_token}}"},
-                    datatype: "json",
-                    // Redundant as webpage redirects before this can run
-                    success: function(response) {
-                        if (response.answer == "True") {
-                            window.location = "{% url 'goorno_correct' %}"
-                        } else if (response.answer == "False") {
-                            window.location = "{% url 'goorno_wrong' %}"
-                        }
-                    }
-                });
+        <style>
+            * {
+                overflow: hidden;
             }
+            .search_bar > * {
+                margin: 5px;
+                display: inline;
+            }
+            .search_bar > #supersearch_title {
+                padding-top: 20px;
+                margin: 5px;
+                justify-content: center;
 
-            urls = {{urls|safe}};
-            answers = {{answers|safe}};
+                
+            }
+            .search_bar > #current_search {
+                margin: 5px;
+                border-radius: 10px;
+                padding: 5px;
+                height: 50px;
+                width: 800px;
+            }
+            #gamecontent > * {
+                margin: 50px;
+            }
+        </style>
 
-            answer_map = new Map()
+        <div class="search_bar">
+            <h2 id="supersearch_title">SuperSearch</h2><input id="current_search" type="text" value = "{{current_search}}" readonly>
+        </div>
 
-            for (i = 0; i < 4; i++) {
-                line_break = document.createElement("br");
-                document.body.appendChild(line_break);
-
-                title_html = document.createElement("p");
-                title_html.innerText = "{{current_group}}";
-                filler_text_html = document.createElement("p");
-                filler_text_html.innerText = "{{filler_text|safe}}";
-
-                document.body.appendChild(title_html);
-
-                url = document.createElement("a");
-                url.id = i;
-                url.innerText = urls[i];
-                url.onclick = function url_click() {
-                    Redirection(urls[this.id], answers[this.id])
+        <div id="gamecontent">
+            <script>
+                function Redirection(url, answer) {
+                    $.ajax ({
+                        type: "POST",
+                        url: "{% url 'redirection_checker' %}",
+                        data: {'url': url, 'answer': answer, 'csrfmiddlewaretoken': "{{csrf_token}}"},
+                        datatype: "json",
+                        // Redundant as webpage redirects before this can run
+                        success: function(response) {
+                            if (response.answer == "True") {
+                                window.location = "{% url 'goorno_correct' %}"
+                            } else if (response.answer == "False") {
+                                window.location = "{% url 'goorno_wrong' %}"
+                            }
+                        }
+                    });
                 }
 
-                document.body.appendChild(url);
-                document.body.appendChild(filler_text_html);
-            }
-        </script>
+                urls = {{urls|safe}};
+                answers = {{answers|safe}};
+
+                answer_map = new Map()
+
+                for (i = 0; i < 4; i++) {
+                    line_break = document.createElement("br");
+                    document.body.appendChild(line_break);
+
+                    title_html = document.createElement("p");
+                    title_html.innerText = "{{current_group}}";
+                    filler_text_html = document.createElement("p");
+                    filler_text_html.innerText = "{{filler_text|safe}}";
+
+                    document.body.appendChild(title_html);
+
+                    url = document.createElement("a");
+                    url.id = i;
+                    url.innerText = urls[i];
+                    url.onclick = function url_click() {
+                        Redirection(urls[this.id], answers[this.id])
+                    }
+
+                    document.body.appendChild(url);
+                    document.body.appendChild(filler_text_html);
+                }
+            </script>
+        </div>
     {% endblock %}
