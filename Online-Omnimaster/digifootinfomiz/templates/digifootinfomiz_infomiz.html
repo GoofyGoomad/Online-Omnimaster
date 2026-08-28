@@ -1,122 +1,156 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Footprint and Reputation Infomiz!</title>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-</head>
-<body>
-    <h4 id="score">0 out of 0 correct</h4>
-    <h3 id="current_question">{{current_question}}</h3>
-    <script>
-        correct = 0;
-        total = 0;
-
-        function NewQuestion(question, options, answer, explanation) {
-            current_question = document.getElementById("current_question");
-            option1 = document.getElementById("1");
-            option2 = document.getElementById("2");
-            option3 = document.getElementById("3");
-            option4 = document.getElementById("4");
-            option1.remove();
-            option2.remove();
-            option3.remove();
-            option4.remove();
-
-            current_question.innerHTML = question;
-            button_id = 0;
-            for (item of options) {
-                button_id += 1;
-    
-                option_html = document.createElement("button");
-                option_html.innerText = item;
-                option_html.id = button_id;
-                option_html.onclick = function checkAns() {
-                    CheckAnswer(this.innerText, answer, explanation, this.id);
-                }
-    
-                document.body.appendChild(option_html);
+{% extends "header.html" %}
+    {% block title %}Digital Footprint and Reputation Infomiz!{% endblock %}
+    {% block content %}
+        <style>
+            .answer_button {
+                background-color: lightgray;
+                color: darkblue;
+                height: 70px;
+                padding: 10px;
+                border: 4px solid #000;
+                margin: 5px;
+                font-size: x-large;
             }
-        }
-        function CheckAnswer(option_chosen, answer, explanation, theid) {
-            $.ajax ({
-                type: 'POST',
-                url: "{% url 'check_answer' %}",
-                data: {'option_chosen': option_chosen, 'answer': answer, 'explanation': explanation,  'added_bytecoins': '5', 'csrfmiddlewaretoken': '{{csrf_token}}'},
-                datatype: 'json',
-                success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-                    alert(response.explanation);
-                    NewQuestion(response.new_question, response.new_options, response.new_answer, response.new_explanation);
-                    
-                    score_html = document.getElementById("score");
-                    for (letter of response.explanation) {
-                        console.log(letter)
-                        if (letter == "C") {
-                            console.log("this ran")
-                            correct += 1;
-                            total += 1;
-                            score_html.innerHTML = `${correct} out of ${total} correct.`;
-                        } else if (letter == "I") {
-                            total += 1;
-                            score_html.innerHTML = `${correct} out of ${total} correct.`;
+            #current_question {
+                font-size: xx-large;
+                background-color: cornflowerblue;
+                color: lightgoldenrodyellow;
+                border: 5px solid blue;
+                text-align: center;
+                place-items: center
+                display: inline-block;
+                padding: 10px;
+                margin: auto;
+            }
+            .col-centered {
+                float: none;
+                margin-right: auto;
+                margin-left: auto;
+            }
+        </style>
+        
+        <div style="margin: 80px; font-family: Monaco, monospace;">
+            <h4 id="score" style="float: right; color: lightskyblue;">0 out of 0 correct</h4>
+            <br>
+            <br>
+            <h3 id="current_question">{{current_question}}</h3>
+            <div id="answer_buttons" class="row col-centered" align="center">
+                <script>
+                    correct = 0;
+                    total = 0;
+
+                    function NewQuestion(question, options, answer, explanation) {
+                        current_question = document.getElementById("current_question");
+                        option1 = document.getElementById("1");
+                        option1.className = "answer_button";
+                        option2 = document.getElementById("2");
+                        option2.className = "answer_button";
+                        option3 = document.getElementById("3");
+                        option3.className = "answer_button";
+                        option4 = document.getElementById("4");
+                        option4.className = "answer_button";
+
+                        option1.remove();
+                        option2.remove();
+                        option3.remove();
+                        option4.remove();
+
+                        current_question.innerHTML = question;
+                        button_id = 0;
+                        for (item of options) {
+                            button_id += 1;
+                
+                            option_html = document.createElement("button");
+                            option_html.innerText = item;
+                            option_html.id = button_id;
+                            option_html.className = "answer_button";
+                            option_html.onclick = function checkAns() {
+                                CheckAnswer(this.innerText, answer, explanation, this.id);
+                            }
+                
+                            document.getElementById("answer_buttons").appendChild(option_html);
                         }
-                        break
                     }
-                    //score_html = innerText
-                    /*
-                    $(document.getElementById("current_question")).text(response.new_question);
-                    $(document.getElementById("1")).text(new_options[0]);
-                    $(document.getElementById("2")).text(new_options[1]);
-                    $(document.getElementById("3")).text(new_options[2]);
-                    $(document.getElementById("4")).text(new_options[3]);
-                    
+                    function CheckAnswer(option_chosen, answer, explanation, theid) {
+                        $.ajax ({
+                            type: 'POST',
+                            url: "{% url 'check_answer' %}",
+                            data: {'option_chosen': option_chosen, 'answer': answer, 'explanation': explanation,  'added_bytecoins': '5', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                            datatype: 'json',
+                            success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                                alert(response.explanation);
+                                NewQuestion(response.new_question, response.new_options, response.new_answer, response.new_explanation);
+                                
+                                score_html = document.getElementById("score");
+                                for (letter of response.explanation) {
+                                    console.log(letter)
+                                    if (letter == "C") {
+                                        console.log("this ran")
+                                        correct += 1;
+                                        total += 1;
+                                        score_html.innerHTML = `${correct} out of ${total} correct.`;
+                                    } else if (letter == "I") {
+                                        total += 1;
+                                        score_html.innerHTML = `${correct} out of ${total} correct.`;
+                                    }
+                                    break
+                                }
+                                //score_html = innerText
+                                /*
+                                $(document.getElementById("current_question")).text(response.new_question);
+                                $(document.getElementById("1")).text(new_options[0]);
+                                $(document.getElementById("2")).text(new_options[1]);
+                                $(document.getElementById("3")).text(new_options[2]);
+                                $(document.getElementById("4")).text(new_options[3]);
+                                
 
-                    answer = response.answer
-                    explanation = response.explanation
-                    console.log(explanation)
-                    button_id = 0
+                                answer = response.answer
+                                explanation = response.explanation
+                                console.log(explanation)
+                                button_id = 0
 
-                    for (item of new_options) {
+                                for (item of new_options) {
+                                    
+                                    button_id += 1;
+
+                                    option_html = document.createElement("button");
+                                    option_html.innerText = item;
+                                    option_html.id = button_id;
+
+                                    option_html = document.createElement("button");
+                                    option_html.innerText = item;
+                                    option_html.id = button_id;
+                                    option_html.onclick = function checkAns() {
+                                        CheckAnswer(this.innerText, answer, explanation, this.id);
+                                    }
                         
+                                    document.body.appendChild(option_html);
+                                }
+                                */
+                                //$(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+                            }
+                        });
+                    }
+
+                    options = {{options|safe}};
+                    button_id = 0;
+                    answer = "{{answer|safe}}";
+                    explanation = "{{explanation|safe}}";
+
+                    for (item of options) {
                         button_id += 1;
 
                         option_html = document.createElement("button");
-                        option_html.innerText = item;
-                        option_html.id = button_id;
-
-                        option_html = document.createElement("button");
+                        option_html.className = "answer_button";
                         option_html.innerText = item;
                         option_html.id = button_id;
                         option_html.onclick = function checkAns() {
                             CheckAnswer(this.innerText, answer, explanation, this.id);
                         }
-            
-                        document.body.appendChild(option_html);
+
+                        document.getElementById("answer_buttons").appendChild(option_html);
                     }
-                    */
-                    //$(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
-                }
-            });
-        }
-
-        options = {{options|safe}};
-        button_id = 0;
-        answer = "{{answer|safe}}";
-        explanation = "{{explanation|safe}}";
-
-        for (item of options) {
-            button_id += 1;
-
-            option_html = document.createElement("button");
-            option_html.innerText = item;
-            option_html.id = button_id;
-            option_html.onclick = function checkAns() {
-                CheckAnswer(this.innerText, answer, explanation, this.id);
-            }
-
-            document.body.appendChild(option_html);
-        }
-    </script>
-</body>
-</html>
+                </script>
+            </div>
+        </div>
+    {% endblock %}

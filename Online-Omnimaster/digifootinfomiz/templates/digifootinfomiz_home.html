@@ -1,38 +1,50 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Footprint Infomiz!</title>
-</head>
-<body>
-    <a href="https://www.esafety.gov.au/young-people/digital-footprint">Condensed information from this site</a>
-    <h1>Your Digital Footprint and Digital Reputation</h1>
+{% extends "header.html" %}
+    {% block title %}Digital Footprint Infomiz!{% endblock %}
+        {% block content %}
+        <link rel="stylesheet" href="/static/information-default.css">
 
-    <h2>What is a digital footprint?</h2>
-    <p>Whenever you participate online, whether it be in group chats or on online forums, you leave a trail of data unique to you.</p>
-    <p>This trail of data is called your 'digital footprint'</p>
+        <a href="https://www.esafety.gov.au/young-people/digital-footprint">Condensed information from this site</a>
+        <h1>Your Digital Footprint and Digital Reputation</h1>
 
-    <h2>Important Information on Digital Footprint</h2>
-    <p>It is very hard to get rid of data once it gets out to the internet, as there are so many people and data can easily be downloaded.</p>
-    <p>Most of your digital footprint can be found by search for yourself in a search engine.</p>
-    <p>Tweak privacy settings (e.g. real name is public) in services like Discord to avoid sharing information you don't want out.</p>
-    <p>Remove old posts that are embarrassing to avoid ridiculement or hate against you.</p>
-    <p>In the future, think before you post something, because as soon as it leaves your mind and goes online, it is probably there permanently.</p>
+        <h2>What is a digital footprint?</h2>
+        <p>Whenever you participate online, whether it be in group chats or on online forums, you leave a trail of data unique to you.</p>
+        <p>This trail of data is called your 'digital footprint'</p>
 
-    <a href="https://www.esafety.gov.au/key-topics/staying-safe/digital-reputation">Condensed information from this site</a>
-    <h2>What is a digital reputation</h2>
-    <p>Digital reputation is linked to digital footprint, as it is how you are presented online, based on your digital footprint and on what others say about you.</p>
-    <p>This includes posts you make, messages, comments, and content you've liked.</p>
+        <h2>Important Information on Digital Footprint</h2>
+        <p>It is very hard to get rid of data once it gets out to the internet, as there are so many people and data can easily be downloaded.</p>
+        <p>Most of your digital footprint can be found by search for yourself in a search engine.</p>
+        <p>Tweak privacy settings (e.g. real name is public) in services like Discord to avoid sharing information you don't want out.</p>
+        <p>Remove old posts that are embarrassing to avoid ridiculement or hate against you.</p>
+        <p>In the future, think before you post something, because as soon as it leaves your mind and goes online, it is probably there permanently.</p>
 
-    <h2>Important Information on Digital Reputation</h2>
-    <p>Your digital reputation can affect your friendships, family, and your career.</p>
-    <p>Similar to your digital footprint, you need to think whether it is a good choice when doing something online.</p>
-    <p>Be respectful to others as your comments can be copied over and over again.</p>
-    <p>Also regularly check what comes up when you search yourself, and look for anything you would not want other people to see.</p>
-    <p>Ask people to remove offensive content about you, which can help reduce negative things for your digital footprint.</p>
+        <a href="https://www.esafety.gov.au/key-topics/staying-safe/digital-reputation">Condensed information from this site</a>
+        <h2>What is a digital reputation</h2>
+        <p>Digital reputation is linked to digital footprint, as it is how you are presented online, based on your digital footprint and on what others say about you.</p>
+        <p>This includes posts you make, messages, comments, and content you've liked.</p>
 
-    <a href="{% url 'digifootinfomiz_infomiz' %}"><button>Start Infomiz</button></a>
+        <h2>Important Information on Digital Reputation</h2>
+        <p>Your digital reputation can affect your friendships, family, and your career.</p>
+        <p>Similar to your digital footprint, you need to think whether it is a good choice when doing something online.</p>
+        <p>Be respectful to others as your comments can be copied over and over again.</p>
+        <p>Also regularly check what comes up when you search yourself, and look for anything you would not want other people to see.</p>
+        <p>Ask people to remove offensive content about you, which can help reduce negative things for your digital footprint.</p>
 
-</body>
-</html>
+        <style>
+            .start_digifootinfomiz {
+                display: block;
+                margin: auto;
+                background-color: rgb(61, 61, 61);
+                justify-content: center;
+                align-items: center;
+                width: 600px;
+                height: 100px;
+                color: rgb(0, 235, 35);
+                font-family: "Andale Mono", monospace;
+                font-size: x-large;
+                text-align: center;
+                border: 5px solid #000
+                
+            }
+        </style>
+        <a href="{% url 'digifootinfomiz_infomiz' %}"><button class="start_digifootinfomiz">Start Infomiz</button></a>
+    {% endblock %}
