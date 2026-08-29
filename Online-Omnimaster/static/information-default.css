@@ -18,6 +18,9 @@ p, li {
     font-family: "Dongle", sans-serif;
     font-size: 40px;
 }
+a {
+    display: inline;
+}
 h1 {
     font-size: 100px !important;
 
