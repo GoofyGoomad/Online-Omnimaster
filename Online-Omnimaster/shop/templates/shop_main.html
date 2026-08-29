@@ -1,254 +1,325 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bytecoin Shop</title>
-    {% load static %}
-
-    <link rel="shortcut icon" type="image/png" href="{% static 'favicon.ico' %}"/>
-
-</head>
-<body>
-    <a href="/"><h4>Home</h4></a>
-    <p id="bytecoins_display">{{bytecoins}}</p>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        function Purchase(category, id, name, cost) {
-            $.ajax ({
-                type: 'POST',
-                url: "{% url 'shop_purchase' %}",
-                data: {'category': category, 'id': id, 'name': name, 'cost': cost, 'csrfmiddlewaretoken': '{{csrf_token}}'},
-                datatype: 'json',
-                success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-                    $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
-                    
-                    console.log(`title${response.id}`);
-                    theid = response.id - 1;
-                    console.log(`${category}${theid}_button`);
-                    for (letter of response.message) {
-                        if (letter == "P") {
-                            document.getElementById(`${category}${theid}`).outerHTML = "<p>Unavailable.</p>";
-                            document.getElementById(`${category}${theid}_button`).outerHTML = "<p>Item already bought.</p>";
-                            break;
-                        } else if (letter == "S") {
-                            break;
+{% extends "header.html" %}
+    {% block title %}Bytecoin Shop{% endblock %}
+    {% block content %}
+        <style>
+            #shop-content {
+                color: greenyellow;
+                font-family: Monaco, monospace;
+            }
+            #shop-content > h1 {
+                display: flex !important;
+                text-align: center;
+                justify-content: center;
+            }
+            .container {
+                display: grid;
+                grid-template-columns: auto auto auto auto;
+            }
+            h4 {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            #prestige_medals_display {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            #shop-content > .prestige_medals_item {
+                text-align: center !important;
+            }
+            .theme-container {
+                display: grid;
+                grid-template-columns: auto auto auto auto;
+            }
+            #themes > div, #titles > div, #nicknames > div {
+                margin: 5px;
+                padding: 5px;
+                border: solid 5px #000;
+            }
+        </style>
+        <div id="shop-content">
+            <br>
+            <h1>Bytecoin Shop</h1>
+            <br>
+            <div class="prestige_medals_item">
+                <p id="prestige_medals_display">Prestige Medals - {{prestige_medals}}</p>
+                <br>
+                <button id="buy_prestige_medals" onclick="PurchasePM()">Buy 1 medal for 100 bytecoins</button>
+            </div>
+            <br>
+            <script>
+                function Purchase(category, id, name, cost) {
+                    $.ajax ({
+                        type: 'POST',
+                        url: "{% url 'shop_purchase' %}",
+                        data: {'category': category, 'id': id, 'name': name, 'cost': cost, 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                        datatype: 'json',
+                        success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                            $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+                            
+                            console.log(`title${response.id}`);
+                            theid = response.id - 1;
+                            console.log(`${category}${theid}_button`);
+                            for (letter of response.message) {
+                                if (letter == "P") {
+                                    document.getElementById(`${category}${theid}`).outerHTML = "<p>Unavailable.</p>";
+                                    document.getElementById(`${category}${theid}_button`).outerHTML = "<p>Item already bought.</p>";
+                                    break;
+                                } else if (letter == "S") {
+                                    break;
+                                }
+                            }
+                            alert(response.message);
+                            console.log(response.id);
                         }
-                    }
-                    alert(response.message);
-                    console.log(response.id);
+                    });
                 }
-            });
-        }
-        function PurchasePM() {
-            $.ajax ({
-                type: 'POST',
-                url: "{% url 'shop_purchase' %}",
-                data: {'category': "prestige_medals", 'id': "0", 'name': "prestige_medals", 'cost': 100, 'csrfmiddlewaretoken': '{{csrf_token}}'},
-                datatype: 'json',
-                success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-                    $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
-                    
-                    document.getElementById("prestige_medals_display").innerHTML = response.prestige_medals;
-                    alert(response.message);
-                    console.log(response.id);
-                }
-            });
-        }
-
-        const titless = new Map();
-        const titles = [];
-        const title_costs = ["50", "50", "80", "80", "80", "150", "300", "500", "1000", "2000"];
-        current_title_price_index = 0;
-
-        const themess = new Map();
-        const themes = [];
-        const theme_costs = ["100", "150", "150", "250", "300", "500", "1000"];
-        current_theme_price_index = 0;
-
-        const nicknamess = new Map();
-        const nicknames = [];
-        const nickname_costs = ["75", "100", "200", "300", "400", "500", "600", "800", "1000", "5000"];
-        current_nickname_price_index = 0;
-
-    </script>
-    <p>Prestige Medals</p> <p> - </p> <p id="prestige_medals_display">{{prestige_medals}}</p>
-    <button onclick="PurchasePM()">Buy 1 medal for 100 bytecoins</button>
-
-    <h4>Titles</h4>
-    {% for item in titles %}
-        {% if item == "Unavailable" %}
-            <script>
-                titless.set(`title${current_title_price_index}`, title_costs[current_title_price_index]);
-                titles.push("{{ item }}");
-                current_title_price_index += 1;
-
-                item_display = document.createElement("p");
-                item_display.innerText = "{{item}}";
-                bought_already = document.createElement("p");
-                bought_already.innerText = "Item already bought.";
-                document.body.appendChild(item_display);
-                document.body.appendChild(bought_already);
-                
-            </script>
-        {% else %}
-            <script>
-                titless.set(`title${current_title_price_index}_button`, title_costs[current_title_price_index]);
-                titles.push("{{ item }}");
-                price = title_costs[current_title_price_index];
-
-                item_display = document.createElement("p");
-                item_display.innerText = '"{{item}}"';
-                item_display.id = `title${current_title_price_index}`;
-                document.body.appendChild(item_display);
-
-                buy_button = document.createElement("button");
-                buy_button.innerText = `Buy for ${price} bytecoins`;
-                buy_button.id = `title${current_title_price_index}_button`;
-                console.log(buy_button.id);
-                console.log(titless);
-
-                buy_button.onclick = function make_da_purchase(thisid) {
-                    der_cost = 0;
-                    console.log(this.id);
-                    der_cost = titless.get(`${this.id}`);
-                    temp_nums = [];
-                    for (letter of this.id) {
-                        console.log(letter);
-                        l = parseInt(letter);
-                        console.log(l);
-                        if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
-                            temp_nums.push(letter);
+                function PurchasePM() {
+                    $.ajax ({
+                        type: 'POST',
+                        url: "{% url 'shop_purchase' %}",
+                        data: {'category': "prestige_medals", 'id': "0", 'name': "prestige_medals", 'cost': 100, 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                        datatype: 'json',
+                        success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                            $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
+                            
+                            document.getElementById("prestige_medals_display").innerHTML = `Prestige Medals - ${response.prestige_medals}`;
+                            alert(response.message);
+                            console.log(response.id);
                         }
-                    }
-                    console.log(temp_nums);
-                    theid = parseInt(temp_nums.join("")) + 1
-                    console.log(theid);
-                    Purchase("title", theid, "{{item}}", der_cost);
+                    });
                 }
-                current_title_price_index += 1;
-                document.body.appendChild(buy_button);
-            </script>
-        {% endif %}
-    {% endfor %}
 
-    <h4>Themes</h4>
-    {% for item in themes %}
-        {% if item == "Unavailable" %}
-            <script>
-                console.log(theme_costs[current_theme_price_index]);
-                themess.set(`theme${current_theme_price_index}`, theme_costs[current_theme_price_index]);
-                themes.push("{{ item }}");
-                current_theme_price_index += 1;
+                const titless = new Map();
+                const titles = [];
+                const title_costs = ["50", "50", "80", "80", "80", "150", "300", "500", "1000", "2000"];
+                current_title_price_index = 0;
 
-                item_display = document.createElement("p");
-                item_display.innerText = "{{item}}";
-                bought_already = document.createElement("p");
-                bought_already.innerText = "Item already bought.";
-                document.body.appendChild(item_display);
-                document.body.appendChild(bought_already);
-            </script>
-        {% else %}
-            <script>
-                console.log(theme_costs);
-                console.log(themess);
-                themess.set(`theme${current_theme_price_index}_button`, theme_costs[current_theme_price_index]);
-                themes.push("{{ item }}");
-                price = theme_costs[current_theme_price_index];
+                const themess = new Map();
+                const themes = [];
+                const theme_costs = ["100", "150", "150", "250", "300", "500", "1000"];
+                current_theme_price_index = 0;
 
-                item_display = document.createElement("p");
-                item_display.innerText = "{{item}}";
-                item_display.id = `theme${current_theme_price_index}`;
-                document.body.appendChild(item_display);
+                const nicknamess = new Map();
+                const nicknames = [];
+                const nickname_costs = ["75", "100", "200", "300", "400", "500", "600", "800", "1000", "5000"];
+                current_nickname_price_index = 0;
 
-                buy_button = document.createElement("button");
-                buy_button.innerText = `Buy for ${price} bytecoins`;
-                buy_button.id = `theme${current_theme_price_index}_button`;
-                console.log(buy_button.id);
-                console.log(themess);
+                </script>
+            <br>
+            <h4 class="item-title">Titles</h4>
+            <div id="titles" class="container">
+                {% for item in titles %}
+                    {% if item == "Unavailable" %}
+                        <script>
+                            console.log(`title_item_${current_title_price_index}`)
+                            new_title_item = document.createElement("div");
+                            new_title_item.id = `title_item_${current_title_price_index}`;
+                            new_title_item.className = "shelf-item";
+                            document.getElementById("titles").appendChild(new_title_item);
 
-                buy_button.onclick = function make_da_purchase(thisid) {
-                    der_cost = 0;
-                    console.log(this.id);
-                    der_cost = themess.get(`${this.id}`);
-                    console.log(der_cost);
-                    temp_nums = [];
-                    for (letter of this.id) {
-                        l = parseInt(letter);
-                        console.log(l);
-                        if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
-                            temp_nums.push(letter);
-                        }
-                    }
-                    console.log(temp_nums);
-                    theid = parseInt(temp_nums.join("")) + 1
-                    console.log(theid);
-                    Purchase("theme", theid, "{{item}}", der_cost);
-                }
-                current_theme_price_index += 1;
-                document.body.appendChild(buy_button);
-            </script>
-        {% endif %}
-    {% endfor %}
+                            titless.set(`title${current_title_price_index}`, title_costs[current_title_price_index]);
+                            titles.push("{{ item }}");
+                            current_title_price_index += 1;
 
-    <h4>Nicknames</h4>
-    {% for item in nicknames %}
-        {% if item == "Unavailable" %}
-            <script>
-                console.log(nickname_costs[current_nickname_price_index]);
-                nicknamess.set(`nickname${current_nickname_price_index}`, nickname_costs[current_nickname_price_index]);
-                nicknames.push("{{ item }}");
-                current_nickname_price_index += 1;
+                            item_display = document.createElement("p");
+                            item_display.innerText = "{{item}}";
+                            bought_already = document.createElement("p");
+                            bought_already.innerText = "Item already bought.";
+                            document.getElementById(new_title_item.id).appendChild(item_display);
+                            document.getElementById(new_title_item.id).appendChild(bought_already);
 
-                item_display = document.createElement("p");
-                item_display.innerText = "{{item}}";
-                bought_already = document.createElement("p");
-                bought_already.innerText = "Item already bought.";
-                document.body.appendChild(item_display);
-                document.body.appendChild(bought_already);
-            </script>
-        {% else %}
-            <script>
-                console.log(nickname_costs);
-                console.log(nicknamess);
-                nicknamess.set(`nickname${current_nickname_price_index}_button`, nickname_costs[current_nickname_price_index]);
-                nicknames.push("{{ item }}");
-                price = nickname_costs[current_nickname_price_index];
+                            //current_title_price_index += 1;
+                        </script>
+                    {% else %}
+                        <script>
+                            new_title_item = document.createElement("div");
+                            new_title_item.id = `title_item_${current_title_price_index}`;
+                            new_title_item.className = "shelf-item";
+                            document.getElementById("titles").appendChild(new_title_item);
 
-                item_display = document.createElement("p");
-                item_display.innerText = "{{item}}";
-                item_display.id = `nickname${current_nickname_price_index}`;
-                document.body.appendChild(item_display);
+                            titless.set(`title${current_title_price_index}_button`, title_costs[current_title_price_index]);
+                            titles.push("{{ item }}");
+                            price = title_costs[current_title_price_index];
 
-                buy_button = document.createElement("button");
-                buy_button.innerText = `Buy for ${price} bytecoins`;
-                buy_button.id = `nickname${current_nickname_price_index}_button`;
-                console.log(buy_button.id);
-                console.log(nicknamess);
+                            item_display = document.createElement("p");
+                            item_display.innerText = '"{{item}}"';
+                            item_display.id = `title${current_title_price_index}`;
+                            document.getElementById(new_title_item.id).appendChild(item_display);
 
-                buy_button.onclick = function make_da_purchase(thisid) {
-                    der_cost = 0;
-                    console.log(this.id);
-                    der_cost = nicknamess.get(`${this.id}`);
-                    console.log(der_cost);
-                    temp_nums = [];
-                    for (letter of this.id) {
-                        l = parseInt(letter);
-                        console.log(l);
-                        if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
-                            temp_nums.push(letter);
-                        }
-                    }
-                    console.log(temp_nums);
-                    theid = parseInt(temp_nums.join("")) + 1
-                    console.log(theid);
-                    Purchase("nickname", theid, "{{item}}", der_cost);
-                }
-                current_nickname_price_index += 1;
-                document.body.appendChild(buy_button);
-            </script>
-        {% endif %}
-    {% endfor %}
-</body>
-</html>
+                            buy_button = document.createElement("button");
+                            buy_button.innerText = `Buy for ${price} bytecoins`;
+                            buy_button.id = `title${current_title_price_index}_button`;
+                            console.log(buy_button.id);
+                            console.log(titless);
+
+                            buy_button.onclick = function make_da_purchase(thisid) {
+                                der_cost = 0;
+                                console.log(this.id);
+                                der_cost = titless.get(`${this.id}`);
+                                temp_nums = [];
+                                for (letter of this.id) {
+                                    console.log(letter);
+                                    l = parseInt(letter);
+                                    console.log(l);
+                                    if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
+                                        temp_nums.push(letter);
+                                    }
+                                }
+                                console.log(temp_nums);
+                                theid = parseInt(temp_nums.join("")) + 1
+                                console.log(theid);
+                                Purchase("title", theid, "{{item}}", der_cost);
+                            }
+                            current_title_price_index += 1;
+                            document.getElementById(new_title_item.id).appendChild(buy_button);
+                        </script>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <br>
+            <h4>Themes</h4>
+            <div id="themes" class="container">
+                {% for item in themes %}
+                    {% if item == "Unavailable" %}
+                        <script>
+                            new_theme_item = document.createElement("div");
+                            new_theme_item.id = `theme_item_${current_theme_price_index}`;
+                            new_theme_item.className = "shelf-item";
+                            document.getElementById("themes").appendChild(new_theme_item);
+
+                            console.log(theme_costs[current_theme_price_index]);
+                            themess.set(`theme${current_theme_price_index}`, theme_costs[current_theme_price_index]);
+                            themes.push("{{ item }}");
+
+                            item_display = document.createElement("p");
+                            item_display.innerText = "{{item}}";
+                            bought_already = document.createElement("p");
+                            bought_already.innerText = "Item already bought.";
+                            document.getElementById(new_theme_item.id).appendChild(item_display);
+                            document.getElementById(new_theme_item.id).appendChild(bought_already);
+
+                            current_theme_price_index += 1;
+                        </script>
+                    {% else %}
+                        <script>
+                            new_theme_item = document.createElement("div");
+                            new_theme_item.id = `theme_item_${current_theme_price_index}`;
+                            new_theme_item.className = "shelf-item";
+                            document.getElementById("themes").appendChild(new_theme_item);
+
+                            console.log(theme_costs);
+                            console.log(themess);
+                            themess.set(`theme${current_theme_price_index}_button`, theme_costs[current_theme_price_index]);
+                            themes.push("{{ item }}");
+                            price = theme_costs[current_theme_price_index];
+
+                            item_display = document.createElement("p");
+                            item_display.innerText = "{{item}}";
+                            item_display.id = `theme${current_theme_price_index}`;
+                            document.getElementById(new_theme_item.id).appendChild(item_display);
+
+                            buy_button = document.createElement("button");
+                            buy_button.innerText = `Buy for ${price} bytecoins`;
+                            buy_button.id = `theme${current_theme_price_index}_button`;
+                            console.log(buy_button.id);
+                            console.log(themess);
+
+                            buy_button.onclick = function make_da_purchase(thisid) {
+                                der_cost = 0;
+                                console.log(this.id);
+                                der_cost = themess.get(`${this.id}`);
+                                console.log(der_cost);
+                                temp_nums = [];
+                                for (letter of this.id) {
+                                    l = parseInt(letter);
+                                    console.log(l);
+                                    if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
+                                        temp_nums.push(letter);
+                                    }
+                                }
+                                console.log(temp_nums);
+                                theid = parseInt(temp_nums.join("")) + 1
+                                console.log(theid);
+                                Purchase("theme", theid, "{{item}}", der_cost);
+                            }
+                            current_theme_price_index += 1;
+                            document.getElementById(new_theme_item.id).appendChild(buy_button);
+                        </script>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <br>
+            <h4>Nicknames</h4>
+            <div id="nicknames" class="container">
+                {% for item in nicknames %}
+                    {% if item == "Unavailable" %}
+                        <script>
+                            new_nickname_item = document.createElement("div");
+                            new_nickname_item.id = `nickname_item_${current_nickname_price_index}`;
+                            new_nickname_item.className = "shelf-item";
+                            document.getElementById("nicknames").appendChild(new_nickname_item);
+
+                            console.log(nickname_costs[current_nickname_price_index]);
+                            nicknamess.set(`nickname${current_nickname_price_index}`, nickname_costs[current_nickname_price_index]);
+                            nicknames.push("{{ item }}");
+
+                            item_display = document.createElement("p");
+                            item_display.innerText = "{{item}}";
+                            bought_already = document.createElement("p");
+                            bought_already.innerText = "Item already bought.";
+                            document.getElementById(new_nickname_item.id).appendChild(item_display);
+                            document.getElementById(new_nickname_item.id).appendChild(bought_already);
+
+                            current_nickname_price_index += 1;
+                        </script>
+                    {% else %}
+                        <script>
+                            new_nickname_item = document.createElement("div");
+                            new_nickname_item.id = `nickname_item_${current_nickname_price_index}`;
+                            new_nickname_item.className = "shelf-item";
+                            document.getElementById("nicknames").appendChild(new_nickname_item);
+
+                            console.log(nickname_costs);
+                            console.log(nicknamess);
+                            nicknamess.set(`nickname${current_nickname_price_index}_button`, nickname_costs[current_nickname_price_index]);
+                            nicknames.push("{{ item }}");
+                            price = nickname_costs[current_nickname_price_index];
+
+                            item_display = document.createElement("p");
+                            item_display.innerText = "{{item}}";
+                            item_display.id = `nickname${current_nickname_price_index}`;
+                            document.getElementById(new_nickname_item.id).appendChild(item_display);
+
+                            buy_button = document.createElement("button");
+                            buy_button.innerText = `Buy for ${price} bytecoins`;
+                            buy_button.id = `nickname${current_nickname_price_index}_button`;
+                            console.log(buy_button.id);
+                            console.log(nicknamess);
+
+                            buy_button.onclick = function make_da_purchase(thisid) {
+                                der_cost = 0;
+                                console.log(this.id);
+                                der_cost = nicknamess.get(`${this.id}`);
+                                console.log(der_cost);
+                                temp_nums = [];
+                                for (letter of this.id) {
+                                    l = parseInt(letter);
+                                    console.log(l);
+                                    if (l == "0" || l == "1" || l == "2" || l == "3" || l == "4" || l == "5" || l == "6" || l == "7" || l == "8" || l == "9") {
+                                        temp_nums.push(letter);
+                                    }
+                                }
+                                console.log(temp_nums);
+                                theid = parseInt(temp_nums.join("")) + 1
+                                console.log(theid);
+                                Purchase("nickname", theid, "{{item}}", der_cost);
+                            }
+                            current_nickname_price_index += 1;
+                            document.getElementById(new_nickname_item.id).appendChild(buy_button);
+                        </script>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endblock %}
