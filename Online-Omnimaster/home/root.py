@@ -2,8 +2,8 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from users.models import *
 
-def basic_view(userusername):
-    username_verification = userusername
+def basic_view(username_verification):
+    username_verification = username_verification
     user = BytecoinsUserList.objects.get(username=username_verification)
     bytecoins = user.bytecoins
     username = user.username
