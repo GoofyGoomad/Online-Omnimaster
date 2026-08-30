@@ -10,6 +10,12 @@
                 justify-content: center;
                 align-items: center;
             }
+            #edit-profile {
+                font-size: 150%;
+                position:absolute;
+                top: 95%;
+                right: 0.05%;
+            }
         </style>
         <div class="profile-content">
             <img src="{{profile_picture}}" height="50" width="50">
@@ -32,7 +38,10 @@
             <br>
             {% if request.user.username == username %}
                 <br>
-                <a href="/profile/edit">Edit Profile</a>
+                <a id="edit-profile" href="/profile/edit">Edit Profile</a>
             {% endif %}
         </div>
     {% endblock %}
+<!-- 
+        Elements at bottom right corner learnt from - https://stackoverflow.com/a/14231424
+-->
