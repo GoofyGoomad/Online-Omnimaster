@@ -1,0 +1,22 @@
+{% extends "header.html" %}
+    {% block title %}Online Terms Quiz Home{% endblock %}
+    {% block content %}
+        <link rel="stylesheet" href="/static/information-default.css">
+        <style>
+            .center > * {
+                display: flex;
+                margin: auto;
+                text-align: center
+                align-items: center;
+                justify-content: center;
+            }
+        </style>
+        <div class="center container-lg">
+            <h1>Online Terms Quiz!</h1>
+            <br>
+            <p>This is a quiz to test your knowledge on technology terms related to the internet.</p>
+            <p>Please note that you need prior knowledge, and information is not provided here to answer these questions.</p>
+            <br>
+            <a href="{% url "otq_quiz" %}"><button class="start_game">Start Quiz</button></a>
+        </div>
+    {% endblock %}

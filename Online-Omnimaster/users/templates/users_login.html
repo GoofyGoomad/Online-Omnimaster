@@ -13,7 +13,7 @@
                 font-family: Monaco, monospace;
                 font-size: 250%;
             }
-            button {
+            #login {
                 position: absolute;
                 top: 57.5%;
                 right: 33%;
@@ -31,11 +31,12 @@
             <div class="login-content">
                 <form method='POST' novalidate>
                     {% csrf_token %}
-                    <h2>Login</h2>
+                    <h2><strong>Login</strong></h2>
                     {{form.as_p}}
-                    <input type="submit" value="Login" />
+                    <a href="{%url 'register' %}"><button>Register</button></a>
+                    <input id="login" type="submit" value="Login" />
                 </form>
-                <a href="{%url 'register' %}"><button>Go Register</button></a>
+                
             </div>
         </div>
     {% endblock %}
