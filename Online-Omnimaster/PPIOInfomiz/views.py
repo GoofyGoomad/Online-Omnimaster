@@ -8,15 +8,18 @@ from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.http import JsonResponse
+from django.contrib.auth.decorators import login_required
 
-#View for /ppioinfomiz
+@login_required
 def PPIOInfomiz_home(request):
     username_verification = request.user.username 
     #request.POST.get('username')
     user = BytecoinsUserList.objects.get(username=username_verification)
     username = user.username
     bytecoins = user.bytecoins
-    return render(request, 'ppioinfomiz_home.html', {'bytecoins': bytecoins, 'username': username})#, {'username': username},)
+    return render(request, 'ppioinfomiz_home.html', {'bytecoins': bytecoins, 'username': username})
+
+@login_required
 def PPIOInfomiz_quiz(request):
     username_verification = request.user.username 
     #request.POST.get('username')

@@ -4,10 +4,12 @@ from random import shuffle
 from django.http import JsonResponse
 from users.models import *
 from goorno.models import *
+from django.contrib.auth.decorators import login_required
 
 filler_texts = []
 answers = []
 
+"""
 class W:
     def __init__(self, group, search, url, filler_text, answer):
         self.group = group
@@ -24,10 +26,10 @@ class W:
             answer = self.answer,
         )
         model_website.save()
+"""
 
+@login_required
 def goorno_home(request):
-    
-    
     return render(request, "goorno_home.html")
 
 def do_scramble(thing):
@@ -35,6 +37,7 @@ def do_scramble(thing):
     shuffle(thing)
     return thing
 
+@login_required
 def goorno_game(request):
     filler_texts.clear()
     answers.clear()
@@ -77,24 +80,36 @@ def goorno_game(request):
 def game_correct(request):
     try:
         x = Temp.objects.get(username=request.user.username)
-        url = str(x.url)
-    
-        x.delete()
     except:
         url = 0
+        
+        message = f"Oops, you're not supposed to be here!"
+    else:
+        x = Temp.objects.get(username=request.user.username)
+        url = str(x.url)
+        
+        message = f"{url} was the correct URL."
     
-    return render(request, 'game_correct.html', {'url': url})
+        x.delete()
+    
+    return render(request, 'game_correct.html', {'message': message})
 
 def game_wrong(request):
     try:
         x = Temp.objects.get(username=request.user.username)
-        url = str(x.url)
-    
-        x.delete()
     except:
         url = 0
+        
+        message = f"Oops, you're not supposed to be here!"
+    else:
+        x = Temp.objects.get(username=request.user.username)
+        url = str(x.url)
+        
+        message = f"{url} was the wrong URL."
     
-    return render(request, 'game_wrong.html', {'url': url})
+        x.delete()
+    
+    return render(request, 'game_wrong.html', {'message': message})
 
 def RedirectionChecker(request):
     username_verification = request.user.username
@@ -108,7 +123,6 @@ def RedirectionChecker(request):
     print(answer)
     
     if answer == "True":
-        print("WEUFHUEHWFEIWUF")
         fake_bytecoins = str(bytecoins)
         fake_bytecoins = int(fake_bytecoins)
         fake_bytecoins += 10
@@ -121,6 +135,7 @@ def RedirectionChecker(request):
     
     x = Temp(username=username_verification, url=url)
     x.save()
+    
     return JsonResponse({'answer': answer})
 
 """

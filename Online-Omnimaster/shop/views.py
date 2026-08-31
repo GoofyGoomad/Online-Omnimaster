@@ -2,6 +2,7 @@ from django.shortcuts import render
 from users.models import *
 from shop.root import *
 from django.http import JsonResponse
+from django.contrib.auth.decorators import login_required
 
 titles = []
 themes = []
@@ -26,6 +27,7 @@ def ncavl(what_to_check, item):
     elif what_to_check == False:
         nicknames.append(item)
 
+@login_required
 def shop_main(request):
     if request.user.is_authenticated:
         titles.clear()

@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from FORmessages.models import *
 from random import shuffle
+from django.contrib.auth.decorators import login_required
 
 # Information found from https://www.acma.gov.au/dealing-with-spam
 # Some ideas for fake messages borrowed from https://www.pandasecurity.com/en/mediacenter/spam-text-message-examples/
@@ -24,6 +25,7 @@ class Q:
 
 # Putting Django model data into arrays learnt from - https://www.geeksforgeeks.org/python/django-values-list-vs-values-1/#3-flat-values_list
 
+@login_required
 def FORmessages_home(request):
     return render(request, "FORmessages_home.html")
 
@@ -32,6 +34,7 @@ def do_scramble(thing):
     shuffle(thing)
     return thing
 
+@login_required
 def FORmesages_game(request):
     senders.clear()
     messages.clear()

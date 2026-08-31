@@ -10,11 +10,10 @@ from django.contrib.auth.models import User
 from home.root import *
 from django.http import JsonResponse
 
-
 def homepage(request): #Add homepage.html as a view for the web app
     if request.user.is_authenticated:
         userusername = request.user.username
-        bytecoins, username, profile_picture = basic_view(userusername, request.user)
+        bytecoins, username, profile_picture = basic_view(userusername)
         
         profile_picture = "/media/default_profile_picture.png"
         #username_verification = request.user.username 
@@ -28,7 +27,10 @@ def homepage(request): #Add homepage.html as a view for the web app
         #bytecoins = user.bytecoins
         return render(request, 'homepage.html', {'bytecoins': bytecoins, 'profile_picture': profile_picture})
     else:
-        return redirect('login')
+        return redirect("alt_homepage", permanent=True)
+
+def alt_homepage(request):
+    return render(request, "alt_homepage.html")
 
 def display_bytecoins(request):
         if request.method == 'POST':

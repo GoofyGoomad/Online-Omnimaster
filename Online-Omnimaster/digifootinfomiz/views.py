@@ -3,11 +3,12 @@ from digifootinfomiz.models import *
 from random import shuffle
 from django.http import JsonResponse
 from users.models import *
+from django.contrib.auth.decorators import login_required
 
 options = []
 
+@login_required
 def digifootinfomiz_home(request):
-    
     return render(request, "digifootinfomiz_home.html")
 
 def do_scramble(thing):
@@ -15,6 +16,7 @@ def do_scramble(thing):
     shuffle(thing)
     return thing
 
+@login_required
 def digifootinfomiz_infomiz(request):
     options = []
     options.clear()

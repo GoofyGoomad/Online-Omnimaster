@@ -8,6 +8,7 @@ from .models import *
 import users.forms as f
 from json import dumps
 from django.http import JsonResponse
+from django.contrib.auth.decorators import login_required
 
 #Big thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/user-authentication-system-using-django/ for user login and registration
 
@@ -100,6 +101,7 @@ purchased_theme_ids = []
 purchased_nicknames = []
 purchased_nickname_ids = []
 
+@login_required
 def my_profile(request):
     titles = ["I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"]
     themes = ["Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"]
@@ -137,6 +139,7 @@ def my_profile(request):
     
     return render(request, "my_profile.html", {'username': username_verification, 'bytecoins': bytecoins, 'prestige_medals': prestige_medals, 'profile_picture': profile_picture, 'current_title': current_title, 'current_theme': current_theme, 'current_nickname': current_nickname})
 
+@login_required
 def edit_profile(request):
     purchased_titles.clear()
     purchased_title_ids.clear()

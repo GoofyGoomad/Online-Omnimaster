@@ -1,14 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>URL Was Wrong</title>
-</head>
-<body>
-    <h2>Wrong!</h2>
-
-    <a href="{% url 'goorno_game' %}"><button>Try another?</button></a>
-    <a href = "{% url 'homepage' %}"><button>Go back home</button></a>
-</body>
-</html>
+{% extends "header.html" %}
+    {% block title %}URL was Wrong!{% endblock %}
+    {% block content %}
+        <style>
+            .container-lg {
+                color: red;
+                position:absolute;
+                top: 25%;
+                right: 10%;
+            }
+            .container-lg > * {
+                font-size: 400%;
+                display: flex;
+                justify-content: center;
+                align-items:center;
+                text-align: center;
+                margin: auto;
+            }
+            .container-lg > p {
+                font-size: 2em;
+            }
+            .game_buttons {
+                background-color: rgb(61, 61, 61);
+                width: 500px;
+                height: 100px;
+                color: rgb(0, 235, 35);
+                font-family: "Andale Mono", monospace;
+                font-size: x-large;
+                text-align: center;
+                border: 5px solid #000;
+                margin: 10px;
+            }
+        </style>
+        <div class="container-lg">
+            <h1>Wrong!</h1>
+            <br>
+            <p>{{ message|safe }}</p>
+            <br>
+            <a href="{% url 'goorno_game' %}"><button class="game_buttons">Try another?</button></a>
+            <br>
+            <br>
+            <a href = "{% url 'homepage' %}"><button class="game_buttons">Go back home</button></a>
+        </div>
+    {% endblock %}

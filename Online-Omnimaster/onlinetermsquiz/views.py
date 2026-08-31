@@ -3,7 +3,9 @@ from onlinetermsquiz.models import *
 from random import shuffle
 from django.http import JsonResponse
 from users.models import *
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def otq_home(request):
     
     return render(request, "otq_home.html")
@@ -13,6 +15,7 @@ def do_scramble(thing):
     shuffle(thing)
     return thing
 
+@login_required
 def otq_quiz(request):
     options = []
     options.clear()
