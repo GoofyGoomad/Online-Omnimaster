@@ -102,7 +102,7 @@ purchased_nicknames = []
 purchased_nickname_ids = []
 
 @login_required
-def my_profile(request):
+def my_profile(request, username):
     titles = ["I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"]
     themes = ["Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"]
     nicknames = ["Supporter", "Noob", "Gamer", "Hacker", "Emperor", "Programmer", "Linux User", "The Greatest", "Unicorn", "The Admin"]
@@ -133,7 +133,7 @@ def my_profile(request):
     else:
         current_nickname = nicknames[user_profile.current_nickname]
     
-    profile_picture = "/media/default_profile_picture.jpg"
+    profile_picture = "/media/default_profile_picture.png"
     
     print(user_profile.current_nickname)
     

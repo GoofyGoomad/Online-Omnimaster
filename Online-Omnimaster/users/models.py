@@ -25,12 +25,24 @@ class QuestsCompleted(models.Model):
     """
     ppioinfomiz_read = models.BooleanField(default=False)
     ppioinfomiz = models.BooleanField(default=False)
+    
+    fake_or_real_read = models.BooleanField(default=False)
     fake_or_real = models.BooleanField(default=False)
-    password_cracker = models.BooleanField(default=False)
-    cyber_stats_read = models.BooleanField(default=False)
-    recommended_tools_read = models.BooleanField(default=False)
-    click_or_trick = models.BooleanField(default=False)
+    
+    go_or_no_read = models.BooleanField(default=False)
     go_or_no = models.BooleanField(default=False)
+    
+    digifoot_read = models.BooleanField(default=False)
+    digifoot_infomiz = models.BooleanField(default=False)
+    
+    password_cracker = models.BooleanField(default=False)
+    
+    otq_quiz = models.BooleanField(default=False)
+    
+    recommended_tools_read = models.BooleanField(default=False)
+    
+    aithreat_read = models.BooleanField(default=False)
+    
 
 # Used for the bytecoin shop
 class ShopItemsForUsers(models.Model):

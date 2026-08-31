@@ -23,10 +23,12 @@ urlpatterns = [
     path('admin/', admin.site.urls), # Admin url
     
     path('', include('home.urls')),
+    path('bytecoin-shop/', include('shop.urls')),
+    path('quests/', include("quests.urls")),
+    
     path('protecting-personal-information-online-infomiz/', include('PPIOInfomiz.urls')),
     path('', include('users.urls')),
     path('password-cracker/', include('passwordcracker.urls')),
-    path('bytecoin-shop/', include('shop.urls')),
     path('fake-or-real-messages/', include("FORmessages.urls")),
     path("recommended-tools/", include("goodtools.urls")),
     path("go-or-no-websites/", include("goorno.urls")),

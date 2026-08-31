@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'users', # Users app that creates accounts and lets the user login. It also manages profiles and the editing of profiles.
     'home', # App for homepage
     'shop', # Shop where users can buy items for bytecoins
+    'quests', # Place where users can see completed quests
     
     # Games the user will play
     'passwordcracker',
