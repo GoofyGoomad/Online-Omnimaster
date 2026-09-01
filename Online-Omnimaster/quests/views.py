@@ -16,13 +16,13 @@ def quests_main(request):
     
     quests = [
         "Read the information in the Protecting Your Personal Information Online Infomiz",
-        "Get over 80% in the Protecting Your Personal Information Online Infomiz",
+        "Get 75% or more correct in the Protecting Your Personal Information Online Infomiz",
         "Read the information in the Fake or Real Messages Game",
-        "Get over 80% in the Fake or Real Messages Game",
+        "Get over 80% correct in the Fake or Real Messages Game",
         "Read the information in the Go or No Game",
-        "Get over 80% in the Go or No Game",
+        "Go to the correct website once in the Go or No Game",
         "Read the information in the Digital Footprint and Reputation Infomiz",
-        "Get over 80% in the Digital Footprint and Reputation Infomiz",
+        "Get 75% or more correct in the Digital Footprint and Reputation Infomiz",
         "Make a password that takes 20 or more seconds to crack",
         "Get over 80% in the Online Terms Quiz",
         "Read the Perfect Tools for Privacy",

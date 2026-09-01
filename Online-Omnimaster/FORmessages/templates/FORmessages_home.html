@@ -40,6 +40,8 @@
             <p>Company senders now need an official ID to be recognised.</p>
             <p>The extent of the change's success is unknown to the user at the time of creation.</p>
         </div>
+        
+        <button id="fake_or_real_read_achievement" class="achievement_button" onclick="InfoAchievementCompleted('fake_or_real_read', this.id)"><strong>Claim Fake or Real Messages Read Achievement</strong></button>
 
         <a href="{% url 'FORmessages_game' %}"><button class="start_game">Start the game!</button><a>
     {% endblock %}

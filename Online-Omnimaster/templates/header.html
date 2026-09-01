@@ -15,6 +15,38 @@
     <link href="https://fonts.googleapis.com/css2?family=Dongle&family=Mukta+Malar:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+    <script>
+        /* Used for button that claims bytecoins for user for reading the page */
+        function InfoAchievementCompleted(model_id, achievement_id) {
+            $.ajax ({
+                type: 'POST',
+                url: "{% url 'claim_bytecoins' %}",
+                data: {'model_id': model_id, 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                datatype: 'json',
+                success: function(response) { // Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                    console.log("Congratulations! You got the achievement and are also technically inclined!")
+                    console.log(achievement_id)
+                    $(document.getElementById(achievement_id)).css("display", "none");
+                }
+            });
+        }
+        function AchievementCompleted(model_id) {
+            $.ajax ({
+                type: 'POST',
+                url: "{% url 'claim_bytecoins' %}",
+                data: {'model_id': model_id, 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                datatype: 'json',
+                success: function(response) { // Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                    console.log("Congratulations! You got the achievement and are also technically inclined!")
+                }
+            });
+        }
+        function UpdateBytecoins() {
+            $.ajax ({
+                type: 'POST',
+            })
+        }
+    </script>
     <style>
         /*
             Source - https://stackoverflow.com/a/39587299
@@ -68,7 +100,22 @@
         .bytecoins_shower {
             font-size: large;
         }
-
+        .achievement_button {
+            display: block;
+            margin: auto;
+            background-color: rgb(61, 61, 61);
+            justify-content: center;
+            align-items: center;
+            width: 30%;
+            height: 50%;
+            margin-bottom: 10px;
+            color: dodgerblue;
+            font-family: "Mukta Malar", sans-serif;
+            font-size: x-large;
+            text-align: center;
+            border: 5px solid #000
+            
+        }
     </style>
     <!-- Bootstrap nav bar info from https://www.w3schools.com/bootstrap5/bootstrap_navbar.php -->
     {% block navbar %}

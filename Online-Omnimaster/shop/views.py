@@ -36,7 +36,6 @@ def shop_main(request):
         
         bytecoins, username_verification, profile_picture = basic_view(request.user.username)
         
-        
         shop_items = ShopItemsForUsers.objects.get(username=username_verification)
         prestige_medals = shop_items.prestige_medals
         

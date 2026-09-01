@@ -65,39 +65,7 @@
                 <li>Especially do not connect to random people's hotspots, as they can intercept personal data sent from your device</li>
                 <li>On unsafe networks, you can use a vpn like Proton VPN to make your connection secure</li>
             </ul>
-            <script>
-                /* Used for button that claims bytecoins for user for reading the page */
-                function ClaimBytecoins(model_id) {
-                    $.ajax ({
-                        type: 'POST',
-                        url: "/claim-bytecoins",
-                        data: {'added_bytecoins': '20', 'model_id': model_id, 'csrfmiddlewaretoken': '{{csrf_token}}'},
-                        datatype: 'json',
-                        success: function(response) { // Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-                            console.log("This ran")
-                            $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
-                        }
-                    });
-                }
-            </script>
-            <style>
-                .collect_button {
-                    display: block;
-                    margin: auto;
-                    background-color: rgb(61, 61, 61);
-					justify-content: center;
-					align-items: center;
-					width: 300px;
-					height: 50px;
-					color: dodgerblue;
-					font-family: "Mukta Malar", sans-serif;
-					font-size: x-large;
-                    text-align: center;
-					border: 5px solid #000
-                    
-                }
-            </style>
-            <button class="collect_button" onclick=ClaimBytecoins("ppioinfomiz_read")><strong>Collect 20 Bytecoins</strong></button>
+            <button id="ppioinfomiz_read_achievement" class="achievement_button" onclick="InfoAchievementCompleted('ppioinfomiz_read', this.id)"><strong>Claim Protecting your Personal Information Online Infomiz Read Achievement</strong></button>
             <br>
             <br>
             <style>

@@ -30,7 +30,7 @@
         </style>
         
         <div style="margin: 80px; font-family: Monaco, monospace;">
-            <h4 id="score" style="float: right; color: lightskyblue;">0 out of 0 correct</h4>
+            <h4 id="score" style="float: right; color: lightskyblue;">0 out of 8 correct</h4>
             <br>
             <br>
             <h3 id="current_question">{{current_question}}</h3>
@@ -88,12 +88,17 @@
                                         console.log("this ran")
                                         correct += 1;
                                         total += 1;
-                                        score_html.innerHTML = `${correct} out of ${total} correct.`;
+                                        score_html.innerHTML = `${correct} out of 8 correct.`;
                                     } else if (letter == "I") {
                                         total += 1;
-                                        score_html.innerHTML = `${correct} out of ${total} correct.`;
+                                        score_html.innerHTML = `${correct} out of 8 correct.`;
                                     }
                                     break
+                                }
+                                if (total >= 8) { // Checks whether game is completed
+                                    if (correct > 5) {
+                                        AchievementCompleted("digifoot_infomiz");
+                                    }
                                 }
                                 //score_html = innerText
                                 /*

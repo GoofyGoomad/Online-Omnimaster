@@ -35,76 +35,84 @@
             <h3 id="current_question">{{current_question|safe}}</h3>
             <div id="answer_buttons" class="row col-centered" align="center">
                 <script>
-                    function CheckAnswer(option_chosen, question, theid) {
+                    function CheckAnswer(option_chosen, question, theid, score) {
                         $.ajax ({
                             type: 'POST',
                             url: "{% url 'check_otq_answer' %}",
-                            data: {'option_chosen': option_chosen, 'question': question,  'added_bytecoins': '10', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                            data: {'option_chosen': option_chosen, 'question': question, 'score': score, 'added_bytecoins': '10', 'csrfmiddlewaretoken': '{{csrf_token}}'},
                             datatype: 'json',
                             success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
                                 alert(response.explanation);
                                 NewQuestion(response.new_question, response.new_options);
-                                
+                                correct = response.score;
+                                total += 1;
                                 score_html = document.getElementById("score");
+                                $(`#${score_html.id}`).text(`${response.score} out of 10 correct`);
+
+                                if (total >= 10) {
+                                    if (response.score >= 8) {
+                                        AchievementCompleted("otq_quiz");
+                                    }
+                                }
                             }
                         });
                     }
                 </script>
                 <script>
                     correct = 0;
-                        total = 0;
+                    total = 0;
 
-                        function NewQuestion(question, options) {
-                            current_question = document.getElementById("current_question");
-                            option1 = document.getElementById("1");
-                            option1.className = "answer_button";
-                            option2 = document.getElementById("2");
-                            option2.className = "answer_button";
-                            option3 = document.getElementById("3");
-                            option3.className = "answer_button";
-                            option4 = document.getElementById("4");
-                            option4.className = "answer_button";
+                    function NewQuestion(question, options) {
+                        current_question = document.getElementById("current_question");
+                        option1 = document.getElementById("1");
+                        option1.className = "answer_button";
+                        option2 = document.getElementById("2");
+                        option2.className = "answer_button";
+                        option3 = document.getElementById("3");
+                        option3.className = "answer_button";
+                        option4 = document.getElementById("4");
+                        option4.className = "answer_button";
 
-                            option1.remove();
-                            option2.remove();
-                            option3.remove();
-                            option4.remove();
+                        option1.remove();
+                        option2.remove();
+                        option3.remove();
+                        option4.remove();
 
-                            current_question.innerHTML = question;
-                            button_id = 0;
-                            for (item of options) {
-                                button_id += 1;
-                    
-                                option_html = document.createElement("button");
-                                option_html.innerText = item;
-                                option_html.id = button_id;
-                                option_html.className = "answer_button";
-                                option_html.onclick = function checkAns() {
-                                    CheckAnswer(this.innerText, current_question.innerHTML, this.id);
-                                }
-                    
-                                document.getElementById("answer_buttons").appendChild(option_html);
-                            }
-                        }
-
-                        options = {{options|safe}};
+                        current_question.innerHTML = question;
                         button_id = 0;
-
-                        current_question = document.getElementById("current_question").innerHTML;
-
                         for (item of options) {
                             button_id += 1;
-
+                
                             option_html = document.createElement("button");
-                            option_html.className = "answer_button";
                             option_html.innerText = item;
                             option_html.id = button_id;
+                            option_html.className = "answer_button";
                             option_html.onclick = function checkAns() {
-                                CheckAnswer(this.innerText, current_question, this.id);
+                                CheckAnswer(this.innerText, current_question.innerHTML, this.id, correct);
                             }
-
+                
                             document.getElementById("answer_buttons").appendChild(option_html);
                         }
+                    }
+
+                    options = {{options|safe}};
+                    button_id = 0;
+
+                    current_question = document.getElementById("current_question").innerHTML;
+
+                    for (item of options) {
+                        button_id += 1;
+
+                        option_html = document.createElement("button");
+                        option_html.className = "answer_button";
+                        option_html.innerText = item;
+                        option_html.id = button_id;
+                        option_html.onclick = function checkAns() {
+                            CheckAnswer(this.innerText, current_question, this.id, correct);
+                        }
+
+                        document.getElementById("answer_buttons").appendChild(option_html);
+                    }
                 </script>
             </div>
         </div>

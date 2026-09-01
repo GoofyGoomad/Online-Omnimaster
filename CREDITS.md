@@ -18,6 +18,7 @@ Django Docs - https://docs.djangoproject.com - Tutorial helped understand Django
 Youtube - Dave Gray - Various tutorials helped understand web architecture and Django framework
 Python Tutorial Website - https://www.pythontutorial.net/django-tutorial/ - Some code used to help make web app
 GeeksForGeeks - https://www.geeksforgeeks.org/
+Animista - https://animista.net/ - CSS animations used in the webpages
 _________________________________
 Information on Django, langauges, and basic commands:
 W3Schools - https://www.w3schools.com/

@@ -43,6 +43,7 @@ def otq_quiz(request):
 
 def check_otq_answer(request):
         if request.method == 'POST':
+            score = int(request.POST.get("score"))
             question = str(request.POST.get("question"))
             option_chosen = str(request.POST.get('option_chosen'))
             print(question)
@@ -51,10 +52,9 @@ def check_otq_answer(request):
             username_verification = request.user.username
             
             if option_chosen == answer:
+                score += 1
                 
                 add_bytecoins = int(request.POST.get('added_bytecoins'))
-                
-                
                 
                 user = BytecoinsUserList.objects.get(username=username_verification)
 
@@ -102,6 +102,7 @@ def check_otq_answer(request):
                     'bytecoins': bytecoins,
                     'new_question': new_question,
                     'new_options': new_options,
+                    'score': score,
                 }
             )
 
