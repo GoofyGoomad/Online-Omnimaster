@@ -15,13 +15,20 @@ from django.contrib.auth.decorators import login_required
 #View for login page
 def sign_in(request):
     if request.method == 'GET':
+        #print('this ran')
+        
         form = f.LoginForm()
-        return render(request, 'users_login.html', {'form': form})
+        if request.user.is_authenticated:
+            return render(request, 'users_login.html', {'form': form})
+        else:
+            return render(request, "alt_login.html", {'form': form})
+
     if request.method == "POST":
         
         username = request.POST.get('username')
         password = request.POST.get('password')
         
+        print('this ran')
         # Check if a user with the provided username exists
         if not User.objects.filter(username=username).exists():
             # Display an error message if the username does not exist
@@ -37,14 +44,18 @@ def sign_in(request):
         else:
             login(request, user)
             return redirect('/')
-    
-    return render(request, 'users_login.html')
 
 # View for the registration page
 def register(request):
     if request.method == 'GET':
+        print('this ran')
         form = f.RegisterForm()
-        return render(request, 'users_register.html', {'form': form})
+        
+        if request.user.is_authenticated:
+            return render(request, 'users_register.html', {'form': form})
+        else:
+            return render(request, 'alt_register.html', {'form': form})
+
     if request.method == 'POST':
         form = f.RegisterForm(request.POST)
         if form.is_valid():

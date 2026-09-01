@@ -20,9 +20,11 @@ class BytecoinsUserList(models.Model):
 # For the quests that the user has completed
 class QuestsCompleted(models.Model):
     username = models.CharField(max_length=30, unique=True)
+    
     """
     Completed activities
     """
+    
     ppioinfomiz_read = models.BooleanField(default=False)
     ppioinfomiz = models.BooleanField(default=False)
     

@@ -25,7 +25,6 @@ urlpatterns = [
     path('', include('home.urls')),
     path('bytecoin-shop/', include('shop.urls')),
     path('quests/', include("quests.urls")),
-    
     path('protecting-personal-information-online-infomiz/', include('PPIOInfomiz.urls')),
     path('', include('users.urls')),
     path('password-cracker/', include('passwordcracker.urls')),
@@ -35,4 +34,6 @@ urlpatterns = [
     path('digital-footprint-and-reputation-infomiz/', include("digifootinfomiz.urls")),
     path('ai-threat-information/', include("aiinfo.urls")),
     path("online-terms-quiz/", include("onlinetermsquiz.urls")),
+    
+    path('claim-bytecoins', views.claim_bytecoins, name = "claim_bytecoins")
 ]

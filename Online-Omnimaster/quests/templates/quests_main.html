@@ -4,12 +4,25 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=close" />
 
+        <style>
+            .container-lg > .quest {
+                display: flex;
+                flex-direction: row;
+                border: solid 5px #000;
+                margin: 10px;
+            }
+            .quest > p {
+                padding-top: 1%;
+            }
+        </style>
+
         <div id="quests" class="container-lg">
             <h1>Quests</h1>
             <h3>Complete these quests to become an Online Omnimaster!</h3>
             <script>
                 quest_container_index = 0;
 
+                quests = {{quests|safe}};
                 quests_completed = {{quests_completed|safe}};
 
                 for (key in quests_completed) {
@@ -20,32 +33,21 @@
                     quest_container.className = "quest";
                     document.getElementById("quests").appendChild(quest_container);
 
-                    var quest_status = document.createElement("img");
+                    quest_status = document.createElement("img");
                     if (value == "True") {
                         quest_status.src = "/static/correct.svg";
                     } else if (value == "False") {
                         quest_status.src = "/static/incorrect.svg";
                     }
-
                     quest_status.width = 50;
                     quest_status.height = 50;
                     quest_status.alt = "Text";
+                    document.getElementById(`${quest_container.id}`).appendChild(quest_status);
 
-                    //quest_status.outerHTML = "<img src='/static/correct.png'>";
-                    console.log(quest_status)
-                    console.log(value)
-                    document.getElementById("quests").appendChild(quest_status);
-                    /*
-                    if (value == "True") {
-                        status.setAttribute("src", "/static/correct.png");
-                    } else if (value == "False") {
-                        status.setAttribute("src", "/static/incorrect.png");
-                    }
-                    */
-
-                    console.log((quest_container.id).toString())
-                    console.log(status)
-
+                    quest_text = document.createElement("p");
+                    quest_text.innerText = (quests[quest_container_index]).toString();
+                    quest_text.id = "quest_text";
+                    document.getElementById(`${quest_container.id}`).appendChild(quest_text);
                     
                     
                     console.log(([key, value]).toString());

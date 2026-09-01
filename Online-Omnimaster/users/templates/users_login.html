@@ -33,10 +33,9 @@
                     {% csrf_token %}
                     <h2><strong>Login</strong></h2>
                     {{form.as_p}}
-                    <a href="{%url 'register' %}"><button>Register</button></a>
                     <input id="login" type="submit" value="Login" />
                 </form>
-                
+                <a href="{%url 'register' %}"><button>Register</button></a>
             </div>
         </div>
     {% endblock %}

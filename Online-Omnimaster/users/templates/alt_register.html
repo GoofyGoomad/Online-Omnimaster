@@ -1,0 +1,37 @@
+{% extends "alt-header.html" %}
+    {% block title %}Register a New Account{% endblock %}
+    {% block content %}
+        <style>
+            .register-content {
+                background-color: linen;
+                padding: 10px;
+                border: solid 5px #000;
+                margin: auto;
+                width: 46.5%;
+            }
+            .register-content > * {
+                font-family: Monaco, monospace;
+                font-size: 250%;
+            }
+        </style>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <div class="container-lg">
+            <div class="register-content">
+                <form method='POST' novalidate>
+                    {% csrf_token %}
+                    <h2><strong>Register A New Account</strong></h2>
+                    {{form.as_p}}
+                    <input type="submit" value="Register" />
+                </form>
+            </div>
+        </div>
+    {% endblock %}
+<!-- 
+    Centring a div learnt from - https://www.geeksforgeeks.org/css/how-to-align-a-div-element-to-the-middle-of-a-page-using-css/
+-->

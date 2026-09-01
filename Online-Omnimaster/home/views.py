@@ -27,7 +27,7 @@ def homepage(request): #Add homepage.html as a view for the web app
         #bytecoins = user.bytecoins
         return render(request, 'homepage.html', {'bytecoins': bytecoins, 'profile_picture': profile_picture})
     else:
-        return redirect("alt_homepage", permanent=True)
+        return redirect("alt_homepage")
 
 def alt_homepage(request):
     return render(request, "alt_homepage.html")

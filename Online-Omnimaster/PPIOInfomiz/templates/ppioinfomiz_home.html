@@ -66,13 +66,15 @@
                 <li>On unsafe networks, you can use a vpn like Proton VPN to make your connection secure</li>
             </ul>
             <script>
-                function EarnBytecoins() {
+                /* Used for button that claims bytecoins for user for reading the page */
+                function ClaimBytecoins(model_id) {
                     $.ajax ({
                         type: 'POST',
-                        url: "{% url 'earn_bytecoins' %}",
-                        data: {'added_bytecoins': '20', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                        url: "/claim-bytecoins",
+                        data: {'added_bytecoins': '20', 'model_id': model_id, 'csrfmiddlewaretoken': '{{csrf_token}}'},
                         datatype: 'json',
-                        success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                        success: function(response) { // Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                            console.log("This ran")
                             $(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
                         }
                     });
@@ -95,7 +97,7 @@
                     
                 }
             </style>
-            <button class="collect_button" onclick=EarnBytecoins()><strong>Collect 20 Bytecoins</strong></button>
+            <button class="collect_button" onclick=ClaimBytecoins("ppioinfomiz_read")><strong>Collect 20 Bytecoins</strong></button>
             <br>
             <br>
             <style>
