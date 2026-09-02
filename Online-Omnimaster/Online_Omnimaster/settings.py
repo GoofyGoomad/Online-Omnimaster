@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_ai_assistant',
     
     # Essential apps
     'users', # Users app that creates accounts and lets the user login. It also manages profiles and the editing of profiles.
@@ -136,3 +137,5 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_URL = '/media/'
 
 LOGIN_URL = "/login"
+
+OPEN_AI_API_KEY = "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"

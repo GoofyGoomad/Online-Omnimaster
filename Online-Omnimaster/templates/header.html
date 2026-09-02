@@ -116,6 +116,16 @@
             border: 5px solid #000
             
         }
+        .aiassistant {
+            position: absolute; 
+            bottom: 0;
+            right: 0;
+            margin: 30px;
+            width: 70px;
+            height: 70px;
+            background-color: green;
+            border-radius: 5px;
+        }
     </style>
     <!-- Bootstrap nav bar info from https://www.w3schools.com/bootstrap5/bootstrap_navbar.php -->
     {% block navbar %}
@@ -139,6 +149,15 @@
     <br>
     <br>
     <br>
+    <script>
+        function ai_popup() {
+            ai_assistant_popup = document.createElement("div");
+            ai_assistant_popup.className = "ai_assistant_popup aiassistant";
+            document.body.appendChild(ai_assistant_popup);
+            console.log("successful");
+        }
+    </script>
+    <button onclick="ai_popup()" class="aiassistant"><img src="/media/chat.svg"></button>
     <div class="content">
         {% block content %}
         {% endblock %}
