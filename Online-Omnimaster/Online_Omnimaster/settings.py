@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'django_ai_assistant',
+    #'django_ai_assistant',
     
     # Essential apps
     'users', # Users app that creates accounts and lets the user login. It also manages profiles and the editing of profiles.
