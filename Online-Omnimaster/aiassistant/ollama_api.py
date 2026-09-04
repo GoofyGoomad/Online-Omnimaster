@@ -1,10 +1,12 @@
 # pyrefly: ignore [missing-import]
 import ollama
 
+# CANNOT REMEMBER PREVIOUS CONVERSATIONS AS IT GENERATES A NEW ONE FOR EVERY PROMPT
 def generate_response(prompt):
+    
     stream = ollama.chat(
         model='llama3',
-        messages=[{'role': 'user', 'content': prompt}],
+        messages=[{'role': 'user', 'content': prompt}], #+ str(messages)}],
         stream=True,
     )
     
