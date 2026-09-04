@@ -10,6 +10,12 @@
                 border: 4px solid #000;
                 margin: 5px;
                 font-size: x-large;
+                width: 80%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: auto;
+                margin-top : 10px;
             }
             #current_question {
                 font-size: xx-large;
@@ -29,17 +35,24 @@
             }
         </style>
         
-        <div style="margin: 80px; font-family: Monaco, monospace;">
+        <div id="game-content" style="margin: 80px; font-family: Monaco, monospace;">
             <h4 id="score" style="float: right; color: lightskyblue;">0 out of 8 correct</h4>
             <br>
             <br>
-            <h3 id="current_question">{{current_question}}</h3>
+            <h3 id="current_question">{{current_question}}?</h3>
             <div id="answer_buttons" class="row col-centered" align="center">
+                <p id="1"></p>
+                <p id="2"></p>
+                <p id="3"></p>
+                <p id="4"></p>
                 <script>
+                    questions_answered = 0;
                     correct = 0;
-                    total = 0;
+                    questions = {{questions|safe}};
+                    console.log(questions)
+                    console.log(typeof questions);
 
-                    function NewQuestion(question, options, answer, explanation) {
+                    function NewQuestion(question, options, explanation) {
                         current_question = document.getElementById("current_question");
                         option1 = document.getElementById("1");
                         option1.className = "answer_button";
@@ -50,36 +63,42 @@
                         option4 = document.getElementById("4");
                         option4.className = "answer_button";
 
-                        option1.remove();
-                        option2.remove();
-                        option3.remove();
-                        option4.remove();
-
-                        current_question.innerHTML = question;
+                        console.log(options)
+                        current_question.innerHTML = question + "?";
                         button_id = 0;
                         for (item of options) {
                             button_id += 1;
                 
-                            option_html = document.createElement("button");
+                            option_html = document.getElementById(button_id);
                             option_html.innerText = item;
-                            option_html.id = button_id;
                             option_html.className = "answer_button";
                             option_html.onclick = function checkAns() {
-                                CheckAnswer(this.innerText, answer, explanation, this.id);
+                                questions_answered += 1;
+                                if (questions_answered >= 8) {
+                                    document.getElementById("game-content").remove();
+                                    congrats_message = document.createElement("p");
+                                    congrats_message.id = "congrats_message";
+                                    congrats_message.innerText = `Congratulations on finishing the test. You got ${correct} out of 8 correct`;
+                                    document.body.appendChild(congrats_message)
+                                } else {
+                                    CheckAnswer(question, this.innerText, this.id);
+                                }
                             }
                 
                             document.getElementById("answer_buttons").appendChild(option_html);
                         }
                     }
-                    function CheckAnswer(option_chosen, answer, explanation, theid) {
+
+                    function CheckAnswer(question, option_chosen, theid) {
                         $.ajax ({
                             type: 'POST',
-                            url: "{% url 'check_answer' %}",
-                            data: {'option_chosen': option_chosen, 'answer': answer, 'explanation': explanation,  'added_bytecoins': '5', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                            url: "{% url 'digifoot_check_answer' %}",
+                            data: {'question': question, 'questions': questions, 'questions_answered': questions_answered, 'option_chosen': option_chosen, 'added_bytecoins': '5', 'csrfmiddlewaretoken': '{{csrf_token}}'},
                             datatype: 'json',
                             success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                                
                                 alert(response.explanation);
-                                NewQuestion(response.new_question, response.new_options, response.new_answer, response.new_explanation);
+                                NewQuestion(response.new_question, response.new_options);
                                 
                                 score_html = document.getElementById("score");
                                 for (letter of response.explanation) {
@@ -87,74 +106,22 @@
                                     if (letter == "C") {
                                         console.log("this ran")
                                         correct += 1;
-                                        total += 1;
                                         score_html.innerHTML = `${correct} out of 8 correct.`;
                                     } else if (letter == "I") {
-                                        total += 1;
                                         score_html.innerHTML = `${correct} out of 8 correct.`;
                                     }
                                     break
                                 }
-                                if (total >= 8) { // Checks whether game is completed
+                                if (questions_answered >= 8) { // Checks whether game is completed
                                     if (correct > 5) {
                                         AchievementCompleted("digifoot_infomiz");
                                     }
                                 }
-                                //score_html = innerText
-                                /*
-                                $(document.getElementById("current_question")).text(response.new_question);
-                                $(document.getElementById("1")).text(new_options[0]);
-                                $(document.getElementById("2")).text(new_options[1]);
-                                $(document.getElementById("3")).text(new_options[2]);
-                                $(document.getElementById("4")).text(new_options[3]);
-                                
-
-                                answer = response.answer
-                                explanation = response.explanation
-                                console.log(explanation)
-                                button_id = 0
-
-                                for (item of new_options) {
-                                    
-                                    button_id += 1;
-
-                                    option_html = document.createElement("button");
-                                    option_html.innerText = item;
-                                    option_html.id = button_id;
-
-                                    option_html = document.createElement("button");
-                                    option_html.innerText = item;
-                                    option_html.id = button_id;
-                                    option_html.onclick = function checkAns() {
-                                        CheckAnswer(this.innerText, answer, explanation, this.id);
-                                    }
-                        
-                                    document.body.appendChild(option_html);
-                                }
-                                */
-                                //$(document.getElementById("bytecoins_display")).text(response.bytecoins);  // Update the page dynamically
                             }
                         });
                     }
 
-                    options = {{options|safe}};
-                    button_id = 0;
-                    answer = "{{answer|safe}}";
-                    explanation = "{{explanation|safe}}";
-
-                    for (item of options) {
-                        button_id += 1;
-
-                        option_html = document.createElement("button");
-                        option_html.className = "answer_button";
-                        option_html.innerText = item;
-                        option_html.id = button_id;
-                        option_html.onclick = function checkAns() {
-                            CheckAnswer(this.innerText, answer, explanation, this.id);
-                        }
-
-                        document.getElementById("answer_buttons").appendChild(option_html);
-                    }
+                    NewQuestion("{{question|safe}}", {{options|safe}});
                 </script>
             </div>
         </div>

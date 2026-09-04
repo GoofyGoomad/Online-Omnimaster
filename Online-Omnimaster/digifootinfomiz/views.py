@@ -21,37 +21,40 @@ def digifootinfomiz_infomiz(request):
     options = []
     options.clear()
     
-    ids = Question.objects.values_list("id", flat=True)
-    ids = do_scramble(ids)
-    theid = ids[0]
+    questions = do_scramble(list(Question.objects.values_list("question", flat=True)))
+    print(questions)
     
-    current_question = (list(Question.objects.filter(id=theid).values_list("question", flat=True)))[0]
-    option1 = options.append((list(Question.objects.filter(id=theid).values_list("option1", flat=True)))[0])
-    option2 = options.append((list(Question.objects.filter(id=theid).values_list("option2", flat=True)))[0])
-    option3 = options.append((list(Question.objects.filter(id=theid).values_list("option3", flat=True)))[0])
-    option4 = options.append((list(Question.objects.filter(id=theid).values_list("option4", flat=True)))[0])
+    question = questions[0]
+    option1 = options.append((list(Question.objects.filter(question=question).values_list("option1", flat=True)))[0])
+    option2 = options.append((list(Question.objects.filter(question=question).values_list("option2", flat=True)))[0])
+    option3 = options.append((list(Question.objects.filter(question=question).values_list("option3", flat=True)))[0])
+    option4 = options.append((list(Question.objects.filter(question=question).values_list("option4", flat=True)))[0])
     options = do_scramble(options)
-    answer = (list(Question.objects.filter(id=theid).values_list("answer", flat=True)))[0]
-    explanation = (list(Question.objects.filter(id=theid).values_list("explanation", flat=True)))[0]
+    answer = (list(Question.objects.filter(question=question).values_list("answer", flat=True)))[0]
+    explanation = (list(Question.objects.filter(question=question).values_list("explanation", flat=True)))[0]
     
     return render(
         request, 
         "digifootinfomiz_infomiz.html",
         {
-            'id': theid,
-            'current_question': current_question,
+            'question': question,
             'options': options,
-            'answer': answer,
-            'explanation': explanation,
+            'questions': questions,
         }
     )
 
+# Ajax request to check if user got answer correct or not and return the answer and explanation back
+# Ajax request to check if user got answer correct or not and return the answer and explanation back
 def check_answer(request):
     if request.method == 'POST':
         option_chosen = str(request.POST.get('option_chosen'))
-        answer = str(request.POST.get('answer'))
+        question = str(request.POST.get("question"))
+        answer = (list(Question.objects.filter(question=question).values_list("answer", flat=True)))[0]
+        explanation = str((list(Question.objects.filter(question=question).values_list("explanation", flat=True)))[0])
         
         username_verification = request.user.username
+        print(option_chosen)
+        print(answer)
         
         if option_chosen == answer:
             
@@ -76,11 +79,11 @@ def check_answer(request):
             user = BytecoinsUserList.objects.get(username=username_verification)
             bytecoins = user.bytecoins
             
-            explanation = "Correct! - " + str(request.POST.get('explanation'))
+            explanation = "Correct! - " + explanation
             
             
         else:
-            explanation = "Incorrect - " + str(request.POST.get('explanation'))
+            explanation = "Incorrect - " + explanation
         
         user = BytecoinsUserList.objects.get(username=username_verification)
         bytecoins = user.bytecoins
@@ -92,14 +95,17 @@ def check_answer(request):
         ids = do_scramble(ids)
         new_theid = ids[0]
         
-        new_question = (list(Question.objects.filter(id=new_theid).values_list("question", flat=True)))[0]
-        new_option1 = options.append(str((list(Question.objects.filter(id=new_theid).values_list("option1", flat=True)))[0]))
-        new_option2 = options.append(str((list(Question.objects.filter(id=new_theid).values_list("option2", flat=True)))[0]))
-        new_option3 = options.append(str((list(Question.objects.filter(id=new_theid).values_list("option3", flat=True)))[0]))
-        new_option4 = options.append(str((list(Question.objects.filter(id=new_theid).values_list("option4", flat=True)))[0]))
+        print(request.POST.get("questions_answered"))
+        print(request.POST.getlist("questions[]"))
+        new_question = ((request.POST.getlist("questions[]")))[int(request.POST.get("questions_answered"))]
+        print(new_question)
+        new_option1 = options.append((list(Question.objects.filter(question=new_question).values_list("option1", flat=True)))[0])
+        new_option2 = options.append((list(Question.objects.filter(question=new_question).values_list("option2", flat=True)))[0])
+        new_option3 = options.append((list(Question.objects.filter(question=new_question).values_list("option3", flat=True)))[0])
+        new_option4 = options.append((list(Question.objects.filter(question=new_question).values_list("option4", flat=True)))[0])
         new_options = do_scramble(options)
-        new_answer = (list(Question.objects.filter(id=new_theid).values_list("answer", flat=True)))[0]
-        new_explanation = (list(Question.objects.filter(id=new_theid).values_list("explanation", flat=True)))[0]
+        new_answer = (list(Question.objects.filter(question=new_question).values_list("answer", flat=True)))[0]
+        new_explanation = (list(Question.objects.filter(question=new_question).values_list("explanation", flat=True)))[0]
         
     return JsonResponse(
         {
