@@ -199,6 +199,11 @@
                 }
                 document.getElementById("ai_assistant_popup").appendChild(submit_message);
 
+                response_space = document.createElement("p");
+                response_space.innerText = "How can I help you?"
+                response_space.id = "response_space";
+                document.getElementById("ai_assistant_popup").appendChild(response_space)
+
                 toggle_on = 1;
                 
             } else if (toggle_on == 1) {
@@ -207,7 +212,23 @@
             }
             console.log(toggle_on);
             function ask_question(question) {
-                console.log(question)
+                $.ajax ({
+                    type: "POST",
+                    url: "{% url  'user_question' %}",
+                    data: {"question": question, "csrfmiddlewaretoken": "{{csrf_token}}"},
+                    datatype: "json",
+                    xhrFields: {
+                        onprogress: function (xhr) {
+                            var response = xhr.target.responseText;
+                            console.log(xhr);
+                            console.log(response);
+                                //aiResponseElement.html(function (i, oldHtml) {
+                                //return response;
+                            //});
+                            document.getElementById("response_space").innerHTML = response;
+                        },
+                    }
+                })
             }
         }
     </script>

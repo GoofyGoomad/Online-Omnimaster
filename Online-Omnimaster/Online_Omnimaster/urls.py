@@ -25,8 +25,10 @@ urlpatterns = [
     path('', include('home.urls')),
     path('bytecoin-shop/', include('shop.urls')),
     path('quests/', include("quests.urls")),
-    path('protecting-personal-information-online-infomiz/', include('PPIOInfomiz.urls')),
     path('', include('users.urls')),
+    path('ai-assistant', include('aiassistant.urls')),
+    
+    path('protecting-personal-information-online-infomiz/', include('PPIOInfomiz.urls')),
     path('password-cracker/', include('passwordcracker.urls')),
     path('fake-or-real-messages/', include("FORmessages.urls")),
     path("recommended-tools/", include("goodtools.urls")),

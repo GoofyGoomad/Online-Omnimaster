@@ -37,7 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    #'django_ai_assistant',
+    
+    'django_ai_assistant',
     
     # Essential apps
     'users', # Users app that creates accounts and lets the user login. It also manages profiles and the editing of profiles.
@@ -93,10 +94,10 @@ WSGI_APPLICATION = 'Online_Omnimaster.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/2.1/ref/settings/#databases
 DATABASES = {
-	    'default': {
-	        'ENGINE': 'django.db.backends.sqlite3',
-	        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
-	    }
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        }
 	}
 
 # Password validation
@@ -138,4 +139,6 @@ MEDIA_URL = '/media/'
 
 LOGIN_URL = "/login"
 
-OPEN_AI_API_KEY = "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"
+OLLAMA_BASE_URL = "http://192.168.4.166:11434"
+OLLAMA_DEFAULT_MODEL = "llama3.2"
+OLLAMA_TIMEOUT = 120
