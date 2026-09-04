@@ -4,8 +4,3 @@ pillow>=12.3.0
 ollama>=0.6.2
 httpx>=0.28.1
 djangorestframework>=3.18.0
-
-"""
-Setting up virtual enviornment learnt from - https://www.geeksforgeeks.org/python/setting-up-a-virtual-environment-in-django/
-Installing from requirements learnt from - https://www.geeksforgeeks.org/python/how-to-install-python-packages-with-requirements-txt/
-"""
