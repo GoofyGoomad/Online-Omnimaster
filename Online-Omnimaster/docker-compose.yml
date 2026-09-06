@@ -1,0 +1,8 @@
+services:
+  web:
+    working_dir: /online-omnimaster/
+    image: online-omnimaster
+    volumes:
+      - .:/online-omnimaster/
+    ports:
+      - "8000:8000"
