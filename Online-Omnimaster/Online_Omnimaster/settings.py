@@ -43,20 +43,23 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     
     # Essential apps
+    
+    'base', # 'Global' stuff for most of the other apps
     'users', # Users app that creates accounts and lets the user login. It also manages profiles and the editing of profiles.
     'home', # App for homepage
     'shop', # Shop where users can buy items for bytecoins
     'quests', # Place where users can see completed quests
     
     # Games the user will play
-    'passwordcracker',
-    'PPIOInfomiz', #PPIOInfomiz app added
-    'FORmessages',
-    'goodtools',
-    'goorno',
-    'digifootinfomiz',
-    'aiinfo',
-    'onlinetermsquiz',
+    
+    'passwordcracker', # Password cracker section
+    'PPIOInfomiz', # Protecting personal information infomiz section
+    'FORmessages', # Fake or real messages section
+    'goodtools', # Perfect tools for privacy section
+    'goorno', # Go or no messages section
+    'digifootinfomiz', # Digital footprint and reputation infomiz section
+    'aiinfo', # Threat of AI section
+    'onlinetermsquiz', # Online terms quiz section
 ]
 
 # Middleware framework
@@ -72,6 +75,7 @@ MIDDLEWARE = [
     "whitenoise.middleware.WhiteNoiseMiddleware",
 ]
 
+# Root url of django web app
 ROOT_URLCONF = 'Online_Omnimaster.urls'
 
 # Template configuration
@@ -93,6 +97,8 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'Online_Omnimaster.wsgi.application'
+
+# Set it is an asgi_application as this project is using Daphne
 ASGI_APPLICATION = "Online_Omnimaster.asgi.application"
 
 # Database
@@ -131,19 +137,19 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/2.1/howto/static-files/
-
-STATIC_URL = '/static/'
-#STATIC_ROOT = posixpath.join(*(BASE_DIR.split(os.path.sep) + ['static']))
-
-
-STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+"""
+BIG NOTE: static files need to be in an app directory, /static is used for the collectstatic command
+"""
+STATIC_ROOT = os.path.join((BASE_DIR), 'static')
 STATIC_URL = '/static/'
 
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_ROOT = os.path.join((BASE_DIR), 'media')
 MEDIA_URL = '/media/'
 
+# The login url is changed to mirror the actual login url
 LOGIN_URL = "/login"
 
+# Environment variables for integrating the external ollama AI app
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL")
 OLLAMA_DEFAULT_MODEL = os.getenv("OLLAMA_DEFAULT_MODEL")
 OLLAMA_TIMEOUT = os.getenv("OLLAMA_TIMEOUT")

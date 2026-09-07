@@ -2,6 +2,7 @@ from django.shortcuts import render
 from FORmessages.models import *
 from random import shuffle
 from django.contrib.auth.decorators import login_required
+from base.views import *
 
 # Information found from https://www.acma.gov.au/dealing-with-spam
 # Some ideas for fake messages borrowed from https://www.pandasecurity.com/en/mediacenter/spam-text-message-examples/
@@ -27,7 +28,8 @@ class Q:
 
 @login_required
 def FORmessages_home(request):
-    return render(request, "FORmessages_home.html")
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
+    return render(request, "FORmessages_home.html", index)
 
 def do_scramble(thing):
     thing = list(thing)
@@ -36,6 +38,8 @@ def do_scramble(thing):
 
 @login_required
 def FORmesages_game(request):
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
+    
     senders.clear()
     messages.clear()
     answers.clear()
@@ -62,4 +66,8 @@ def FORmesages_game(request):
         explanation = list(Message.objects.filter(id=item).values_list("explanation", flat=True))
         explanations.append(explanation[0])
     
-    return render(request, "FORmessages_game.html", {'senders': senders, 'messages': messages, 'answers': answers, 'explanations': explanations})
+    index["senders"] = senders
+    index["messages"] = messages
+    index["answers"] = answers
+    index["explanations"] = explanations
+    return render(request, "FORmessages_game.html", index)

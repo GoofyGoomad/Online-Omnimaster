@@ -18,11 +18,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from . import views
+import base
 
 urlpatterns = [
     path('admin/', admin.site.urls), # Admin url
     
     path('', include('home.urls')),
+    path('earn-bytecoins', base.views.earn_bytecoins, name = "earn_bytecoins"),
     path('bytecoin-shop/', include('shop.urls')),
     path('quests/', include("quests.urls")),
     path('', include('users.urls')),

@@ -8,6 +8,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 p, li { /* list-style-position: outside; is making sure text is aligned, dont change it */
+    text-align: left !important;
     margin-left: 3%;
     list-style-position: outside;
     color: lightgoldenrodyellow;
@@ -23,14 +24,11 @@ p, li { /* list-style-position: outside; is making sure text is aligned, dont ch
     overflow-wrap: break-word;
     word-break: break-all;
 }
-* {
-    text-align: left !important;
-}
 ul {
     text-align: left !important;
 }
 li {
-    text-align: center;
+    text-align: left !important;
     word-wrap: break-word;
 }
 a {

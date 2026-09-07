@@ -42,10 +42,34 @@
                 }
             });
         }
-        function UpdateBytecoins() {
+        function EarnBytecoins(added_bytecoins) {
             $.ajax ({
                 type: 'POST',
-            })
+                url: "{% url 'earn_bytecoins' %}",
+                data: {'added_bytecoins': added_bytecoins, 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                datatype: 'json',
+                success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
+                    document.getElementById("toast-text").innerHTML = (`+${(added_bytecoins).toString()}`);
+                    $(document.getElementById("bytecoins_shower")).text(response.bytecoins)
+                    var toastElList = [].slice.call(document.querySelectorAll('.toast'))
+                    var toastList = toastElList.map(function(toastEl) {
+                        return new bootstrap.Toast(toastEl)
+                    })
+                    toastList.forEach(toast => toast.show())
+                }
+            });
+        }
+        function OpenPopup(result, explanation) {
+            var answer_popup = new bootstrap.Modal(document.getElementById("answer_popup"));
+            
+            document.getElementById("close_button").onclick = function Close() {
+                answer_popup.hide();
+            }
+            document.getElementById("modal-title").innerText = result;
+            document.getElementById("modal-body-text").innerText = explanation;
+
+            answer_popup.show();
+            
         }
     </script>
     <style>
@@ -84,7 +108,8 @@
         */
         .navbar * {
             display: inline;
-            padding-left: 5px;
+            padding-left: 5px !important;
+            margin: 0 !important;
             color: indigo;
             font-family: Monaco, monospace;
             font-size: 110%;
@@ -162,6 +187,21 @@
             font-family: Monaco, monospace;
             font-size: 100%;
         }
+        #toast {
+            float: right;
+            position: absolute;
+            background-color: transparent;
+            top: 2em;
+            right: 1em;
+            margin-right: 10em;
+            font-size: 150%;
+            width: 4%;
+            color: green;
+        }
+        #toast > * {
+            color: lime;
+            background-color: transparent;
+        }
     </style>
     <!-- Bootstrap nav bar info from https://www.w3schools.com/bootstrap5/bootstrap_navbar.php -->
     {% block navbar %}
@@ -175,13 +215,34 @@
                     
                 </ul>
                 <ul class="nav navbar-nav navbar-right">
-                    <li><p class="bytecoins_shower" id='bytecoins_shower'>{{bytecoins}}</p><img src="/static/bytecoin.png"><p>Bytecoins</p></li>
-                    <li><a class="navbar-text" href="{% url "my_profile" request.user.username %}"><h4>Profile</h4></a></li>
+                    <li><p class="bytecoins_shower" id='bytecoins_shower' style="font-size: 115%;">{{bytecoins}}</p><img src="/static/bytecoin.png" style="margin-bottom: 5px;"><p>Bytecoins</p></li>
+                    
+                    <li><a class="navbar-text" href="{% url "my_profile" request.user.username %}"><h4>My Profile</h4></a></li>
                     <li><img src="{{profile_picture}}"></li>
                 </ul>  
             </div>
         </nav>
     {% endblock %}
+    <div class="modal fade" id="answer_popup" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 id="modal-title" class="modal-title"></h4>
+                </div>
+                <div class="modal-body">
+                    <p id="modal-body-text"></p>
+                </div>
+                <div class="modal-footer">
+                    <button id="close_button" type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="toast" class="toast">
+        <div class="toast-header">
+            <strong id="toast-text" class="me-auto"></strong>
+        </div>
+    </div>
     <br>
     <br>
     <br>
@@ -255,4 +316,5 @@
     Making chat button position consistent when scrolling found from - https://stackoverflow.com/a/18746597
     Using JS to make html elements learnt from - https://www.w3schools.com/jsref/dom_obj_text.asp
     Overflow propery info from - https://www.w3schools.com/css/css_overflow.asp
+    Toasts code from - https://www.w3schools.com/bootstrap5/bootstrap_toast.php
 -->

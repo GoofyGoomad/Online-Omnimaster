@@ -4,12 +4,14 @@ from random import shuffle
 from django.http import JsonResponse
 from users.models import *
 from django.contrib.auth.decorators import login_required
+from base.views import *
 
 options = []
 
 @login_required
 def digifootinfomiz_home(request):
-    return render(request, "digifootinfomiz_home.html")
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
+    return render(request, "digifootinfomiz_home.html", index)
 
 def do_scramble(thing):
     thing = list(thing)
@@ -18,6 +20,8 @@ def do_scramble(thing):
 
 @login_required
 def digifootinfomiz_infomiz(request):
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
+    
     options = []
     options.clear()
     
@@ -33,14 +37,14 @@ def digifootinfomiz_infomiz(request):
     answer = (list(Question.objects.filter(question=question).values_list("answer", flat=True)))[0]
     explanation = (list(Question.objects.filter(question=question).values_list("explanation", flat=True)))[0]
     
+    index["question"] = question
+    index ["options"] = options
+    index["questions"] = questions
+    
     return render(
         request, 
         "digifootinfomiz_infomiz.html",
-        {
-            'question': question,
-            'options': options,
-            'questions': questions,
-        }
+        index,
     )
 
 # Ajax request to check if user got answer correct or not and return the answer and explanation back
@@ -79,11 +83,10 @@ def check_answer(request):
             user = BytecoinsUserList.objects.get(username=username_verification)
             bytecoins = user.bytecoins
             
-            explanation = "Correct! - " + explanation
-            
+            result = "Correct!"
             
         else:
-            explanation = "Incorrect - " + explanation
+            result = "Incorrect"
         
         user = BytecoinsUserList.objects.get(username=username_verification)
         bytecoins = user.bytecoins
@@ -109,6 +112,7 @@ def check_answer(request):
         
     return JsonResponse(
         {
+            'result': result,
             'explanation': explanation,
             'bytecoins': bytecoins,
             'new_question': new_question,

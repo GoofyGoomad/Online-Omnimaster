@@ -10,19 +10,17 @@ from django.contrib.auth.models import User
 from django.http import JsonResponse
 from PPIOInfomiz.models import *
 from random import shuffle
+from base.views import *
 
 @login_required
 def PPIOInfomiz_home(request):
-
-    username_verification = request.user.username 
-    #request.POST.get('username')
-    user = BytecoinsUserList.objects.get(username=username_verification)
-    username = user.username
-    bytecoins = user.bytecoins
-    return render(request, 'ppioinfomiz_home.html', {'bytecoins': bytecoins, 'username': username})
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
+    return render(request, 'ppioinfomiz_home.html', index)
 
 @login_required
 def PPIOInfomiz_quiz(request):
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
+    
     options = []
     options.clear()
     
@@ -42,15 +40,14 @@ def PPIOInfomiz_quiz(request):
     answer = (list(Question.objects.filter(question=question).values_list("answer", flat=True)))[0]
     explanation = (list(Question.objects.filter(question=question).values_list("explanation", flat=True)))[0]
     
+    index["id"] = theid
+    index["question"] = question
+    index["options"] = options
+    index["questions"] = questions
     return render(
         request, 
         "ppioinfomiz_quiz.html",
-        {
-            'id': theid,
-            'question': question,
-            'options': options,
-            'questions': questions,
-        }
+        index,
     )
 
 def do_scramble(thing):

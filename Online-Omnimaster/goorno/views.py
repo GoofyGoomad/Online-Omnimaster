@@ -5,6 +5,7 @@ from django.http import JsonResponse
 from users.models import *
 from goorno.models import *
 from django.contrib.auth.decorators import login_required
+from base.views import *
 
 filler_texts = []
 answers = []
@@ -30,6 +31,7 @@ class W:
 
 @login_required
 def goorno_home(request):
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
     return render(request, "goorno_home.html")
 
 def do_scramble(thing):
@@ -41,6 +43,8 @@ def do_scramble(thing):
 def goorno_game(request):
     filler_texts.clear()
     answers.clear()
+    
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
     
     # Get all values in the SQL column 'group'
     groups = WebsitesForGame.objects.values_list("group", flat=True)
@@ -64,17 +68,17 @@ def goorno_game(request):
     filler_text = filler_texts[0]
     print(filler_text)
     
+    index["current_group"] = current_group
+    index["searches"] = searches
+    index["current_search"] = current_search
+    index["urls"] = urls
+    index["filler_text"] = filler_text
+    index["answers"] = answers
+    
     return render(
         request, 
         "goorno_game.html",
-        {
-            'current_group': current_group,
-            'searches': searches,
-            'current_search': current_search,
-            'urls': urls,
-            'filler_text': filler_text,
-            'answers': answers,
-        }
+        index,
     )
 
 def game_correct(request):
@@ -92,7 +96,10 @@ def game_correct(request):
     
         x.delete()
     
-    return render(request, 'game_correct.html', {'message': message})
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
+    index["message"] = message
+    
+    return render(request, 'game_correct.html', index)
 
 def game_wrong(request):
     try:
@@ -109,7 +116,9 @@ def game_wrong(request):
     
         x.delete()
     
-    return render(request, 'game_wrong.html', {'message': message})
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
+    index["message"] = message
+    return render(request, 'game_wrong.html', index)
 
 def RedirectionChecker(request):
     username_verification = request.user.username

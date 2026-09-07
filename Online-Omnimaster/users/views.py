@@ -9,17 +9,20 @@ import users.forms as f
 from json import dumps
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
+from base.views import *
 
 #Big thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/user-authentication-system-using-django/ for user login and registration
 
 #View for login page
 def sign_in(request):
     if request.method == 'GET':
-        #print('this ran')
+        index, bytecoins, username, profile_picture = basic_view(request.user.username)
         
         form = f.LoginForm()
+        index["form"] = form
+        
         if request.user.is_authenticated:
-            return render(request, 'users_login.html', {'form': form})
+            return render(request, 'users_login.html', index)
         else:
             return render(request, "alt_login.html", {'form': form})
 
@@ -49,10 +52,13 @@ def sign_in(request):
 def register(request):
     if request.method == 'GET':
         print('this ran')
+        
+        index, bytecoins, username, profile_picture = basic_view(request.user.username)
         form = f.RegisterForm()
+        index["form"] = form
         
         if request.user.is_authenticated:
-            return render(request, 'users_register.html', {'form': form})
+            return render(request, 'users_register.html', index)
         else:
             return render(request, 'alt_register.html', {'form': form})
 
@@ -118,6 +124,8 @@ def my_profile(request, username):
     themes = ["Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"]
     nicknames = ["Supporter", "Noob", "Gamer", "Hacker", "Emperor", "Programmer", "Linux User", "The Greatest", "Unicorn", "The Admin"]
     
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
+    
     username_verification = request.user.username
     
     theuser = BytecoinsUserList.objects.get(username=username_verification)
@@ -127,7 +135,7 @@ def my_profile(request, username):
     
     user_profile = UserProfile.objects.get(username=username_verification)
     
-    profile_picture = user_profile.profile_picture
+    #profile_picture = user_profile.profile_picture
     prestige_medals = shop_items.prestige_medals
     if (int(user_profile.current_title) + 1) == 0:
         current_title = ""
@@ -144,11 +152,9 @@ def my_profile(request, username):
     else:
         current_nickname = nicknames[user_profile.current_nickname]
     
-    profile_picture = "/media/default_profile_picture.png"
-    
     print(user_profile.current_nickname)
     
-    return render(request, "my_profile.html", {'username': username_verification, 'bytecoins': bytecoins, 'prestige_medals': prestige_medals, 'profile_picture': profile_picture, 'current_title': current_title, 'current_theme': current_theme, 'current_nickname': current_nickname})
+    return render(request, "my_profile.html", {'bytecoins': bytecoins, 'profile_picture': profile_picture, 'username': username_verification, 'bytecoins': bytecoins, 'prestige_medals': prestige_medals, 'current_title': current_title, 'current_theme': current_theme, 'current_nickname': current_nickname})
 
 @login_required
 def edit_profile(request):
@@ -160,6 +166,7 @@ def edit_profile(request):
     purchased_nickname_ids.clear()
     
     username_verification = request.user.username
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
     
     titles = ["I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"]
     themes = ["Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"]
@@ -202,7 +209,7 @@ def edit_profile(request):
     current_nickname = nicknames[user_profile.current_nickname]
     
     
-    return render(request, "edit_profile.html", {'current_title': current_title, 'current_title_id': current_title_id, 'current_theme': current_theme, 'current_theme_id': current_theme_id, 'current_nickname': current_nickname, 'current_nickname_id': current_nickname_id, 'titles': titles, 'purchased_titles': purchased_titles, 'purchased_title_ids': purchased_title_ids, 'purchased_themes': purchased_themes, 'purchased_nicknames': purchased_nicknames})
+    return render(request, "edit_profile.html", {'profile_picture': profile_picture, 'bytecoins': bytecoins, 'username': username, 'current_title': current_title, 'current_title_id': current_title_id, 'current_theme': current_theme, 'current_theme_id': current_theme_id, 'current_nickname': current_nickname, 'current_nickname_id': current_nickname_id, 'titles': titles, 'purchased_titles': purchased_titles, 'purchased_title_ids': purchased_title_ids, 'purchased_themes': purchased_themes, 'purchased_nicknames': purchased_nicknames})
 
 def equip_item(request):
     if request.method == "POST":

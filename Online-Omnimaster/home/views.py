@@ -7,25 +7,21 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from home.root import *
+from base.views import *
+
 from django.http import JsonResponse
 
 def homepage(request): #Add homepage.html as a view for the web app
     if request.user.is_authenticated:
-        userusername = request.user.username
-        bytecoins, username, profile_picture = basic_view(userusername)
+        index, bytecoins, username, profile_picture = basic_view(request.user.username)
         
-        profile_picture = "/static/default_profile_picture.png"
-        #username_verification = request.user.username 
-        #request.POST.get('username')
         """
         #Use this to reset bytecoins or if bytecoins breaks for whatever reason
         UsersBytecoins = BytecoinsUserList(username=username_verification, bytecoins=0)
         UsersBytecoins.save()
         """
-        #user = BytecoinsUserList.objects.get(username=username_verification)
-        #bytecoins = user.bytecoins
-        return render(request, 'homepage.html', {'bytecoins': bytecoins, 'profile_picture': profile_picture})
+        
+        return render(request, 'homepage.html', index)
     else:
         return redirect("alt_homepage")
 

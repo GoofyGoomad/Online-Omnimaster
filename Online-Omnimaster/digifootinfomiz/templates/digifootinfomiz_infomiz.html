@@ -34,7 +34,7 @@
                 margin-left: auto;
             }
         </style>
-        
+        <link rel="stylesheet" href="/static/web-game.css">
         <div id="game-content" style="margin: 80px; font-family: Monaco, monospace;">
             <h4 id="score" style="float: right; color: lightskyblue;">0 out of 8 correct</h4>
             <br>
@@ -97,16 +97,17 @@
                             datatype: 'json',
                             success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
                                 
-                                alert(response.explanation);
+                                OpenPopup(response.result, response.explanation);
                                 NewQuestion(response.new_question, response.new_options);
                                 
                                 score_html = document.getElementById("score");
-                                for (letter of response.explanation) {
+                                for (letter of response.result) {
                                     console.log(letter)
                                     if (letter == "C") {
                                         console.log("this ran")
                                         correct += 1;
                                         score_html.innerHTML = `${correct} out of 8 correct.`;
+                                        EarnBytecoins(5)
                                     } else if (letter == "I") {
                                         score_html.innerHTML = `${correct} out of 8 correct.`;
                                     }

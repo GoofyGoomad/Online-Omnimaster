@@ -4,6 +4,7 @@ from random import shuffle
 from django.http import JsonResponse
 from users.models import *
 from django.contrib.auth.decorators import login_required
+from base.views import *
 
 @login_required
 def otq_home(request):
@@ -32,13 +33,14 @@ def otq_quiz(request):
     options = do_scramble(options)
     answer = (list(QuizQuestion.objects.filter(id=theid).values_list("answer", flat=True)))[0]
     
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
+    index["current_question"] = current_question
+    index["options"] = options
+    
     return render(
         request,
         "otq_quiz.html",
-        {
-            "current_question": current_question,
-            "options": options,
-        }
+        index,
     )
 
 def check_otq_answer(request):
