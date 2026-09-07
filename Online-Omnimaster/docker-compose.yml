@@ -1,8 +1,8 @@
 services:
   web:
-    working_dir: /online-omnimaster/
-    image: online-omnimaster
+    working_dir: "/online-omnimaster/"
     volumes:
-      - ./:/online-omnimaster
+      - ".:/online-omnimaster:z"
     ports:
       - "8000:8000"
+    image: "docker.io/goofygoomad/online-omnimaster:v0.9"
