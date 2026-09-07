@@ -12,8 +12,6 @@ COPY . /online-omnimaster/
 RUN pip install --upgrade pip
 RUN pip install --no-cache-dir -r requirements.txt
 
-#RUN cd Online-Omnimaster/Online-Omnimaster && daphne Online_Omnimaster.asgi:application
 EXPOSE 8000
 
 CMD ["daphne", "Online_Omnimaster.asgi:application", "--bind", "0.0.0.0"]
-#CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
