@@ -1,0 +1,64 @@
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    text-indent: 2rem;
+    /* text-align: justify; */
+    color: lightgoldenrodyellow;
+    font-family: "Dongle", sans-serif;
+    font-size: 60px;
+}
+
+p, li { /* list-style-position: outside; is making sure text is aligned, dont change it */
+    margin-left: 3%;
+    list-style-position: outside;
+    color: lightgoldenrodyellow;
+    font-family: "Dongle", sans-serif;
+    font-size: 40px;
+}
+
+.information-content {
+    display: block;
+    text-align: left !important;
+}
+.information-content > li {
+    overflow-wrap: break-word;
+    word-break: break-all;
+}
+* {
+    text-align: left !important;
+}
+ul {
+    text-align: left !important;
+}
+li {
+    text-align: center;
+    word-wrap: break-word;
+}
+a {
+    display: inline;
+}
+h1 {
+    font-size: 100px !important;
+
+    text-align: center !important;
+}
+h2 {
+    font-size: 80px;
+}
+.game-subtitle {
+    font-size: 40px;
+}
+.start_game {
+    display: block;
+    margin: auto;
+    background-color: rgb(61, 61, 61);
+    justify-content: center;
+    align-items: center;
+    width: 600px;
+    height: 100px;
+    color: rgb(0, 235, 35);
+    font-family: "Andale Mono", monospace;
+    font-size: x-large;
+    text-align: center;
+    border: 5px solid #000
+    
+}

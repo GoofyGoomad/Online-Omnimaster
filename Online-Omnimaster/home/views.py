@@ -15,7 +15,7 @@ def homepage(request): #Add homepage.html as a view for the web app
         userusername = request.user.username
         bytecoins, username, profile_picture = basic_view(userusername)
         
-        profile_picture = "/media/default_profile_picture.png"
+        profile_picture = "/static/default_profile_picture.png"
         #username_verification = request.user.username 
         #request.POST.get('username')
         """

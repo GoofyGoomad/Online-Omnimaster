@@ -1,8 +1,21 @@
 services:
-  web:
+  ollama:
+    image:
+      "docker.io/ollama/ollama:latest"
+    container_name:
+      "ollama"
+    ports:
+      - "0.0.0.0:11434:11434"
+    volumes:
+      - "./ollama-data:/root/.ollama:z"
+  online-omnimaster:
+    container_name:
+      "online-omnimaster"
     working_dir: "/online-omnimaster/"
     volumes:
-      - ".:/online-omnimaster:z"
+      - "./:/online-omnimaster:z"
+      - "./ollama-data:/root/.ollama:z"
     ports:
-      - "8000:8000"
-    image: "docker.io/goofygoomad/online-omnimaster:v0.9"
+      - "0.0.0.0:8000:8000"
+    image: 
+      "docker.io/goofygoomad/online-omnimaster:v0.9"
