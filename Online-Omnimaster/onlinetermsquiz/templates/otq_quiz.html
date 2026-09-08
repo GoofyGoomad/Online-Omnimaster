@@ -39,7 +39,7 @@
                         $.ajax ({
                             type: 'POST',
                             url: "{% url 'check_otq_answer' %}",
-                            data: {'option_chosen': option_chosen, 'question': question, 'score': score, 'added_bytecoins': '10', 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                            data: {'option_chosen': option_chosen, 'question': question, 'score': score, 'added_bytecoins': '5', 'csrfmiddlewaretoken': '{{csrf_token}}'},
                             datatype: 'json',
                             success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
                                 alert(response.explanation);

@@ -14,6 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dongle&family=Mukta+Malar:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
 </head>
 <body>
     <script>
@@ -28,9 +29,24 @@
                     console.log("Congratulations! You got the achievement and are also technically inclined!")
                     console.log(achievement_id)
                     $(document.getElementById(achievement_id)).css("display", "none");
+                    EarnBytecoins(20)
                 }
             });
         }
+        function CheckAchievementStatus(id, achievement) {
+            $.ajax ({
+                type: 'POST',
+                url: "{% url 'check_achievement_status' %}",
+                data: {'achievement': achievement, 'csrfmiddlewaretoken': '{{csrf_token}}'},
+                datatype: 'json',
+                success: function(response) {
+                    if (response.status == "True") {
+                        document.getElementById(id).remove()
+                    }
+                }
+            })
+        }
+        // Achievement complete function for the games
         function AchievementCompleted(model_id) {
             $.ajax ({
                 type: 'POST',
@@ -39,6 +55,7 @@
                 datatype: 'json',
                 success: function(response) { // Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
                     console.log("Congratulations! You got the achievement and are also technically inclined!")
+                    EarnBytecoins(20)
                 }
             });
         }
@@ -98,7 +115,6 @@
             border: 3px solid #000; /* Optional: Add border for visibility */
             justify-content: space-between;
             background-color: cornflowerblue !important;
-
         }
         /*
         Figured out how to give elements in a div css with:
@@ -191,8 +207,8 @@
             float: right;
             position: absolute;
             background-color: transparent;
-            top: 2em;
-            right: 1em;
+            top: 7%;
+            right: 10%;
             margin-right: 10em;
             font-size: 150%;
             width: 4%;
@@ -212,7 +228,6 @@
                     <li><a href="/"><h4>Home</h4></a></li>
                     <li><a href="{% url "quests_main" %}"><h4>Quests</h4></a></li>
                     <li><a href="{% url "shop_main" %}"><h4>Shop</h4></a></li>
-                    
                 </ul>
                 <ul class="nav navbar-nav navbar-right">
                     <li><p class="bytecoins_shower" id='bytecoins_shower' style="font-size: 115%;">{{bytecoins}}</p><img src="/static/bytecoin.png" style="margin-bottom: 5px;"><p>Bytecoins</p></li>

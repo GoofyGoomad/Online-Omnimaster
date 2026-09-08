@@ -134,7 +134,7 @@ def RedirectionChecker(request):
     if answer == "True":
         fake_bytecoins = str(bytecoins)
         fake_bytecoins = int(fake_bytecoins)
-        fake_bytecoins += 10
+        fake_bytecoins += 5
         print(fake_bytecoins)
         fake_bytecoins = str(fake_bytecoins)
         bytecoinslist.bytecoins = fake_bytecoins

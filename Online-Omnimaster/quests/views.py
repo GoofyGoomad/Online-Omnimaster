@@ -33,6 +33,6 @@ def quests_main(request):
     print(safe_quests_completed)
     index, bytecoins, username, profile_picture = basic_view(request.user.username)
     index["quests"] = quests
-    index["quests_completed"] = quests_completed
+    index["quests_completed"] = safe_quests_completed
     
     return render(request, "quests_main.html", index)

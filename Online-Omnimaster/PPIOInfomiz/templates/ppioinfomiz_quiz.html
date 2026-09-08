@@ -97,7 +97,7 @@
                             datatype: 'json',
                             success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
                                 
-                                alert(response.explanation);
+                                OpenPopup(response.result, response.explanation);
                                 NewQuestion(response.new_question, response.new_options);
                                 
                                 score_html = document.getElementById("score");
@@ -107,6 +107,7 @@
                                         console.log("this ran")
                                         correct += 1;
                                         score_html.innerHTML = `${correct} out of 8 correct.`;
+                                        EarnBytecoins(5)
                                     } else if (letter == "I") {
                                         score_html.innerHTML = `${correct} out of 8 correct.`;
                                     }

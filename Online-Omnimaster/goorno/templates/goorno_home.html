@@ -14,5 +14,8 @@
         <p>This game will help train you to see such fake links</p>
 
         <button id="goorno_read_achievement" class="achievement_button" onclick="InfoAchievementCompleted('go_or_no_read', this.id)"><strong>Claim Go or No Websites Game Read Achievement</strong></button>
+        <script>
+            CheckAchievementStatus("goorno_read_achievement", "go_or_no_read")
+        </script>
         <a href = "{% url 'goorno_game' %}"><button class="start_game">Start Game</button></a>
     {% endblock %}

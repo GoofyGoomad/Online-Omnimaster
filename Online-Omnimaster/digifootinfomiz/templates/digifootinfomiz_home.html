@@ -47,5 +47,8 @@
             }
         </style>
         <button id="digifootinfomiz_read_achievement" class="achievement_button" onclick="InfoAchievementCompleted('digifoot_read', this.id)"><strong>Claim Digital Footprint and Reputation Infomiz Read Achievement</strong></button>
+        <script>
+            CheckAchievementStatus("digifootinfomiz_read_achievement", "digifoot_read")
+        </script>
         <a href="{% url 'digifootinfomiz_infomiz' %}"><button class="start_digifootinfomiz">Start Infomiz</button></a>
     {% endblock %}

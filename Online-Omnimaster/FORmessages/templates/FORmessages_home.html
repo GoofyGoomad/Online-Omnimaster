@@ -42,7 +42,9 @@
         </div>
         
         <button id="fake_or_real_read_achievement" class="achievement_button" onclick="InfoAchievementCompleted('fake_or_real_read', this.id)"><strong>Claim Fake or Real Messages Read Achievement</strong></button>
-
+        <script>
+            CheckAchievementStatus("fake_or_real_read_achievement", "fake_or_real_read")
+        </script>
         <a href="{% url 'FORmessages_game' %}"><button class="start_game">Start the game!</button><a>
     {% endblock %}
 <!-- Loading static CSS learnt from https://www.w3schools.com/django/django_add_css_file_global.php -->

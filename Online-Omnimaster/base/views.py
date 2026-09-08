@@ -2,22 +2,37 @@ from django.contrib.auth.models import User
 from users.models import *
 from django.http import JsonResponse
 
+"""
+ONLY USED FOR GLOBAL VIEWS
+"""
+
 # Grabs basic information used to correctly render most of the webpages
 def basic_view(username_verification):
     # Grab data from database
-    username_verification = username_verification
-    user = BytecoinsUserList.objects.get(username=username_verification)
-    bytecoins = user.bytecoins
-    username = user.username
-    user_profile = UserProfile.objects.get(username=username_verification)
+    try:
+        username_verification = username_verification
+        user = BytecoinsUserList.objects.get(username=username_verification)
+        bytecoins = user.bytecoins
+        username = user.username
+        user_profile = UserProfile.objects.get(username=username_verification)
+        
+        # Change this when profile changing is implemented
+        profile_picture = user_profile.profile_picture
+        
+        profile_picture = "/static/default_profile_picture.png"
     
-    # Change this when profile changing is implemented
-    profile_picture = user_profile.profile_picture
-    profile_picture = "/static/default_profile_picture.png"
-    
-    index = {'bytecoins': bytecoins, 'username':username, 'profile_picture': profile_picture}
-    
-    return index, bytecoins, username, profile_picture
+        index = {'bytecoins': bytecoins, 'username':username, 'profile_picture': profile_picture}
+        
+        return index, bytecoins, username, profile_picture
+    except:
+        print("The admin has arrived...")
+        index = {}
+        bytecoins = 9999
+        username = "admin"
+        profile_picture = "/static/default_profile_picture.png"
+        
+        return index, bytecoins, username, profile_picture
+
 def earn_bytecoins(request):
     if request.method == 'POST':
         add_bytecoins = int(request.POST.get('added_bytecoins'))
@@ -43,3 +58,28 @@ def earn_bytecoins(request):
         bytecoins = user.bytecoins
         
         return JsonResponse({'bytecoins': bytecoins})
+
+def claim_bytecoins(request):
+    if request.method == 'POST':
+        username_verification = request.user.username
+        model_id = str(request.POST.get('model_id'))
+        print(model_id)
+        
+        achievements = QuestsCompleted.objects.get(username=username_verification)
+        print(str(achievements))
+        
+        setattr(achievements, model_id, True)
+        achievements.save()
+        
+        message = f"{model_id} Completed!"
+        
+        return JsonResponse({'message': message})
+
+def check_achievement_status(request):
+    if request.method == 'POST':
+        achievement = str(request.POST.get('achievement'))
+        quests_completed = QuestsCompleted.objects.get(username=request.user.username)
+        status = str(getattr(quests_completed, achievement))
+        print(achievement)
+        print(status)
+        return JsonResponse({'status': status})

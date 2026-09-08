@@ -39,5 +39,6 @@ urlpatterns = [
     path('ai-threat-information/', include("aiinfo.urls")),
     path("online-terms-quiz/", include("onlinetermsquiz.urls")),
     
-    path('claim-bytecoins', views.claim_bytecoins, name = "claim_bytecoins"),
+    path('claim-bytecoins', base.views.claim_bytecoins, name = "claim_bytecoins"),
+    path('check-achievement-status', base.views.check_achievement_status, name = "check_achievement_status")
 ]
