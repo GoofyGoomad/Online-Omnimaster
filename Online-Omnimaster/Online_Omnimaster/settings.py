@@ -26,7 +26,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv("DEBUG")
+DEBUG = False
 
 ALLOWED_HOSTS = ['*', '0.0.0.0', 'localhost', '127.0.0.1']
 
@@ -153,3 +153,6 @@ LOGIN_URL = "/login"
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL")
 OLLAMA_DEFAULT_MODEL = os.getenv("OLLAMA_DEFAULT_MODEL")
 OLLAMA_TIMEOUT = os.getenv("OLLAMA_TIMEOUT")
+
+NO_PROXY = "localhost", "127.0.0.1"
+HTTP_PROXY = []

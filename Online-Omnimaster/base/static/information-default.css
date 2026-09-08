@@ -5,6 +5,7 @@ h1, h2, h3, h4, h5, h6 {
     color: lightgoldenrodyellow;
     font-family: "Dongle", sans-serif;
     font-size: 60px;
+    font-weight: bold;
 }
 
 p, li { /* list-style-position: outside; is making sure text is aligned, dont change it */
@@ -33,6 +34,7 @@ li {
 }
 a {
     display: inline;
+    color: aqua !important;
 }
 h1 {
     font-size: 100px !important;

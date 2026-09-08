@@ -5,7 +5,7 @@ services:
     container_name:
       "ollama"
     ports:
-      - "0.0.0.0:11434:11434"
+      - "localhost:11434:11434"
     volumes:
       - "./ollama-data:/root/.ollama:z"
   online-omnimaster:
@@ -18,4 +18,4 @@ services:
     ports:
       - "0.0.0.0:8000:8000"
     image: 
-      "docker.io/goofygoomad/online-omnimaster:v0.9"
+      "docker.io/goofygoomad/online-omnimaster:v0.95.1"
