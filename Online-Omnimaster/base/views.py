@@ -72,8 +72,12 @@ def claim_bytecoins(request):
         achievements.save()
         
         message = f"{model_id} Completed!"
+        if str(getattr(achievements, model_id)) == "True":
+            already_achieved = "yes"
+        else:
+            already_achieved = "no"
         
-        return JsonResponse({'message': message})
+        return JsonResponse({'message': message, 'already_achieved': already_achieved})
 
 def check_achievement_status(request):
     if request.method == 'POST':

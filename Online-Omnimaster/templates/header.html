@@ -41,6 +41,7 @@
                 datatype: 'json',
                 success: function(response) {
                     if (response.status == "True") {
+                        console.log(id)
                         document.getElementById(id).remove()
                     }
                 }
@@ -86,7 +87,6 @@
             document.getElementById("modal-body-text").innerText = explanation;
 
             answer_popup.show();
-            
         }
     </script>
     <style>
@@ -129,6 +129,11 @@
             color: indigo;
             font-family: Monaco, monospace;
             font-size: 110%;
+            font-weight: normal !important;
+        }
+        .navbar a {
+            text-decoration-line: overline;
+            text-decoration-color: indigo;
         }
         .navbar img {
             display: inline;
@@ -181,27 +186,44 @@
         }
         #ai_assistant_popup > #response_space {
             color: ghostwhite;
-            height: 90%;
+            height: 33em;
             padding: 10px;
             overflow: scroll !important;
             font-family: Monaco, monospace;
             font-size: 100%;
         }
         #toast {
-            float: right;
-            position: absolute;
-            background-color: transparent;
-            top: 7%;
-            right: 10%;
-            margin-right: 10em;
-            font-size: 150%;
-            width: 4%;
-            color: green;
+            float: right !important;
+            position: fixed !important;
+            background-color: transparent !important;
+            top: 7% !important;
+            right: 10% !important;
+            margin-right: 10em !important;
+            font-size: 150% !important;
+            width: 4% !important;
+            color: green !important;
+            z-index: 1000 !important;
         }
         #toast > * {
             color: lime;
             background-color: transparent;
         }
+        .achievement_button {
+            display: block;
+            margin: auto;
+            background-color: rgb(61, 61, 61);
+            justify-content: center;
+            align-items: center;
+            width: 30%;
+            height: 50%;
+            margin-bottom: 10px;
+            color: dodgerblue;
+            font-family: "Mukta Malar", sans-serif;
+            font-size: x-large;
+            text-align: center;
+            border: 5px solid #000;
+        }
+
     </style>
     <!-- Bootstrap nav bar info from https://www.w3schools.com/bootstrap5/bootstrap_navbar.php -->
     {% block navbar %}
@@ -238,7 +260,7 @@
         </div>
     </div>
     <div id="toast" class="toast">
-        <div class="toast-header">
+        <div id="toast-title" class="toast-header">
             <strong id="toast-text" class="me-auto"></strong>
         </div>
     </div>
@@ -265,6 +287,7 @@
                 submit_message.innerHTML = "Ask"
                 submit_message.id = "submit_message";
                 submit_message.onclick = function ask() {
+                    console.log(user_input.value)
                     ask_question((user_input.value).toString());
                 }
                 document.getElementById("ai_assistant_popup").appendChild(submit_message);
@@ -283,18 +306,16 @@
             console.log(toggle_on);
             function ask_question(question) {
                 $.ajax ({
-                    type: "GET",
+                    type: "POST",
                     url: "{% url  'user_question' %}",
                     data: {"question": question, "csrfmiddlewaretoken": "{{csrf_token}}"},
                     datatype: "json",
                     xhrFields: {
-                        onprogress: function (xhr) {
+                        onprogress: function(xhr) {
                             var response = xhr.target.responseText;
-                            
-                            console.log(xhr);
-                            console.log(response);
-
-                            document.getElementById("response_space").innerHTML = response;
+                            console.log(response)
+                            //document.getElementById("response_space").innerHTML = response;
+                            $(document.getElementById("response_space")).text(response)
                         },
                     }
                 })

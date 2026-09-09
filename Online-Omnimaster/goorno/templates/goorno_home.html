@@ -2,8 +2,8 @@
     {% block title %}Go or No Website Game Homepage{% endblock %}
 
     {% block content %}
-        <link rel="stylesheet" href="/static/information-default.css">
-
+        <link rel="stylesheet" type="text/css" href="/static/information-default.css">
+    <div class="container-lg">
         <h1>Go or No Game Guide</h1>
         <p>Another important skill to safe online is checking whether the URL of a website is legitimate or not.</p>
         <p style="display: inline-block;">Even with reliable DNS (See <a href="{% url "goodtools_home" %}">recommended tools</a>) and the modern internet, double checking the URL is still an important skill to learn</p>
@@ -13,9 +13,10 @@
         <p>Phishing links (Fake links to trick you into entering your data) do things like these to get your personal information</p>
         <p>This game will help train you to see such fake links</p>
 
-        <button id="goorno_read_achievement" class="achievement_button" onclick="InfoAchievementCompleted('go_or_no_read', this.id)"><strong>Claim Go or No Websites Game Read Achievement</strong></button>
+        <button class="achievement_button" id="goorno_read_achievement" onclick="InfoAchievementCompleted('go_or_no_read', this.id)"><strong>Claim Go or No Websites Game Read Achievement</strong></button>
         <script>
             CheckAchievementStatus("goorno_read_achievement", "go_or_no_read")
         </script>
         <a href = "{% url 'goorno_game' %}"><button class="start_game">Start Game</button></a>
+    </div>
     {% endblock %}

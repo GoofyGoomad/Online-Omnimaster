@@ -23,8 +23,7 @@
                 color: lightgoldenrodyellow;
                 border: 5px solid blue;
                 text-align: center;
-                place-items: center
-                display: inline-block;
+                place-items: center;
                 padding: 10px;
                 margin: auto;
             }
@@ -32,6 +31,28 @@
                 float: none;
                 margin-right: auto;
                 margin-left: auto;
+            }
+            #congrats_message {
+                margin: 20px;
+                font-family: Monaco, monospace;
+                font-size: 200%;
+                color: lime;
+                text-align: center;
+            }
+            #exit_button {
+                display: block;
+                margin: auto;
+                background-color: rgb(61, 61, 61);
+                justify-content: center;
+                align-items: center;
+                width: 50%;
+                height: 70%;
+                margin-bottom: 10px;
+                color: dodgerblue;
+                font-family: Monaco, sans-serif;
+                font-size: x-large;
+                text-align: center;
+                border: 5px solid #000;
             }
         </style>
         
@@ -46,7 +67,7 @@
                 <p id="3"></p>
                 <p id="4"></p>
                 <script>
-                    questions_answered = 0;
+                    questions_answered = 7;
                     correct = 0;
                     questions = {{questions|safe}};
                     console.log(questions)
@@ -74,15 +95,7 @@
                             option_html.className = "answer_button";
                             option_html.onclick = function checkAns() {
                                 questions_answered += 1;
-                                if (questions_answered >= 8) {
-                                    document.getElementById("game-content").remove();
-                                    congrats_message = document.createElement("p");
-                                    congrats_message.id = "congrats_message";
-                                    congrats_message.innerText = `Congratulations on finishing the test. You got ${correct} out of 8 correct`;
-                                    document.body.appendChild(congrats_message)
-                                } else {
-                                    CheckAnswer(question, this.innerText, this.id);
-                                }
+                                CheckAnswer(question, this.innerText, this.id);
                             }
                 
                             document.getElementById("answer_buttons").appendChild(option_html);
@@ -98,10 +111,9 @@
                             success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
                                 
                                 OpenPopup(response.result, response.explanation);
-                                NewQuestion(response.new_question, response.new_options);
                                 
                                 score_html = document.getElementById("score");
-                                for (letter of response.explanation) {
+                                for (letter of response.result) {
                                     console.log(letter)
                                     if (letter == "C") {
                                         console.log("this ran")
@@ -114,9 +126,25 @@
                                     break
                                 }
                                 if (questions_answered >= 8) { // Checks whether game is completed
-                                    if (correct > 5) {
-                                        AchievementCompleted("digifoot_infomiz");
+                                    document.getElementById("game-content").remove();
+                                    congrats_message = document.createElement("p");
+                                    congrats_message.id = "congrats_message";
+                                    congrats_message.innerText = `Congratulations on finishing the test. You got ${correct} out of 8 correct!`;
+                                    document.body.appendChild(congrats_message)
+
+                                    exit_button = document.createElement("button")
+                                    exit_button.id = "exit_button"
+                                    exit_button.onclick = function exit_game() {
+                                        window.location = "/"
                                     }
+                                    exit_button.innerHTML = "Go Back Home"
+                                    document.body.appendChild(exit_button)
+
+                                    if (correct > 5) {
+                                        AchievementCompleted("ppioinfomiz");
+                                    }
+                                } else {
+                                    NewQuestion(response.new_question, response.new_options);
                                 }
                             }
                         });

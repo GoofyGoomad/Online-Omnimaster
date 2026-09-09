@@ -90,11 +90,11 @@ def check_answer(request):
             user = BytecoinsUserList.objects.get(username=username_verification)
             bytecoins = user.bytecoins
             
-            explanation = "Correct! - " + explanation
+            result = "Correct"
             
             
         else:
-            explanation = "Incorrect - " + explanation
+            result = "Incorrect"
         
         user = BytecoinsUserList.objects.get(username=username_verification)
         bytecoins = user.bytecoins
@@ -102,32 +102,36 @@ def check_answer(request):
         options = []
         options.clear()
         
-        ids = Question.objects.values_list("id", flat=True)
-        ids = do_scramble(ids)
-        new_theid = ids[0]
-        
         print(request.POST.get("questions_answered"))
         print(request.POST.getlist("questions[]"))
-        new_question = ((request.POST.getlist("questions[]")))[int(request.POST.get("questions_answered"))]
-        print(new_question)
-        new_option1 = options.append((list(Question.objects.filter(question=new_question).values_list("option1", flat=True)))[0])
-        new_option2 = options.append((list(Question.objects.filter(question=new_question).values_list("option2", flat=True)))[0])
-        new_option3 = options.append((list(Question.objects.filter(question=new_question).values_list("option3", flat=True)))[0])
-        new_option4 = options.append((list(Question.objects.filter(question=new_question).values_list("option4", flat=True)))[0])
-        new_options = do_scramble(options)
-        new_answer = (list(Question.objects.filter(question=new_question).values_list("answer", flat=True)))[0]
-        new_explanation = (list(Question.objects.filter(question=new_question).values_list("explanation", flat=True)))[0]
         
-    return JsonResponse(
-        {
-            'explanation': explanation,
-            'bytecoins': bytecoins,
-            'new_question': new_question,
-            'new_options': new_options,
-            'new_answer': new_answer,
-            'new_explanation': new_explanation,
-        }
-    )
+        if int(request.POST.get("questions_answered")) >= 8:
+            return JsonResponse({
+                'explanation': explanation,
+                'result': result,
+            })
+        else:
+            new_question = ((request.POST.getlist("questions[]")))[int(request.POST.get("questions_answered"))]
+            print(new_question)
+            new_option1 = options.append((list(Question.objects.filter(question=new_question).values_list("option1", flat=True)))[0])
+            new_option2 = options.append((list(Question.objects.filter(question=new_question).values_list("option2", flat=True)))[0])
+            new_option3 = options.append((list(Question.objects.filter(question=new_question).values_list("option3", flat=True)))[0])
+            new_option4 = options.append((list(Question.objects.filter(question=new_question).values_list("option4", flat=True)))[0])
+            new_options = do_scramble(options)
+            new_answer = (list(Question.objects.filter(question=new_question).values_list("answer", flat=True)))[0]
+            new_explanation = (list(Question.objects.filter(question=new_question).values_list("explanation", flat=True)))[0]
+            
+            return JsonResponse(
+                {
+                    'explanation': explanation,
+                    'bytecoins': bytecoins,
+                    'new_question': new_question,
+                    'new_options': new_options,
+                    'new_answer': new_answer,
+                    'new_explanation': new_explanation,
+                    'result': result,
+                }
+            )
 
 """
     PersonalInfoQ = TempQ("What is NOT an example of personal information", "Your full name", " Your phone number", "Your public username", "Your reposted meme", "Your reposted meme", "A meme that has been reposted several times is not specific to you, so it is not personal information.")

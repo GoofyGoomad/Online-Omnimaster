@@ -8,7 +8,6 @@ from base.views import *
 
 @login_required
 def otq_home(request):
-    
     return render(request, "otq_home.html")
 
 def do_scramble(thing):

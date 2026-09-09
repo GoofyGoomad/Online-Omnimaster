@@ -31,8 +31,18 @@
                 margin: 10px;
             }
         </style>
+        <p style="float: left;" id="deleteifcomplete"></p>
         <script>
-            AchievementCompleted("go_or_no");
+            CheckAchievementStatus("deleteifcomplete", "go_or_no")
+            checker = document.getElementById("deleteifcomplete");
+            console.log(checker + "Dwdwdwad")
+            if (checker != "[object HTMLParagraphElement]") {
+                AchievementCompleted("go_or_no");
+            }
+            if ("{{message|safe}}" != "Oops, you're not supposed to be here!") {
+                EarnBytecoins(10)
+                console.log("You earned some bytecoins")
+            }
         </script>
         <div class="container-lg">
             <h1>Correct!</h1>

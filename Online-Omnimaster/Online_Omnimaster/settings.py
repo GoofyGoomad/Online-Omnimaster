@@ -23,10 +23,10 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/2.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv("SECRET_KEY")
+SECRET_KEY = str(os.getenv("SECRET_KEY"))
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv("DEBUG")
+DEBUG = str(os.getenv("DEBUG")) == "True"
 
 ALLOWED_HOSTS = ['*', '0.0.0.0', 'localhost', '127.0.0.1']
 
@@ -98,7 +98,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'Online_Omnimaster.wsgi.application'
 
-# Set it is an asgi_application as this project is using Daphne
+# Set it is an asgi_application for Daphne
 ASGI_APPLICATION = "Online_Omnimaster.asgi.application"
 
 # Database
@@ -130,7 +130,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/2.1/topics/i18n/
 LANGUAGE_CODE = 'en-au'
-TIME_ZONE = os.getenv("TIME_ZONE")
+TIME_ZONE = str(os.getenv("TIME_ZONE"))
 USE_I18N = True
 USE_L10N = True
 USE_TZ = True
@@ -150,9 +150,12 @@ MEDIA_URL = '/media/'
 LOGIN_URL = "/login"
 
 # Environment variables for integrating the external ollama AI app
-OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL")
-OLLAMA_DEFAULT_MODEL = os.getenv("OLLAMA_DEFAULT_MODEL")
-OLLAMA_TIMEOUT = os.getenv("OLLAMA_TIMEOUT")
+OLLAMA_BASE_URL = str(os.getenv("OLLAMA_BASE_URL"))
+OLLAMA_DEFAULT_MODEL = str(os.getenv("OLLAMA_DEFAULT_MODEL"))
+OLLAMA_TIMEOUT = str(os.getenv("OLLAMA_TIMEOUT"))
 
 NO_PROXY = "localhost", "127.0.0.1"
 HTTP_PROXY = []
+
+#Sources:
+#Fixed DEBUG not being false with - https://stackoverflow.com/a/55364229

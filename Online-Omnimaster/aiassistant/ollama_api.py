@@ -3,15 +3,13 @@ import ollama
 import asyncio
 import os
 
-# CANNOT REMEMBER PREVIOUS CONVERSATIONS AS IT GENERATES A NEW ONE FOR EVERY PROMPT
-async def generate_response(prompt):
-    os.environ['NO_PROXY'] = 'localhost,127.0.0.0,127.0.0.1,127.0.1.1'
+# CANNOT REMEMBER PREVIOUS CONVERSATIONS AS IT GENERATES A NEW MESSAGE FOR EVERY PROMPT
+def generate_response(prompt):
     stream = ollama.chat(
         model='llama3',
         messages=[{'role': 'user', 'content': prompt}],
         stream=True,
     )
-    
     for chunk in stream:
         yield chunk['message']['content']
 

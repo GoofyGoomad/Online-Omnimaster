@@ -1,0 +1,26 @@
+Online Omnimaster is an innovative web application that solves the dreariness of current online safety websites with a fun 'gamified' solution.
+
+The project utilises information and games to educate children about the different aspects of online safety.
+They can earn points from these games and can spend them in a shop to customise their profile.
+It is designed to foster achievement so users can more actively engage in educating themselves.
+Therefore, this solution is innovate and creative.
+However, competitions with friends and leaderboards could be added to motivate users into further engagement.
+Also, more games and information could be added to give more educational content to young Aussies.
+
+Modular functions are extensively used throughout the project.
+For example, there is a function that grabs the necessary data for the nav bar, and is used in almost every web page. Also, inheritance modular functions were used
+to send data to the database. There was also javascript functions that sent their specific data to a modular function in python to generate a unique response, reducing
+boiler plate code and making existing code easier to modify. However, there was still some unnecessary code that could be modularised, so the solution does not fully
+modularisation.
+
+The user experience could have been improved more, but it was still user friendly and aesthetically pleasing. Minimal colours were used to make it more digestable for
+younger users to cater to the target audience. Big and cute fonts were also used for this reason. The buttons in the games were easy to see to let the user understand what
+they did and the result. Catchy text and games were utilised to grab the user's attention and also make it fun. So overall, the user experience was done moderately well
+but could have had a more proffessional design and indicators to what certain things did.
+
+The project is already innovative, but could add more features like leaderboards,friends, and more content, if given more time to grow. Also, the production capabilities
+could be improved to easily deploy to schools who want to educate students on online safety. Sustainability is also given attention to as the project's source code is
+hosted on Codeberg. Developers can easily download the code, contribute their own code, and give constructive feedback to help the project grow. Online Omnimaster's
+backend is coded with Python, an easy to pickup language. This makes it easy to use and allow more developers to contribute.
+
+In conclusion, Online Omnimaster met the criteria and is an innovative solution to educate young Aussies about Online Safety.

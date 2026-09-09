@@ -6,6 +6,11 @@ h1, h2, h3, h4, h5, h6 {
     font-family: "Dongle", sans-serif;
     font-size: 60px;
     font-weight: bold;
+    word-wrap: break-all;
+}
+h2 {
+    text-align: left;
+    list-style-position: outside;
 }
 
 p, li { /* list-style-position: outside; is making sure text is aligned, dont change it */
@@ -47,6 +52,14 @@ h2 {
 .game-subtitle {
     font-size: 40px;
 }
+.source {
+    margin: 10px;
+    font-family: "Andale Mono", monospace;
+    position: absolute;
+    float: left;
+    align-items: center;
+    font-size: 150%;
+}
 .start_game {
     display: block;
     margin: auto;
@@ -60,5 +73,21 @@ h2 {
     font-size: x-large;
     text-align: center;
     border: 5px solid #000
+    
+}
+.achievement_button {
+    display: block;
+    margin: auto;
+    background-color: rgb(61, 61, 61);
+    justify-content: center;
+    align-items: center;
+    width: 30%;
+    height: 50%;
+    margin-bottom: 10px;
+    color: dodgerblue;
+    font-family: "Mukta Malar", sans-serif;
+    font-size: x-large;
+    text-align: center;
+    border: 5px solid #000;
     
 }

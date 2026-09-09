@@ -1,0 +1,17 @@
+Online Omnimaster is an innovative web app that solves the dreariness of current educational websites with a fun 'gamified' solution.
+
+The project creatively fosters engagement with users playing games to earn bytecoins. They can then spend these bytecoins to customise their profile
+However, friends and leaderboards could be added to further motivate and engage users.
+
+An example of modularisation were the javascript functions that sent their specific data to a modular function to generate a unique response, reducing
+boiler plate code. However, there were still a little unnecessary code that could be modularised.
+
+The user experience could have been improved but was still user friendly and aesthetically pleasing. Minimal colours were used to make it more digestable for
+younger users. Catchy text and games were also utilised to grab the user's attention and also make it fun. So overall, the user experience was
+done moderately well, but could have had a more proffessional design and helpful indicators.
+
+The project is already innovative, but could include more content if given extra time to grow. The production capabilities
+could be also improved to easily deploy to schools who want to educate students on online safety. Sustainability was also adhered to as the project's source code was
+hosted on Codeberg, where other developers can easily contribute to help the project grow.
+
+In conclusion, Online Omnimaster met the criteria and is an innovative and sustainable solution to educate young Aussies about Online Safety.

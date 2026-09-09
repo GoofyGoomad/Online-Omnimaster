@@ -54,6 +54,7 @@ h2 {
 }
 .source {
     margin: 10px;
+    font-family: "Andale Mono", monospace;
     position: absolute;
     float: left;
     align-items: center;
