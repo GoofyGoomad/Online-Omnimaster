@@ -1,5 +1,5 @@
 """
-Django settings for Online_Omnimaster project.
+Django settings for the Online_Omnimaster project.
 
 Based on by 'django-admin startproject' using Django 2.1.2.
 
@@ -26,7 +26,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = os.getenv("DEBUG")
 
 ALLOWED_HOSTS = ['*', '0.0.0.0', 'localhost', '127.0.0.1']
 
