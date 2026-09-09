@@ -65,17 +65,20 @@
             </div>
             
             <script>
-                //document.getElementById("answer-popup").style.visibility = "hidden";
-
+                // Set current message to 0
                 current = 0;
+                // Set total questions answered to 0
                 score = 0;
+                // Assign javascript arrays from the sent python arrays
                 senders = {{senders|safe}}; // Put |safe to convert the python array into a javascript array
                 messages = {{messages|safe}};
                 answers = {{answers|safe}};
                 explanations = {{explanations|safe}};
+                // Change the current content to the first in the arrays
                 document.getElementById("current_sender").innerHTML = senders[0];
                 document.getElementById("current_message").innerHTML = messages[0];
-                console.log(senders.length);
+
+                // Open popup of answer
                 function OpenPopup(result, explanation) {
                     var answer_popup = new bootstrap.Modal(document.getElementById("answer_popup"));
                     
@@ -89,6 +92,7 @@
                     
                 }
 
+                // Function to check if answer user entered is correct
                 function CheckAnswer(answer) {
                     if (answer == answers[current]) {
                         score += 1;

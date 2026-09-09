@@ -35,6 +35,9 @@
                     {{form.as_p}}
                     <input id="login" type="submit" value="Login" />
                 </form>
+                {% if messages %}
+                    <p {% if messages.tags %} class="{{message.tags}}" {% endif %}>{{message}}</p>
+                {% endif %}
                 <a href="{% url 'register' %}"><button>Register</button></a>
             </div>
         </div>

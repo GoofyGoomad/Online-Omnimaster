@@ -45,7 +45,7 @@
             <br>
             {% if request.user.username == username %}
                 <br>
-                <a id="edit-profile" href="/profile/edit">Edit Profile</a>
+                <a id="edit-profile" href="{% url 'edit_profile' %}">Edit Profile</a>
             {% endif %}
         </div>
     {% endblock %}

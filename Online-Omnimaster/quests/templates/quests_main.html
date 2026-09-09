@@ -56,14 +56,16 @@
             <h1>Quests</h1>
             <h3>Complete these quests to become an Online Omnimaster!</h3>
             <script>
+                // Index variable used in the for loop iteration
                 quest_container_index = 0;
-
+                // Get arrays from passed data
                 quests = {{quests|safe}};
                 quests_completed = {{quests_completed|safe}};
-
+                // List out all the quests
                 for (key in quests_completed) {
                     value = quests_completed[key];
 
+                    // Make div to hold image and blurb
                     quest_container = document.createElement("div");
                     quest_container.id = `quest${quest_container_index}`;
                     quest_container.className = "quest";
@@ -75,6 +77,7 @@
                     }
                     document.getElementById("quests").appendChild(quest_container);
 
+                    // Image of quest status
                     quest_status = document.createElement("img");
                     if (value == "True") {
                         quest_status.src = "/static/correct.svg";
@@ -86,6 +89,7 @@
                     quest_status.alt = "Text";
                     document.getElementById(`${quest_container.id}`).appendChild(quest_status);
 
+                    // Quest blurb
                     quest_text = document.createElement("p");
                     quest_text.innerText = (quests[quest_container_index]).toString();
                     quest_text.id = "quest_text";

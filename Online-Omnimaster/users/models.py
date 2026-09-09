@@ -5,9 +5,9 @@ from django.contrib.auth.models import User
 class UserProfile(models.Model):
     username = models.CharField(max_length = 30, unique = True)
     profile_picture = models.ImageField(upload_to = '', default = "default_profile_picture.png")
-    current_title = models.IntegerField(default = 0)
-    current_theme = models.IntegerField(default = 0)
-    current_nickname = models.IntegerField(default = 0)
+    current_title = models.IntegerField(default = 123)
+    current_theme = models.IntegerField(default = 123)
+    current_nickname = models.IntegerField(default = 123)
     
     def __str__(self): # Don't really know what this does, but I read that it shows the object's place in memory
         return self.username

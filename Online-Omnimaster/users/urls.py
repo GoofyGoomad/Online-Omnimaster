@@ -8,8 +8,8 @@ urlpatterns = [
     path('register/', views.register, name='register'),
     path('login/', views.sign_in, name='login'),
     path('profile/<str:username>/', views.my_profile, name = 'my_profile'),
-    path('profile/edit/', views.edit_profile, name = 'edit_profile'),
-    path('profile/change/', views.equip_item, name = "equip_item")
+    path('edit/profile/', views.edit_profile, name = 'edit_profile'),
+    path('change/profile/', views.equip_item, name = "equip_item")
 ]
 
 

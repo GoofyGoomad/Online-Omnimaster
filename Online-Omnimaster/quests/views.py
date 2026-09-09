@@ -4,17 +4,17 @@ from django.forms.models import model_to_dict
 from base.views import *
 
 def quests_main(request):
-    username_verification = request.user.username
-    
-    quests_completed = model_to_dict(QuestsCompleted.objects.get(username=username_verification))
+    quests_completed = model_to_dict(QuestsCompleted.objects.get(username=request.user.username))
+    # Clear array
     safe_quests_completed = {}
     safe_quests_completed.clear()
     
+    # Gets status of each quest
     for key, value in quests_completed.items():
-        if str(value) == "True" or str(value) == "False":
-            print(key, value)
-            safe_quests_completed[key] = str(value)
+        # Safe because it holds strings in the array
+        safe_quests_completed[key] = str(value)
     
+    # Quests blurb index to display in template
     quests = [
         "Read the information in the Protecting Your Personal Information Online Infomiz",
         "Get 75% or more correct in the Protecting Your Personal Information Online Infomiz",
@@ -30,7 +30,6 @@ def quests_main(request):
         "Read the 'Threat of Artificial Intelligence' section",
     ]
     
-    print(safe_quests_completed)
     index, bytecoins, username, profile_picture = basic_view(request.user.username)
     index["quests"] = quests
     index["quests_completed"] = safe_quests_completed

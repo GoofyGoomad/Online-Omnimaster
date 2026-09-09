@@ -23,13 +23,18 @@ import base
 urlpatterns = [
     path('admin/', admin.site.urls), # Admin url
     
+    # Essential urls for global web app logic
     path('', include('home.urls')),
-    path('earn-bytecoins', base.views.earn_bytecoins, name = "earn_bytecoins"),
+    path('', include('users.urls')),
     path('bytecoin-shop/', include('shop.urls')),
     path('quests/', include("quests.urls")),
-    path('', include('users.urls')),
     path('ai-assistant', include('aiassistant.urls')),
     
+    path('claim-bytecoins', base.views.claim_bytecoins, name = "claim_bytecoins"),
+    path('earn-bytecoins', base.views.earn_bytecoins, name = "earn_bytecoins"),
+    path('check-achievement-status', base.views.check_achievement_status, name = "check_achievement_status"),
+    
+    # Game urls
     path('protecting-personal-information-online-infomiz/', include('PPIOInfomiz.urls')),
     path('password-cracker/', include('passwordcracker.urls')),
     path('fake-or-real-messages/', include("FORmessages.urls")),
@@ -38,7 +43,4 @@ urlpatterns = [
     path('digital-footprint-and-reputation-infomiz/', include("digifootinfomiz.urls")),
     path('ai-threat-information/', include("aiinfo.urls")),
     path("online-terms-quiz/", include("onlinetermsquiz.urls")),
-    
-    path('claim-bytecoins', base.views.claim_bytecoins, name = "claim_bytecoins"),
-    path('check-achievement-status', base.views.check_achievement_status, name = "check_achievement_status")
 ]

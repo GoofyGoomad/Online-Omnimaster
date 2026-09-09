@@ -9,6 +9,10 @@ titles = []
 themes = []
 nicknames = []
 
+"""
+Nah i give up
+It works so I would not recommend even touching it unless you know what you're doing
+"""
 
 def tcavl(what_to_check, item):
     if what_to_check == True:

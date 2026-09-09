@@ -17,11 +17,12 @@ def do_scramble(thing):
 
 @login_required
 def otq_quiz(request):
+    # Clean options for the view
     options = []
     options.clear()
     
-    ids = QuizQuestion.objects.values_list("id", flat=True)
-    ids = do_scramble(ids)
+    # Get question and the stuff that comes with it
+    ids = do_scramble(QuizQuestion.objects.values_list("id", flat=True))
     theid = ids[0]
     
     current_question = (list(QuizQuestion.objects.filter(id=theid).values_list("question", flat=True)))[0]
@@ -42,12 +43,13 @@ def otq_quiz(request):
         index,
     )
 
+# Check answer from otq ajax request
 def check_otq_answer(request):
         if request.method == 'POST':
             score = int(request.POST.get("score"))
             question = str(request.POST.get("question"))
             option_chosen = str(request.POST.get('option_chosen'))
-            print(question)
+            
             answer = ((list(QuizQuestion.objects.filter(question=question).values_list("answer", flat=True)))[0])
             
             username_verification = request.user.username

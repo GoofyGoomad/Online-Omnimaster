@@ -1,17 +1,19 @@
-from django.shortcuts import render
 from FORmessages.models import *
-from random import shuffle
-from django.contrib.auth.decorators import login_required
 from base.views import *
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
 
 # Information found from https://www.acma.gov.au/dealing-with-spam
 # Some ideas for fake messages borrowed from https://www.pandasecurity.com/en/mediacenter/spam-text-message-examples/
 
+# Make arrays to store data in
+# Use values_list if this ever gets looked at again
 senders = []
 messages = []
 answers = []
 explanations = []
 
+# Archival inheritance modular function
 """
 class Q:
     def __init__(self, sender, message, answer, explanation):
@@ -24,29 +26,26 @@ class Q:
         model_message.save()
 """
 
-# Putting Django model data into arrays learnt from - https://www.geeksforgeeks.org/python/django-values-list-vs-values-1/#3-flat-values_list
-
 @login_required
+# View for FOR home
 def FORmessages_home(request):
     index, bytecoins, username, profile_picture = basic_view(request.user.username)
     return render(request, "FORmessages_home.html", index)
 
-def do_scramble(thing):
-    thing = list(thing)
-    shuffle(thing)
-    return thing
-
 @login_required
+# View for fake or real messages game webpage
+# Change this to use ajax and ids to check answer when there is time
 def FORmesages_game(request):
     index, bytecoins, username, profile_picture = basic_view(request.user.username)
     
+    # Make sure game content is clean
     senders.clear()
     messages.clear()
     answers.clear()
     explanations.clear()
     
+    # Get ids of messages from models
     ids = Message.objects.values_list("id", flat=True)
-    
     ids = do_scramble(ids)
     
     # Iterates through each ID to find the corresponding attributes; sender, message, answer, and explanation
@@ -70,4 +69,7 @@ def FORmesages_game(request):
     index["messages"] = messages
     index["answers"] = answers
     index["explanations"] = explanations
+    
     return render(request, "FORmessages_game.html", index)
+
+# Putting Django model data into arrays learnt from - https://www.geeksforgeeks.org/python/django-values-list-vs-values-1/#3-flat-values_list

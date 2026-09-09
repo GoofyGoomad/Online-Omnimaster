@@ -9,34 +9,34 @@ from base.views import *
 options = []
 
 @login_required
+# View for Digifoot homepage
 def digifootinfomiz_home(request):
     index, bytecoins, username, profile_picture = basic_view(request.user.username)
     return render(request, "digifootinfomiz_home.html", index)
 
-def do_scramble(thing):
-    thing = list(thing)
-    shuffle(thing)
-    return thing
-
 @login_required
+# View for Digifoot infomiz
 def digifootinfomiz_infomiz(request):
     index, bytecoins, username, profile_picture = basic_view(request.user.username)
     
+    # Make options array to use for question options
     options = []
     options.clear()
     
+    # Assign questions array to scrambled questions from database
     questions = do_scramble(list(Question.objects.values_list("question", flat=True)))
-    print(questions)
     
+    # Make new question
     question = questions[0]
+    # Get options from database and add it to options arrray
     option1 = options.append((list(Question.objects.filter(question=question).values_list("option1", flat=True)))[0])
     option2 = options.append((list(Question.objects.filter(question=question).values_list("option2", flat=True)))[0])
     option3 = options.append((list(Question.objects.filter(question=question).values_list("option3", flat=True)))[0])
     option4 = options.append((list(Question.objects.filter(question=question).values_list("option4", flat=True)))[0])
+    # Scramble the options since the answer is always option 1
     options = do_scramble(options)
-    answer = (list(Question.objects.filter(question=question).values_list("answer", flat=True)))[0]
-    explanation = (list(Question.objects.filter(question=question).values_list("explanation", flat=True)))[0]
     
+    # Add view specific properties for the template
     index["question"] = question
     index ["options"] = options
     index["questions"] = questions
@@ -47,7 +47,6 @@ def digifootinfomiz_infomiz(request):
         index,
     )
 
-# Ajax request to check if user got answer correct or not and return the answer and explanation back
 # Ajax request to check if user got answer correct or not and return the answer and explanation back
 def check_answer(request):
     if request.method == 'POST':
@@ -122,6 +121,8 @@ def check_answer(request):
         }
     )
 
+# Archival question to make a question with options, answer, and explanation
+# Add data to model function included
 """
 class Q:
         def __init__(self, question, option1, option2, option3, option4, answer, explanation):

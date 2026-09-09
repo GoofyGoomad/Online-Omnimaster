@@ -1,15 +1,15 @@
-from goorno.models import WebsitesForGame
-from django.shortcuts import render, redirect
-from random import shuffle
-from django.http import JsonResponse
 from users.models import *
 from goorno.models import *
-from django.contrib.auth.decorators import login_required
 from base.views import *
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect
+from django.http import JsonResponse
 
+# Use direct model values_list when there is time
 filler_texts = []
 answers = []
 
+# Archive
 """
 class W:
     def __init__(self, group, search, url, filler_text, answer):
@@ -30,17 +30,15 @@ class W:
 """
 
 @login_required
+# View for go or no home page
 def goorno_home(request):
     index, bytecoins, username, profile_picture = basic_view(request.user.username)
     return render(request, "goorno_home.html")
 
-def do_scramble(thing):
-    thing = list(thing)
-    shuffle(thing)
-    return thing
-
 @login_required
+# View for go or no game
 def goorno_game(request):
+    # Make sure filler texts are empty
     filler_texts.clear()
     answers.clear()
     
@@ -55,6 +53,7 @@ def goorno_game(request):
     # Current group is the first item in the groups array
     current_group = (list(groups))[0]
     
+    # Get content for template
     searches = WebsitesForGame.objects.filter(group=current_group).values_list("search", flat=True)
     current_search = (list(searches))[0]
     
@@ -81,19 +80,20 @@ def goorno_game(request):
         index,
     )
 
+# View if the url the user chose was correct
 def game_correct(request):
+    # Check to see if user came from a url
     try:
         x = Temp.objects.get(username=request.user.username)
     except:
         url = 0
-        
         message = f"Oops, you're not supposed to be here!"
+    # If they did come from a url, say the url they chose was correct
     else:
         x = Temp.objects.get(username=request.user.username)
         url = str(x.url)
-        
         message = f"{url} was the correct URL."
-    
+        # Remove temp url since user's answer has already been checked
         x.delete()
     
     index, bytecoins, username, profile_picture = basic_view(request.user.username)
@@ -101,35 +101,37 @@ def game_correct(request):
     
     return render(request, 'game_correct.html', index)
 
+# View if the url the user chose was wrong
 def game_wrong(request):
+    # Check to see if user came from a url
     try:
         x = Temp.objects.get(username=request.user.username)
     except:
         url = 0
-        
         message = f"Oops, you're not supposed to be here!"
+    # If they did come from a url, say the url they chose was correct
     else:
         x = Temp.objects.get(username=request.user.username)
         url = str(x.url)
-        
         message = f"{url} was the wrong URL."
-    
+        # Remove temp url since user's answer has already been checked
         x.delete()
     
     index, bytecoins, username, profile_picture = basic_view(request.user.username)
     index["message"] = message
+    
     return render(request, 'game_wrong.html', index)
 
+# Modified version of earn bytecoins for go or no game since this uses multiple urls
 def RedirectionChecker(request):
+    # Get user data
     username_verification = request.user.username
-    
     bytecoinslist = BytecoinsUserList.objects.get(username=username_verification)
-    user = BytecoinsUserList.objects.get(username=username_verification)
-    bytecoins = user.bytecoins
-    
+    bytecoins = bytecoinslist.bytecoins
+    # Get user's inputs from javascript ajax request
     url = str(request.POST.get('url'))
     answer = str(request.POST.get('answer'))
-    print(answer)
+    
     
     if answer == "True":
         fake_bytecoins = str(bytecoins)
@@ -139,14 +141,14 @@ def RedirectionChecker(request):
         fake_bytecoins = str(fake_bytecoins)
         bytecoinslist.bytecoins = fake_bytecoins
         bytecoinslist.save()
-    #user.save()
-    print(bytecoins)
     
+    # Make temp url to remember answer
     x = Temp(username=username_verification, url=url)
     x.save()
     
     return JsonResponse({'answer': answer})
 
+# Yes, this is an archive
 """
 current = 0
     

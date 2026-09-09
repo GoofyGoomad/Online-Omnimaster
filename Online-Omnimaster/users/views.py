@@ -4,66 +4,71 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from .models import *
-import users.forms as f
+from users.models import *
+from users.forms import *
 from json import dumps
 from django.http import JsonResponse
-from django.contrib.auth.decorators import login_required
 from base.views import *
 
 #Big thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/user-authentication-system-using-django/ for user login and registration
 
 #View for login page
 def sign_in(request):
+    # When the user loads into the login page
     if request.method == 'GET':
         index, bytecoins, username, profile_picture = basic_view(request.user.username)
         
-        form = f.LoginForm()
+        form = LoginForm()
         index["form"] = form
         
         if request.user.is_authenticated:
             return render(request, 'users_login.html', index)
         else:
             return render(request, "alt_login.html", {'form': form})
-
+    # When user submits the login form
     if request.method == "POST":
-        
-        username = request.POST.get('username')
-        password = request.POST.get('password')
-        
-        print('this ran')
-        # Check if a user with the provided username exists
-        if not User.objects.filter(username=username).exists():
-            # Display an error message if the username does not exist
-            messages.error(request, 'Invalid Username')
-            return redirect('/login/')
-        
-        user = authenticate(username=username, password=password)
-        
-        if user is None:
-            # Display an error message if authentication fails (invalid password)
-            messages.error(request, "Invalid Password")
-            return redirect('/login')
+        form = LoginForm(request.POST)
+        if form.is_valid():
+            username = form.cleaned_data(request.POST.get('username'))
+            password = form.cleaned_data(request.POST.get('password'))
+            
+            print('this ran')
+            # Check if a user with the provided username exists
+            if not User.objects.filter(username=username).exists():
+                # Display an error message if the username does not exist
+                messages.error(request, 'Invalid Username')
+                return redirect('/login/')
+            
+            user = authenticate(username=username, password=password)
+            
+            if user is None:
+                # Display an error message if authentication fails (invalid password)
+                messages.error(request, "Invalid Password")
+                return redirect('/login')
+            else:
+                login(request, user)
+                return redirect('/')
         else:
-            login(request, user)
-            return redirect('/')
+            messages.info(request, 'Please enter your details')
+            return render(request, "users_login.html", {'form': form})
 
 # View for the registration page
 def register(request):
+    # When user goes to register page
     if request.method == 'GET':
         print('this ran')
         
         index, bytecoins, username, profile_picture = basic_view(request.user.username)
-        form = f.RegisterForm()
+        form = RegisterForm()
         index["form"] = form
         
         if request.user.is_authenticated:
             return render(request, 'users_register.html', index)
         else:
             return render(request, 'alt_register.html', {'form': form})
-
+    # When user tries to register
     if request.method == 'POST':
-        form = f.RegisterForm(request.POST)
+        form = RegisterForm(request.POST)
         if form.is_valid():
             messages.info(request, "Please create an account.")
             username = request.POST.get('username')
@@ -106,7 +111,7 @@ def register(request):
             messages.info(request, "Account created Successfully!")
             return redirect('/login')
         else:
-            form = f.RegisterForm()
+            form = RegisterForm()
             return render(request, 'users_register.html', {'form': form})
     
     return render(request, 'users_register.html')
@@ -119,6 +124,7 @@ purchased_nicknames = []
 purchased_nickname_ids = []
 
 @login_required
+# Displays user profile
 def my_profile(request, username):
     titles = ["I love Online Omnimaster!", "I make sure I am safe online.", "Why did the terminal popup?", "Am I safe?", "How do I make an email?", "I use Arch btw.", "I do Pro Gamer moves.", "I do not get hacked, I am the hacker.", "I earned this title. My 1000 used bytecoins says so.", "Why did I waste my bytecoins on this title?"]
     themes = ["Wheat", "Green", "DarkBlue", "Chocolate", "Pink", "Gold", "DarkGreen"]
@@ -135,28 +141,27 @@ def my_profile(request, username):
     
     user_profile = UserProfile.objects.get(username=username_verification)
     
-    #profile_picture = user_profile.profile_picture
+    # Checks if the user actually has a equipped title, theme, or nickname
     prestige_medals = shop_items.prestige_medals
-    if (int(user_profile.current_title) + 1) == 0:
+    if (int(user_profile.current_title)) == 123:
         current_title = ""
     else:
         current_title = titles[(user_profile.current_title)]
     
-    if (int(user_profile.current_theme) + 1) == 0:
+    if (int(user_profile.current_theme)) == 123:
         current_theme = ""
     else:
-        current_theme = themes[user_profile.current_theme - 1]
+        current_theme = themes[user_profile.current_theme]
     
-    if (int(user_profile.current_nickname) + 1) == 0:
+    if (int(user_profile.current_nickname)) == 123:
         current_nickname = ""
     else:
         current_nickname = nicknames[user_profile.current_nickname]
     
-    print(user_profile.current_nickname)
-    
     return render(request, "my_profile.html", {'bytecoins': bytecoins, 'profile_picture': profile_picture, 'username': username_verification, 'bytecoins': bytecoins, 'prestige_medals': prestige_medals, 'current_title': current_title, 'current_theme': current_theme, 'current_nickname': current_nickname})
 
 @login_required
+# Yeah editing profiles work
 def edit_profile(request):
     purchased_titles.clear()
     purchased_title_ids.clear()

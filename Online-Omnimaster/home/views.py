@@ -11,7 +11,8 @@ from base.views import *
 
 from django.http import JsonResponse
 
-def homepage(request): #Add homepage.html as a view for the web app
+# Default homepage of web app
+def homepage(request):
     if request.user.is_authenticated:
         index, bytecoins, username, profile_picture = basic_view(request.user.username)
         
@@ -25,15 +26,16 @@ def homepage(request): #Add homepage.html as a view for the web app
     else:
         return redirect("alt_homepage")
 
+# Homepage for people not logged in
 def alt_homepage(request):
     return render(request, "alt_homepage.html")
 
+# Used to update bytecoins
 def display_bytecoins(request):
         if request.method == 'POST':
             username_verification = request.user.username
             
-            user = BytecoinsUserList.objects.get(username=username_verification)
-            bytecoins = user.bytecoins
-            print(bytecoins)
+            bytecoinslist = BytecoinsUserList.objects.get(username=username_verification)
+            bytecoins = bytecoinslist.bytecoins
             
             return JsonResponse({'bytecoins': bytecoins})
