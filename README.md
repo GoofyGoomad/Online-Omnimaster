@@ -59,6 +59,11 @@ Set ```TIME_ZONE``` to your preferred ```Country/City```.
 
 Keep the ```OLLAMA``` values to the defaults unless you know what you are doing.
 
+Then go to where the ```docker-compose.yml``` file is:
+```
+cd Online-Omnimaster
+```
+
 Finally, if you have all the required tools, just run:
 ```
 docker compose up -d
