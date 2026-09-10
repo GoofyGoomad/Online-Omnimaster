@@ -30,7 +30,7 @@ Tools needed to install the web app were:
 [Git](https://git-scm.com/)
 
 
-Docker was solely used for a production ready environment.
+Docker was solely used for a production ready environment. This is because it is universal for most systems and easy to set up.
 
 To start, first go to the terminal and download this git repo with:
 ```
@@ -38,9 +38,11 @@ git clone https://codeberg.org/GoofyGoomad/Online-Omnimaster
 ```
 Then go into the folder with:
 ```
-cd Online-Omnimaster
+cd Online-Omnimaster/Online-Omnimaster
 ```
-Configure the .env values with your preferred options.
+Rename the ```example.env``` to ```.env```.
+
+Configure the ```.env``` values with your preferred options.
 
 The default values are:
 ```
@@ -58,11 +60,6 @@ Change the ```SECRET_KEY``` if you want to have a different and more private key
 Set ```TIME_ZONE``` to your preferred ```Country/City```.
 
 Keep the ```OLLAMA``` values to the defaults unless you know what you are doing.
-
-Then go to where the ```docker-compose.yml``` file is:
-```
-cd Online-Omnimaster
-```
 
 Finally, if you have all the required tools, just run:
 ```
