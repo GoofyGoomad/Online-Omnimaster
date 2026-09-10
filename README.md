@@ -21,4 +21,55 @@ It was mainly coded in Fedora Linux, so compatibility with other operating syste
 
 ## Install
 
+Tools needed to install the web app were:
+
+[Docker](https://www.docker.com/)
+
+[Docker Compose](https://docs.docker.com/compose/install/)
+
+[Git](https://git-scm.com/)
+
+
+Docker was solely used for a production ready environment.
+
+To start, first go to the terminal and download this git repo with:
+```
+git clone https://codeberg.org/GoofyGoomad/Online-Omnimaster
+```
+Then go into the folder with:
+```
+cd Online-Omnimaster
+```
+Configure the .env values with your preferred options.
+
+The default values are:
+```
+DEBUG=False
+SECRET_KEY=insert-secret-key-here
+TIME_ZONE=Australia/Brisbane
+OLLAMA_BASE_URL=http://0.0.0.0:11434/
+OLLAMA_DEFAULT_MODEL=llama3.2
+OLLAMA_TIMEOUT=120
+```
+Keep ```DEBUG=False``` since you are running it in production.
+
+Change the ```SECRET_KEY``` if you want to have a different and more private key.
+
+Set ```TIME_ZONE``` to your preferred ```Country/City```.
+
+Keep the ```OLLAMA``` values to the defaults unless you know what you are doing.
+
+Finally, if you have all the required tools, just run:
+```
+docker compose up -d
+```
+You also need to activate the Ollama AI with:
+```
+docker exec -it ollama ollama run llama3
+```
+After that, you are all setup and the url for the webapp should be at:
+```
+http://localhost:8000/
+```
+
 ## Development (Or if install not working)
