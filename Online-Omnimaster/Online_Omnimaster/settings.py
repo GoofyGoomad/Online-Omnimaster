@@ -23,10 +23,10 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/2.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = str(os.getenv("SECRET_KEY"))
+SECRET_KEY = "insert-secret-key-here"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = str(os.getenv("DEBUG")) == "True"
+DEBUG = "False" == "True"
 
 ALLOWED_HOSTS = ['*', '0.0.0.0', 'localhost', '127.0.0.1']
 
@@ -148,9 +148,9 @@ MEDIA_URL = '/media/'
 LOGIN_URL = "/login"
 
 # Environment variables for integrating the external ollama AI app
-OLLAMA_BASE_URL = str(os.getenv("OLLAMA_BASE_URL"))
-OLLAMA_DEFAULT_MODEL = str(os.getenv("OLLAMA_DEFAULT_MODEL"))
-OLLAMA_TIMEOUT = str(os.getenv("OLLAMA_TIMEOUT"))
+OLLAMA_BASE_URL="http://0.0.0.0:11434/"
+OLLAMA_DEFAULT_MODEL="llama3.2"
+OLLAMA_TIMEOUT=120
 
 NO_PROXY = "localhost", "127.0.0.1"
 HTTP_PROXY = []
