@@ -3,8 +3,8 @@
     {% block content %}
         <link rel="stylesheet" type="text/css" href="/static/web-game.css">
 
-        <div id="game-content" style="margin: 80px; font-family: Monaco, monospace;">
-            <h4 id="score" style="float: right; color: lightskyblue;">0 out of 8 correct</h4>
+        <div id="game-content" style="margin: 100px; font-family: Monaco, monospace;">
+            <h4 id="score" style="float: right; color: lightskyblue;">0 out of 10 correct</h4>
             <br>
             <br>
             <h3 id="current_question">{{current_question}}?</h3>
@@ -67,19 +67,19 @@
                                 if (response.result == "Correct") {
                                     console.log("this ran")
                                     correct += 1;
-                                    score_html.innerHTML = `${correct} out of 8 correct.`;
+                                    score_html.innerHTML = `${correct} out of 10 correct.`;
                                     EarnBytecoins(5)
-                                } else if (letter == "Incorrect") {
-                                    score_html.innerHTML = `${correct} out of 8 correct.`;
+                                } else if (response.result == "Incorrect") {
+                                    score_html.innerHTML = `${correct} out of 10 correct.`;
                                 }
                                 // Checks whether game is completed
-                                if (questions_answered >= 8) {
+                                if (questions_answered >= 10) {
                                     // Removes all the game content to display the message
                                     document.getElementById("game-content").remove();
                                     // Make congratulation message
                                     congrats_message = document.createElement("p");
                                     congrats_message.id = "congrats_message";
-                                    congrats_message.innerText = `Congratulations on finishing the test. You got ${correct} out of 8 correct!`;
+                                    congrats_message.innerText = `Congratulations on finishing the test. You got ${correct} out of 10 correct!`;
                                     document.body.appendChild(congrats_message)
 
                                     // Make exit button
@@ -92,7 +92,7 @@
                                     document.body.appendChild(exit_button)
 
                                     // Complete achievement if score is high enough
-                                    if (correct > 5) {
+                                    if (correct > 8) {
                                         AchievementCompleted("otq_quiz");
                                     }
                                 } else {

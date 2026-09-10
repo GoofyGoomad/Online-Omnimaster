@@ -43,7 +43,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     
     # Essential apps
-    
     'base', # 'Global' stuff for most of the other apps
     'users', # Users app that creates accounts and lets the user login. It also manages profiles and the editing of profiles.
     'home', # App for homepage
@@ -51,7 +50,6 @@ INSTALLED_APPS = [
     'quests', # Place where users can see completed quests
     
     # Games the user will play
-    
     'passwordcracker', # Password cracker section
     'PPIOInfomiz', # Protecting personal information infomiz section
     'FORmessages', # Fake or real messages section

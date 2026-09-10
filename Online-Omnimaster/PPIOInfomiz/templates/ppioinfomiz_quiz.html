@@ -69,7 +69,7 @@
                                     correct += 1;
                                     score_html.innerHTML = `${correct} out of 8 correct.`;
                                     EarnBytecoins(5)
-                                } else if (letter == "Incorrect") {
+                                } else if (response.result == "Incorrect") {
                                     score_html.innerHTML = `${correct} out of 8 correct.`;
                                 }
                                 // Checks whether game is completed

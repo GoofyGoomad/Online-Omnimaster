@@ -7,7 +7,7 @@
             <h4 id="score" style="float: right; color: lightskyblue;">0 out of 8 correct</h4>
             <br>
             <br>
-            <h3 id="current_question">{{current_question}}?</h3>
+            <h3 id="current_question">{{current_question}}</h3>
             <div id="answer_buttons" class="row col-centered" align="center">
                 <p id="1"></p>
                 <p id="2"></p>
@@ -34,7 +34,7 @@
                         option4.className = "answer_button";
 
                         // Set new question
-                        current_question.innerHTML = question + "?";
+                        current_question.innerHTML = question;
                         // Temp variable for the next for loop
                         button_id = 0;
                         // Create new options with their functionality
@@ -69,7 +69,7 @@
                                     correct += 1;
                                     score_html.innerHTML = `${correct} out of 8 correct.`;
                                     EarnBytecoins(5)
-                                } else if (letter == "Incorrect") {
+                                } else if (response.result == "Incorrect") {
                                     score_html.innerHTML = `${correct} out of 8 correct.`;
                                 }
                                 // Checks whether game is completed

@@ -5,12 +5,15 @@ services:
     container_name:
       "ollama"
     ports:
-      - "localhost:11434:11434"
+      - "0.0.0.0:11434:11434"
     volumes:
       - "./ollama-data:/root/.ollama:z"
+      - "./start-llama3:/root/.ollama/start-llama3:z"
+    entrypoint: "ollama serve & && ollama run llama3"
   online-omnimaster:
     container_name:
       "online-omnimaster"
+    network_mode: "host"
     working_dir: "/online-omnimaster/"
     volumes:
       - "./:/online-omnimaster:z"
@@ -18,4 +21,13 @@ services:
     ports:
       - "0.0.0.0:8000:8000"
     image: 
-      "docker.io/goofygoomad/online-omnimaster:v0.95.1"
+      "docker.io/goofygoomad/online-omnimaster:latest"
+    depends_on:
+      - ollama
+    environment:
+      DEBUG: ${DEBUG}
+      SECRET_KEY: ${SECRET_KEY}
+      TIME_ZONE: ${TIME_ZONE}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL}
+      OLLAMA_DEFAULT_MODEL: ${OLLAMA_DEFAULT_MODEL}
+      OLLAMA_TIMEOUT: ${OLLAMA_TIMEOUT}

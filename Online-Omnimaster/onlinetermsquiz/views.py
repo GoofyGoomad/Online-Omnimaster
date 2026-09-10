@@ -3,12 +3,14 @@ from onlinetermsquiz.models import *
 from random import shuffle
 from django.http import JsonResponse
 from users.models import *
-from django.contrib.auth.decorators import login_required
 from base.views import *
+from django.contrib.auth.decorators import login_required
+
 
 @login_required
 def otq_home(request):
-    return render(request, "otq_home.html")
+    index, bytecoins, username, profile_picture = basic_view(request.user.username)
+    return render(request, "otq_home.html", index)
 
 def do_scramble(thing):
     thing = list(thing)
@@ -29,10 +31,10 @@ def otq_quiz(request):
     # Make new question
     question = questions[0]
     # Get options from database and add it to options arrray
-    option1 = options.append((list(QuizQuizQuestion.objects.filter(question=question).values_list("option1", flat=True)))[0])
-    option2 = options.append((list(QuizQuizQuestion.objects.filter(question=question).values_list("option2", flat=True)))[0])
-    option3 = options.append((list(QuizQuizQuestion.objects.filter(question=question).values_list("option3", flat=True)))[0])
-    option4 = options.append((list(QuizQuizQuestion.objects.filter(question=question).values_list("option4", flat=True)))[0])
+    option1 = options.append((list(QuizQuestion.objects.filter(question=question).values_list("option1", flat=True)))[0])
+    option2 = options.append((list(QuizQuestion.objects.filter(question=question).values_list("option2", flat=True)))[0])
+    option3 = options.append((list(QuizQuestion.objects.filter(question=question).values_list("option3", flat=True)))[0])
+    option4 = options.append((list(QuizQuestion.objects.filter(question=question).values_list("option4", flat=True)))[0])
     # Scramble the options since the answer is always option 1
     options = do_scramble(options)
     
@@ -43,7 +45,7 @@ def otq_quiz(request):
     
     return render(
         request,
-        "digifootinfomiz_infomiz.html",
+        "otq_quiz.html",
         index,
     )
 
@@ -54,16 +56,15 @@ def check_otq_answer(request):
         option_chosen = str(request.POST.get('option_chosen'))
         question = str(request.POST.get("question"))
         answer = (list(QuizQuestion.objects.filter(question=question).values_list("answer", flat=True)))[0]
-        explanation = str((list(QuizQuestion.objects.filter(question=question).values_list("explanation", flat=True)))[0])
         added_bytecoins = int(request.POST.get('added_bytecoins'))
         # Get current user's username
         username_verification = request.user.username
+        # Get user's bytecoin amount
+        bytecoinslist = BytecoinsUserList.objects.get(username=username_verification)
+        bytecoins = bytecoinslist.bytecoins
         
         # Check whether user answered correctly
         if option_chosen == answer:
-            # Get user's bytecoin amount
-            bytecoinslist = BytecoinsUserList.objects.get(username=username_verification)
-            bytecoins = bytecoinslist.bytecoins
             # Give some bytecoins to user
             fake_bytecoins = str(bytecoins)
             fake_bytecoins = int(fake_bytecoins)
@@ -77,11 +78,13 @@ def check_otq_answer(request):
             bytecoins = bytecoinslist.bytecoins
             
             result = "Correct"
+            explanation = "Your answer is correct!"
         else:
             result = "Incorrect"
+            explanation = "Your answer is wrong!"
         
         # Check if questions answered is greater than the max amount in the database
-        if int(request.POST.get("questions_answered")) >= 8:
+        if int(request.POST.get("questions_answered")) >= 10:
             return JsonResponse({
                 'explanation': "This is " + explanation,
                 'result': result,
@@ -98,17 +101,15 @@ def check_otq_answer(request):
             new_option4 = options.append((list(QuizQuestion.objects.filter(question=new_question).values_list("option4", flat=True)))[0])
             new_options = do_scramble(options)
             new_answer = (list(QuizQuestion.objects.filter(question=new_question).values_list("answer", flat=True)))[0]
-            new_explanation = (list(QuizQuestion.objects.filter(question=new_question).values_list("explanation", flat=True)))[0]
             
             return JsonResponse(
                 {
+                    'result': result,
                     'explanation': explanation,
                     'bytecoins': bytecoins,
                     'new_question': new_question,
                     'new_options': new_options,
                     'new_answer': new_answer,
-                    'new_explanation': new_explanation,
-                    'result': result,
                 }
             )
 
@@ -122,7 +123,7 @@ class Q:
             self.option4 = option4
             self.answer = answer
         def add_question(self):
-            model_question = QuizQuizQuestion(
+            model_question = QuizQuestion(
                 question = self.question,
                 option1 = self.option1,
                 option2 = self.option2,

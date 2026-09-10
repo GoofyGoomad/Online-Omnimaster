@@ -56,12 +56,12 @@ def check_answer(request):
         added_bytecoins = int(request.POST.get('added_bytecoins'))
         # Get current user's username
         username_verification = request.user.username
+        # Get user's bytecoin amount
+        bytecoinslist = BytecoinsUserList.objects.get(username=username_verification)
+        bytecoins = bytecoinslist.bytecoins
         
         # Check whether user answered correctly
         if option_chosen == answer:
-            # Get user's bytecoin amount
-            bytecoinslist = BytecoinsUserList.objects.get(username=username_verification)
-            bytecoins = bytecoinslist.bytecoins
             # Give some bytecoins to user
             fake_bytecoins = str(bytecoins)
             fake_bytecoins = int(fake_bytecoins)
