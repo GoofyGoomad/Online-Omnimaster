@@ -75,3 +75,19 @@ http://localhost:8000/
 ```
 
 ## Development (Or if install not working)
+
+To get the source code, use git to clone the repository:
+```
+git clone https://codeberg.org/GoofyGoomad/Online-Omnimaster
+```
+Go to where the requirements are and install them:
+```
+cd Online-Omnimaster/Online-Omnimaster
+pip install -r requirements.txt
+```
+To run the server just enter:
+```
+python manage.py runserver
+```
+
+Now you are all set to develop it!
