@@ -1,40 +1,8 @@
 {% extends "header.html" %}
     {% block title %}Digital Footprint and Reputation Infomiz!{% endblock %}
     {% block content %}
-        <style>
-            .answer_button {
-                background-color: lightgray;
-                color: darkblue;
-                height: 70px;
-                padding: 10px;
-                border: 4px solid #000;
-                margin: 5px;
-                font-size: x-large;
-                width: 80%;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                margin: auto;
-                margin-top : 10px;
-            }
-            #current_question {
-                font-size: xx-large;
-                background-color: cornflowerblue;
-                color: lightgoldenrodyellow;
-                border: 5px solid blue;
-                text-align: center;
-                place-items: center
-                display: inline-block;
-                padding: 10px;
-                margin: auto;
-            }
-            .col-centered {
-                float: none;
-                margin-right: auto;
-                margin-left: auto;
-            }
-        </style>
-        <link rel="stylesheet" href="/static/web-game.css">
+        <link rel="stylesheet" type="text/css" href="/static/web-game.css">
+
         <div id="game-content" style="margin: 80px; font-family: Monaco, monospace;">
             <h4 id="score" style="float: right; color: lightskyblue;">0 out of 8 correct</h4>
             <br>
@@ -46,13 +14,15 @@
                 <p id="3"></p>
                 <p id="4"></p>
                 <script>
+                    // Set questions answered by user to 0
                     questions_answered = 0;
+                    // Set user's questions answered correctly to 0
                     correct = 0;
+                    // Make questions array from passed python array
                     questions = {{questions|safe}};
-                    console.log(questions)
-                    console.log(typeof questions);
-
+                    // Function to make new question for the game webpage
                     function NewQuestion(question, options, explanation) {
+                        // Assign cleaner variables from html elements
                         current_question = document.getElementById("current_question");
                         option1 = document.getElementById("1");
                         option1.className = "answer_button";
@@ -63,32 +33,25 @@
                         option4 = document.getElementById("4");
                         option4.className = "answer_button";
 
-                        console.log(options)
+                        // Set new question
                         current_question.innerHTML = question + "?";
+                        // Temp variable for the next for loop
                         button_id = 0;
+                        // Create new options with their functionality
                         for (item of options) {
                             button_id += 1;
-                
                             option_html = document.getElementById(button_id);
                             option_html.innerText = item;
                             option_html.className = "answer_button";
                             option_html.onclick = function checkAns() {
                                 questions_answered += 1;
-                                if (questions_answered >= 8) {
-                                    document.getElementById("game-content").remove();
-                                    congrats_message = document.createElement("p");
-                                    congrats_message.id = "congrats_message";
-                                    congrats_message.innerText = `Congratulations on finishing the test. You got ${correct} out of 8 correct`;
-                                    document.body.appendChild(congrats_message)
-                                } else {
-                                    CheckAnswer(question, this.innerText, this.id);
-                                }
+                                CheckAnswer(question, this.innerText, this.id);
                             }
-                
+                            // Add the option buttom to the 'answer_buttons' html div
                             document.getElementById("answer_buttons").appendChild(option_html);
                         }
                     }
-
+                    // AJAX function to check the user's answer
                     function CheckAnswer(question, option_chosen, theid) {
                         $.ajax ({
                             type: 'POST',
@@ -96,32 +59,50 @@
                             data: {'question': question, 'questions': questions, 'questions_answered': questions_answered, 'option_chosen': option_chosen, 'added_bytecoins': '5', 'csrfmiddlewaretoken': '{{csrf_token}}'},
                             datatype: 'json',
                             success: function(response) { //Thanks to GeeksForGeeks - https://www.geeksforgeeks.org/python/how-to-integrate-ajax-with-django-applications/
-                                
+                                // Open popup that displays the user's result and an explanation of the answer
                                 OpenPopup(response.result, response.explanation);
-                                NewQuestion(response.new_question, response.new_options);
-                                
+                                // Make score html element more readable
                                 score_html = document.getElementById("score");
-                                for (letter of response.result) {
-                                    console.log(letter)
-                                    if (letter == "C") {
-                                        console.log("this ran")
-                                        correct += 1;
-                                        score_html.innerHTML = `${correct} out of 8 correct.`;
-                                        EarnBytecoins(5)
-                                    } else if (letter == "I") {
-                                        score_html.innerHTML = `${correct} out of 8 correct.`;
-                                    }
-                                    break
+                                // Checks whether user got answer correct to update score
+                                if (response.result == "Correct") {
+                                    console.log("this ran")
+                                    correct += 1;
+                                    score_html.innerHTML = `${correct} out of 8 correct.`;
+                                    EarnBytecoins(5)
+                                } else if (letter == "Incorrect") {
+                                    score_html.innerHTML = `${correct} out of 8 correct.`;
                                 }
-                                if (questions_answered >= 8) { // Checks whether game is completed
+                                // Checks whether game is completed
+                                if (questions_answered >= 8) {
+                                    // Removes all the game content to display the message
+                                    document.getElementById("game-content").remove();
+                                    // Make congratulation message
+                                    congrats_message = document.createElement("p");
+                                    congrats_message.id = "congrats_message";
+                                    congrats_message.innerText = `Congratulations on finishing the test. You got ${correct} out of 8 correct!`;
+                                    document.body.appendChild(congrats_message)
+
+                                    // Make exit button
+                                    exit_button = document.createElement("button")
+                                    exit_button.id = "exit_button"
+                                    exit_button.innerHTML = "Go Back Home"
+                                    exit_button.onclick = function exit_game() {
+                                        window.location = "/"
+                                    }
+                                    document.body.appendChild(exit_button)
+
+                                    // Complete achievement if score is high enough
                                     if (correct > 5) {
                                         AchievementCompleted("digifoot_infomiz");
                                     }
+                                } else {
+                                    // Make a new question
+                                    NewQuestion(response.new_question, response.new_options);
                                 }
                             }
                         });
                     }
-
+                    // Make a question on page load
                     NewQuestion("{{question|safe}}", {{options|safe}});
                 </script>
             </div>

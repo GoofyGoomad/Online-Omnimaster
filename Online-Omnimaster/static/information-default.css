@@ -8,11 +8,15 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: bold;
     word-wrap: break-all;
 }
+h1 {
+    font-size: 100px !important;
+    text-align: center !important;
+}
 h2 {
     text-align: left;
     list-style-position: outside;
+    font-size: 80px;
 }
-
 p, li { /* list-style-position: outside; is making sure text is aligned, dont change it */
     text-align: left !important;
     margin-left: 3%;
@@ -20,8 +24,8 @@ p, li { /* list-style-position: outside; is making sure text is aligned, dont ch
     color: lightgoldenrodyellow;
     font-family: "Dongle", sans-serif;
     font-size: 40px;
+    word-wrap: break-word;
 }
-
 .information-content {
     display: block;
     text-align: left !important;
@@ -33,21 +37,9 @@ p, li { /* list-style-position: outside; is making sure text is aligned, dont ch
 ul {
     text-align: left !important;
 }
-li {
-    text-align: left !important;
-    word-wrap: break-word;
-}
 a {
     display: inline;
     color: aqua !important;
-}
-h1 {
-    font-size: 100px !important;
-
-    text-align: center !important;
-}
-h2 {
-    font-size: 80px;
 }
 .game-subtitle {
     font-size: 40px;

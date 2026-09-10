@@ -1,15 +1,9 @@
-from django.shortcuts import render
-from django.http import HttpResponse
-from django.template import loader
 from users.models import BytecoinsUserList
 from django.shortcuts import render, redirect
-from django.contrib import messages
-from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.http import JsonResponse
 from PPIOInfomiz.models import *
-from random import shuffle
 from base.views import *
 
 @login_required
@@ -22,27 +16,31 @@ def PPIOInfomiz_home(request):
 # View for ppioinfomiz infomiz
 def PPIOInfomiz_quiz(request):
     index, bytecoins, username, profile_picture = basic_view(request.user.username)
-    # Clean options
+    
+    # Make options array to use for question options
     options = []
     options.clear()
     
-    # Get question and the other stuff they have
+    # Assign questions array to scrambled questions from database
     questions = do_scramble(list(Question.objects.values_list("question", flat=True)))
+    
+    # Make new question
     question = questions[0]
+    # Get options from database and add it to options arrray
     option1 = options.append((list(Question.objects.filter(question=question).values_list("option1", flat=True)))[0])
     option2 = options.append((list(Question.objects.filter(question=question).values_list("option2", flat=True)))[0])
     option3 = options.append((list(Question.objects.filter(question=question).values_list("option3", flat=True)))[0])
     option4 = options.append((list(Question.objects.filter(question=question).values_list("option4", flat=True)))[0])
+    # Scramble the options since the answer is always option 1
     options = do_scramble(options)
-    answer = (list(Question.objects.filter(question=question).values_list("answer", flat=True)))[0]
-    explanation = (list(Question.objects.filter(question=question).values_list("explanation", flat=True)))[0]
     
+    # Add view specific properties for the template
     index["question"] = question
-    index["options"] = options
+    index ["options"] = options
     index["questions"] = questions
     
     return render(
-        request, 
+        request,
         "ppioinfomiz_quiz.html",
         index,
     )
