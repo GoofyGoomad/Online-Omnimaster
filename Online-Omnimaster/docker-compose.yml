@@ -10,6 +10,19 @@ services:
       - "./ollama-data:/root/.ollama:z"
 #      - "./start-llama3:/root/.ollama/start-llama3:z"
     entrypoint: "ollama serve & && ollama run llama3"
+  online-omnimaster-db:
+    container_name:
+      "online-omnimaster-db"
+    volumes:
+      - "./postgres-data:/var/lib/postgresql/data"
+    ports:
+      - "0.0.0.0:1029:1029"
+    image:
+      - "docker.io/postgres:14"
+    environment:
+      POSTGRES_PASSWORD: Cheese
+      POSTGRES_USER: Cheese
+      POSTGRES_DB: Cheese
   online-omnimaster:
     container_name:
       "online-omnimaster"

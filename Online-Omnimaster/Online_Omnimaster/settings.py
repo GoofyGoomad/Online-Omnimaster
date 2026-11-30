@@ -101,6 +101,18 @@ ASGI_APPLICATION = "Online_Omnimaster.asgi.application"
 
 # Database
 # https://docs.djangoproject.com/en/2.1/ref/settings/#databases
+"""
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'Cheese',
+        'USER': 'Cheese',
+        'PASSWORD': 'Cheese',
+        'HOST': 'localhost',
+        'PORT': '1029',
+    }
+}
+"""
 DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
