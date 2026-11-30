@@ -34,7 +34,7 @@ Docker was solely used for a production ready environment. This is because it is
 
 To start, first go to the terminal and download this git repo with:
 ```
-git clone https://codeberg.org/GoofyGoomad/Online-Omnimaster
+git clone https://github.com/GoofyGoomad/Online-Omnimaster
 ```
 Then go into the folder with:
 ```
@@ -48,18 +48,10 @@ The default values are:
 ```
 DEBUG=False
 SECRET_KEY=insert-secret-key-here
-TIME_ZONE=Australia/Brisbane
-OLLAMA_BASE_URL=http://0.0.0.0:11434/
-OLLAMA_DEFAULT_MODEL=llama3.2
-OLLAMA_TIMEOUT=120
 ```
 Keep ```DEBUG=False``` since you are running it in production.
 
 Change the ```SECRET_KEY``` if you want to have a different and more private key.
-
-Set ```TIME_ZONE``` to your preferred ```Country/City```.
-
-Keep the ```OLLAMA``` values to the defaults unless you know what you are doing.
 
 Finally, if you have all the required tools, just run:
 ```
@@ -78,7 +70,7 @@ http://localhost:8000/
 
 To get the source code, use git to clone the repository:
 ```
-git clone https://codeberg.org/GoofyGoomad/Online-Omnimaster
+git clone https://github.com/GoofyGoomad/Online-Omnimaster
 ```
 Go to where the requirements are and install them:
 ```
