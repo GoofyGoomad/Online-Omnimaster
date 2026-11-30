@@ -8,12 +8,12 @@ services:
       - "0.0.0.0:11434:11434"
     volumes:
       - "./ollama-data:/root/.ollama:z"
-      - "./start-llama3:/root/.ollama/start-llama3:z"
+#      - "./start-llama3:/root/.ollama/start-llama3:z"
     entrypoint: "ollama serve & && ollama run llama3"
   online-omnimaster:
     container_name:
       "online-omnimaster"
-    network_mode: "host"
+#    network_mode: "host"
     working_dir: "/online-omnimaster/"
     volumes:
       - "./:/online-omnimaster:z"
