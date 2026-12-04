@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/2.1/ref/settings/
 import os
 import environ
 import posixpath
+import dj_database_url
 
 env = environ.Env()
 environ.Env.read_env()
@@ -104,14 +105,11 @@ ASGI_APPLICATION = "Online_Omnimaster.asgi.application"
 # https://docs.djangoproject.com/en/2.1/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': env("POSTGRES_NAME"),
-        'USER': env("POSTGRES_USER"),
-        'PASSWORD': env("POSTGRES_PASSWORD"),
-        'HOST': env("POSTGRES_HOST"),
-        'PORT': env("POSTGRES_PORT"),
-    }
+    'default': dj_database_url.config(
+        default=env('POSTGRES_URL'),
+        conn_max_age=600,
+        conn_health_checks=True
+    ),
 }
 
 # Password validation
