@@ -106,7 +106,7 @@ ASGI_APPLICATION = "Online_Omnimaster.asgi.application"
 
 DATABASES = {
     'default': dj_database_url.config(
-        default=env('POSTGRES_URL'),
+        default=env('DATABASE_URL'),
         conn_max_age=600,
         conn_health_checks=True
     ),
